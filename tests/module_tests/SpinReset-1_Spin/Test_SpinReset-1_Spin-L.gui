@@ -74,11 +74,6 @@ gSet separate39 {hidden}
 gSet separate41 {hidden}
 gSet cap_dt5_gt {}
 gSet monitor_file_r_3 {1}
-gSet rA {
-  {}
-  {reff pareditablefile "" {
-    "reference file" "reference file: it contains input data that serve to normalize the monitor data" "" R}}
-}
 gSet outcol_2position {1}
 gSet setiname_ {GuideBranchTrans}
 gSet mmod_gt {design}
@@ -111,7 +106,6 @@ gSet excl_counts_3 {no}
 gSet instrumentfile {Test_SpinReset-1_Spin-L}
 gSet outcol_2color {1}
 gSet dist_dt9_gt {0}
-gSet sp {{name radio ESS {"analytical flux\ncalculation for" "flux can be calculated analytically for some sources\ncorresponding input parameters are ignored in this case" "" N} {- ESS HBS} {- ESS HBS}} {power float 2.0 {"source power\n[MW]" "time averaged power of the accelerator in MegaWatt" "" L} gt0 {} 1}}
 gSet number_of_bunches_1 {1}
 gSet separateW1 {}
 gSet separateW2 {}

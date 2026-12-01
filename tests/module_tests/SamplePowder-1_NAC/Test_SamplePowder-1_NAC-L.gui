@@ -24,11 +24,6 @@ gSet sfile_r_5 {0}
 gSet dist_dt4_gt {0}
 gSet samplefile_2 {NAC.pow}
 gSet dsd_gt {10}
-gSet rA {
-  {}
-  {reff pareditablefile "" {
-    "reference file" "reference file: it contains input data that serve to normalize the monitor data" "" R}}
-}
 gSet scatang_5 {direction}
 gSet eval_colour_4 {-1}
 gSet eval_colour_5 {-1}
@@ -43,7 +38,6 @@ gSet polz_1 {1}
 gSet ttd_gt {10}
 gSet cph_dt4_gt {}
 gSet mina_4 {0}
-gSet sp {{name radio ESS {"analytical flux\ncalculation for" "flux can be calculated analytically for some sources\ncorresponding input parameters are ignored in this case" "" N} {- ESS HBS} {- ESS HBS}} {power float 2.0 {"source power\n[MW]" "time averaged power of the accelerator in MegaWatt" "" L} gt0 {} 1}}
 gSet prop_width_1 {1}
 gSet infilename_ {}
 gSet outcol_5spin {1}

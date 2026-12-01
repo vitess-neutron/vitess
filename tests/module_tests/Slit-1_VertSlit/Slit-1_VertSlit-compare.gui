@@ -184,7 +184,6 @@ gSet dsf_gt {3.44}
 gSet opc_dt1_gt {1}
 gSet mmm_1 {}
 gSet mmm_2 {}
-gSet ipacketfile_ {/Users/violini/coding/testing-folder/module_tests/vitess/MODULE_TESTS/Test_Guide-1/packet.gui}
 gSet mmm_3 {}
 gSet outcol_2id {1}
 gSet smoBigFrame {1}

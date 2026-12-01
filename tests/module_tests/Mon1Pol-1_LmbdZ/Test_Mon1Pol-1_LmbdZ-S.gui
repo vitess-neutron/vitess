@@ -64,11 +64,6 @@ gSet dsd_gt {10}
 gSet series23.10_ {8}
 gSet monitor_file_r_3 {1}
 gSet series3.7_ {3}
-gSet rA {
-  {}
-  {reff pareditablefile "" {
-    "reference file" "reference file: it contains input data that serve to normalize the monitor data" "" R}}
-}
 gSet series14.7_ {8}
 gSet series22.9_ {6}
 gSet series17.15_ {4}
@@ -101,7 +96,6 @@ gSet ttd_gt {10}
 gSet cph_dt4_gt {}
 gSet outcol_21spin {1}
 gSet series23.16_ {guide-4L_120m_8cm.dat}
-gSet sp {{name radio ESS {"analytical flux\ncalculation for" "flux can be calculated analytically for some sources\ncorresponding input parameters are ignored in this case" "" N} {- ESS HBS} {- ESS HBS}} {power float 2.0 {"source power\n[MW]" "time averaged power of the accelerator in MegaWatt" "" L} gt0 {} 1}}
 gSet series23.17_ {512.4}
 gSet series25.0_ {100}
 gSet outcol_9lambda {0}

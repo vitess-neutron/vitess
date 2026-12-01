@@ -60,7 +60,10 @@ Compilation Commands:
 
 ## Concept of VITESS
 
-The simulation of a neutron instrument comprises several modules, which represent instrument components like guides or detectors, various helper modules, e.g. frames modifying the coordinate system between two instrument components, and modules for data visualisation and evaluation. All modules can be selected within the GUI. When you run a simulation, such modules are co-working sequentially embedded in a pipe structure:
+The simulation of a neutron instrument comprises several modules, which represent instrument components like guides or detectors, various helper modules, e.g. frames modifying the coordinate system between two instrument components, and modules for data visualisation and evaluation.
+These modules are separate executable binaries.
+All modules can be selected within the GUI.
+When you run a simulation, such modules are co-working sequentially embedded in a pipe structure:
 
 - Each module processes and then passes neutron data to the following one.
 - The first module must be either a neutron source module, or it must read information about the neutron trajectories from a file typically created in an earlier simulation of the preceding part of your instrument, which includes the source module.
