@@ -100,11 +100,6 @@ gSet cap_dt5_gt {}
 gSet separate41 {hidden}
 gSet mod30 {--inactive--}
 gSet mod29 {--inactive--}
-gSet rA {
-  {}
-  {reff pareditablefile "" {
-    "reference file" "reference file: it contains input data that serve to normalize the monitor data" "" R}}
-}
 gSet mod31 {--inactive--}
 gSet outcol_2position {1}
 gSet mod32 {--inactive--}
@@ -198,7 +193,6 @@ gSet mod90 {--inactive--}
 gSet mod89 {--inactive--}
 gSet mod91 {--inactive--}
 gSet mod92 {--inactive--}
-gSet sp {{name radio ESS {"analytical flux\ncalculation for" "flux can be calculated analytically for some sources\ncorresponding input parameters are ignored in this case" "" N} {- ESS HBS} {- ESS HBS}} {power float 2.0 {"source power\n[MW]" "time averaged power of the accelerator in MegaWatt" "" L} gt0 {} 1}}
 gSet mod93 {--inactive--}
 gSet number_of_bunches_1 {1}
 gSet mod94 {--inactive--}

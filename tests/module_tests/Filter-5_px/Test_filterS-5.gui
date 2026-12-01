@@ -18,11 +18,6 @@ gSet filter_param1_7 {none}
 gSet opc_dt6_gt {1}
 gSet dist_dt4_gt {0}
 gSet dsd_gt {10}
-gSet rA {
-  {}
-  {reff pareditablefile "" {
-    "reference file" "reference file: it contains input data that serve to normalize the monitor data" "" R}}
-}
 gSet monitor_file_r_5 {0}
 gSet monitor_file_r_7 {0}
 gSet poldeg_1 {0}
@@ -43,7 +38,6 @@ gSet filter_param2_5 {none}
 gSet si_color_3 {-1}
 gSet filter_param2_6 {none}
 gSet filter_param2_7 {none}
-gSet sp {{name radio ESS {"analytical flux\ncalculation for" "flux can be calculated analytically for some sources\ncorresponding input parameters are ignored in this case" "" N} {- ESS HBS} {- ESS HBS}} {power float 2.0 {"source power\n[MW]" "time averaged power of the accelerator in MegaWatt" "" L} gt0 {} 1}}
 gSet prop_width_1 {2}
 gSet filtYMin_4 {}
 gSet infilename_ {}
@@ -254,7 +248,6 @@ gSet timemeas_1 {0}
 gSet mmm_1 {}
 gSet filtIMin_5 {}
 gSet mmm_2 {}
-gSet ipacketfile_ {/Users/violini/coding/testing-folder/module_tests/vitess/MODULE_TESTS/Test_Filter-5/packet.gui}
 gSet mmm_3 {}
 gSet filtIMin_6 {5}
 gSet mmm_4 {}

@@ -12,11 +12,6 @@ gSet datvsn_1 {2016_Butterfly1}
 gSet opc_dt6_gt {1}
 gSet dist_dt4_gt {0}
 gSet dsd_gt {10}
-gSet rA {
-  {}
-  {reff pareditablefile "" {
-    "reference file" "reference file: it contains input data that serve to normalize the monitor data" "" R}}
-}
 gSet poldeg_1 {0}
 gSet max_time_1 {4}
 gSet filtLambdaMax_2 {}
@@ -30,7 +25,6 @@ gSet nac_dt4_gt {1}
 gSet polz_1 {1}
 gSet ttd_gt {10}
 gSet cph_dt4_gt {}
-gSet sp {{name radio ESS {"analytical flux\ncalculation for" "flux can be calculated analytically for some sources\ncorresponding input parameters are ignored in this case" "" N} {- ESS HBS} {- ESS HBS}} {power float 2.0 {"source power\n[MW]" "time averaged power of the accelerator in MegaWatt" "" L} gt0 {} 1}}
 gSet prop_width_1 {4}
 gSet name_1 {ESS}
 gSet filtYMin_2 {}
@@ -122,7 +116,7 @@ gSet dsc_gt {}
 gSet outcol_3direction {1}
 gSet cap_dt10_gt {}
 gSet outprgf_2 {VITESS}
-gSet instrumentfile {Test_SpinReset-1_Spin-S}
+gSet instrumentfile {Test_SpinReset-2_Color-S}
 gSet outprgf_4 {VITESS}
 gSet outcol_2color {1}
 gSet number_of_bunches_1 {1}

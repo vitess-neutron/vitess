@@ -932,7 +932,7 @@ set kdsourceESET {
 ###
 set compareESET {
   {fname pareditablefile "reference.dat" {"reference file" "Name of the ASCII input file containing reference events." "" A} r "" 1}
-  {relError float "" {"max rel error" "Maximum tolerated relative difference to reference file" "" r}}
+  {relError float 1e-5 {"max rel error" "Maximum tolerated relative difference to reference file" "" r}}
   {absError float "" {"max abs error" "Maximum tolerated absolute difference to reference file" "" a}}
 }
 

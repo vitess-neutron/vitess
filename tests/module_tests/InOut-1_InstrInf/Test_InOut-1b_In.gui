@@ -20,11 +20,6 @@ gSet mod4 {--inactive--}
 gSet wofact_3 {1.0}
 gSet wei_min_ {1.0e-25}
 gSet outcol_3tof {1}
-gSet rA {
-  {}
-  {reff pareditablefile "" {
-    "reference file" "reference file: it contains input data that serve to normalize the monitor data" "" R}}
-}
 gSet outcol_2position {1}
 gSet outcol_3spin {1}
 gSet outSeparator_3 {Space}
@@ -47,7 +42,6 @@ gSet outprgf_3 {VITESS}
 gSet instrumentfile {Test_InOut-1b_In}
 gSet outcol_2color {1}
 gSet maxEv_1 {}
-gSet sp {{name radio ESS {"analytical flux\ncalculation for" "flux can be calculated analytically for some sources\ncorresponding input parameters are ignored in this case" "" N} {- ESS HBS} {- ESS HBS}} {power float 2.0 {"source power\n[MW]" "time averaged power of the accelerator in MegaWatt" "" L} gt0 {} 1}}
 gSet separateW1 {}
 gSet separateW2 {}
 gSet outform_3 {float}
