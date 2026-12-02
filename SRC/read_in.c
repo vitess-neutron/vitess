@@ -436,7 +436,7 @@ void OwnCleanup()
 /******************************************/
 short ReadVitessTraj(Neutron* pNeutron, int* nTrj, FILE* pFile)
 {
-  char* pForm="%c%c%lu %c %hd %lf %le %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf";
+  char* pForm="%c%c%llu %c %hd %lf %le %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf";
   short rcs,
           rc=FALSE;   // tells if reading has worked
 

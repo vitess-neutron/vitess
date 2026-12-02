@@ -516,7 +516,7 @@ void  OwnInit(int argc, char *argv[])
   bCalcDivY = (filtYDivMin >= 0. || filtYDivMax >= 0. || filtDivMin >= 0. || filtDivMax >= 0.);
   bCalcDivZ = (filtZDivMin >= 0. || filtZDivMax >= 0. || filtDivMin >= 0. || filtDivMax >= 0.);
 
-  // if the written data are intermediate data for a split simulation, write an instrument file that will be used by 'read_in' 
+  // if the written data are intermediate data for a split simulation, write an instrument file that will be used by 'read_in'
   if (eActive==VT_SPLIT_SIM)
     sInstrInfOut = "instr_out.inf";
 
@@ -849,7 +849,7 @@ void VitessParameters()
     { // Tabular
       if (eDatFormat==VT_FLOAT)
       { // float
-        if (bF_cID)        { SP(form[cID],     "%c%c%010lu"); FP("___ID___ ") }
+        if (bF_cID)        { SP(form[cID],     "%c%c%010llu"); FP("___ID___ ") }
         if (bF_cTrc)       { SP(form[cTrc],    "%c");        FP("Trc") }
         if (bF_cColor)     { SP(form[cColor],  "%5d");       FP("color") }
         if (bF_cTOF)       { SP(form[cTOF],    "%9.5f");     FP("   TOF   ") }
@@ -867,7 +867,7 @@ void VitessParameters()
       }
       else if (eDatFormat==VT_EXPONENTIAL)
       { // exp
-        if (bF_cID)        { SP(form[cID],     "%c%c%010lu"); FP("___ID___ "); }
+        if (bF_cID)        { SP(form[cID],     "%c%c%010llu"); FP("___ID___ "); }
         if (bF_cTrc)       { SP(form[cTrc],    "%c");        FP("Trc"); }
         if (bF_cColor)     { SP(form[cColor],  "%5d");       FP("color"); }
         if (bF_cTOF)       { SP(form[cTOF],    "%.5e");      FP("    TOF   "); }
@@ -888,7 +888,7 @@ void VitessParameters()
     { // Space
       if (eDatFormat==VT_FLOAT)
       { // float
-        if (bF_cID)        { SP(form[cID],     "%c%c%010lu");FP("____ID____"); }
+        if (bF_cID)        { SP(form[cID],     "%c%c%010llu");FP("____ID____"); }
         if (bF_cTrc)       { SP(form[cTrc],    "%c");        FP("Trc"); }
         if (bF_cColor)     { SP(form[cColor],  "%5d");       FP("color"); }
         if (bF_cTOF)       { SP(form[cTOF],    " %9.5f");    FP("    TOF  "); }
@@ -906,7 +906,7 @@ void VitessParameters()
       }
       else if (eDatFormat==VT_EXPONENTIAL)
       { // exp
-        if (bF_cID)        { SP(form[cID],     "%c%c%010lu"); FP("___ID___ "); }
+        if (bF_cID)        { SP(form[cID],     "%c%c%010llu"); FP("___ID___ "); }
         if (bF_cTrc)       { SP(form[cTrc],    "%c");        FP("Trc"); }
         if (bF_cColor)     { SP(form[cColor],  "%5d");       FP("color"); }
         if (bF_cTOF)       { SP(form[cTOF],    " %.5e");     FP("     TOF"); }
