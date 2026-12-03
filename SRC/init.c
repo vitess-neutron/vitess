@@ -1133,7 +1133,7 @@ void WriteNeutron(Neutron *OutNeutron)
       dProbTotal[col_write+1] += tx;
   }
 
-  if (OutputFilePtr && OutNeutron->Probability > wei_min) {
+  if (OutNeutron->Probability > wei_min) {
     CopyNeutron(OutNeutron, OutputNeutrons + OutNeutNum);
     OutNeutNum++;
   }
