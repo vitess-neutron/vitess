@@ -1,7 +1,7 @@
 <!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <link rel="stylesheet" type="text/css" href="default.css">
   <link rel="shortcut icon" type="image/x-icon" href="vitess.ico" />
   <title>Module Flipper_gradient </title>
@@ -19,10 +19,10 @@
     the value of the coil field component given as input. The guide field is
     added to the total field. This module only rotates the spin vectors belonging
     to trajectories which pass through the rectangular geometry. No attenuation
-    is considered in the walls.
-  <p>
+    is considered in the walls.</p>
+  <p></p>
     <h2>Module parameters</h2>
-  <p>
+  <p></p>
     <table border="1" width="81%">
       <tbody>
         <tr>
@@ -111,7 +111,7 @@
 
       </tbody>
     </table>
-  </p>
+
   <br />
 
 
@@ -131,26 +131,26 @@
 
   <pre>
     -----------FIRST-PART-----------ROTATING FIELD----------------------
-    FORMULAS OF ROTATION: AROUND X AXIS 
-    B_x = B0_x 
-    B_y = B0_y + B_rot*sin(Omega*(T + TOF) + BeginPhase) 
-    B_z = B0_z + B_rot*cos(Omega*(T + TOF) + BeginPhase) 
-  
-    FORMULAS OF ROTATION: AROUND Y AXIS 
-    B_x = B0_x + B_rot*sin(Omega*(T + TOF) + BeginPhase) 
-    B_y = B0_y 
-    B_z = B0_z + B_rot*cos(Omega*(T + TOF) + BeginPhase) 
-  
-    FORMULAS OF ROTATION: AROUND Z AXIS 
-    B_x = B0_x + B_rot*cos(Omega*(T + TOF) + BeginPhase) 
-    B_y = B0_y + B_rot*sin(Omega*(T + TOF) + BeginPhase) 
-    B_z = B0_z 
-  
-    B0_x, B0_y, B0_z: components of permanent magnetic field [Gauss] 
-    B_rot           : strength amplitude) of rotating magnetic field in Gauss  
-    TOF             : time of flight of neutron from preceding modules for rotating field phase  
-    Omega           = 2*PI*omega/1000, omega = [Hz], Omega = [rad/ms]  
-    BeginPhase        in degree 
+    FORMULAS OF ROTATION: AROUND X AXIS
+    B_x = B0_x
+    B_y = B0_y + B_rot*sin(Omega*(T + TOF) + BeginPhase)
+    B_z = B0_z + B_rot*cos(Omega*(T + TOF) + BeginPhase)
+
+    FORMULAS OF ROTATION: AROUND Y AXIS
+    B_x = B0_x + B_rot*sin(Omega*(T + TOF) + BeginPhase)
+    B_y = B0_y
+    B_z = B0_z + B_rot*cos(Omega*(T + TOF) + BeginPhase)
+
+    FORMULAS OF ROTATION: AROUND Z AXIS
+    B_x = B0_x + B_rot*cos(Omega*(T + TOF) + BeginPhase)
+    B_y = B0_y + B_rot*sin(Omega*(T + TOF) + BeginPhase)
+    B_z = B0_z
+
+    B0_x, B0_y, B0_z: components of permanent magnetic field [Gauss]
+    B_rot           : strength amplitude) of rotating magnetic field in Gauss
+    TOF             : time of flight of neutron from preceding modules for rotating field phase
+    Omega           = 2*PI*omega/1000, omega = [Hz], Omega = [rad/ms]
+    BeginPhase        in degree
   </pre>
   <p>
     So for T+TOF=0, the magnetic field is directed vertically upwards for rotation about the X axis.
@@ -166,19 +166,19 @@
   </p>
   <pre>
     -----------SECOND-----PART: GUIDE-MAGNETIC-FIELD---
-    This part can have 3 types of distributions, too: 
-    1. cosine law : with semi-period - appropriate dimensions of the magnetic field volume 
-    2. linear law : with period - appropriate dimensions of the rotating field volume 
-    3. pernanent law 
+    This part can have 3 types of distributions, too:
+    1. cosine law : with semi-period - appropriate dimensions of the magnetic field volume
+    2. linear law : with period - appropriate dimensions of the rotating field volume
+    3. permanent law
   </pre>
   <p>
     We have simulated a gradient flipper with a sinus function for the rotating magnetic field and a linear function for the guide field
-    and have got a good results. 
+    and have got a good results.
     <br>
     The frequency of the rotating magnetic field and components of the guide magnetic fields can be randomized.
   </p>
   <h2>Module parameters</h2>
-  <p>
+  <p></p>
     <table border="1" width="90%">
       <tbody>
         <tr>
@@ -203,7 +203,7 @@
         <tr>
           <td> horizontal offset <br> [deg]</td>
           <td>Horizontal (around vertical axis) rotation angle of the magnetic field volume.</td>
-          <td>-180° - 180°</td>
+          <td>-180Â° - 180Â°</td>
           <td>-i</td>
         </tr>
 
@@ -236,7 +236,7 @@
         <tr>
           <td>begin phase <br>[deg]</td>
           <td>Initial phase for the rotating field.</td>
-          <td>0° - 360°</td>
+          <td>0Â° - 360Â°</td>
           <td>-z</td>
         </tr>
 
@@ -377,7 +377,3 @@
   <br>
 </body>
 </html>
-
-
-    
-  

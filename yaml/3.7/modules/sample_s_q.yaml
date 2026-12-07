@@ -192,7 +192,7 @@ sample_s_q:
     tooltip: "Source of the structure factor data, either 'from file' or 'as function' In the latter case, an adaption of the program and re-compiling may be needed (see Help|sample)"
     options: ["VT_FR_FILE", "VT_AS_FCT"]
     default: "VT_FR_FILE"
-    prefix: "-G"
+    prefix: "-F"
     column: 0
   - name: "sStructFile"
     type: "file"

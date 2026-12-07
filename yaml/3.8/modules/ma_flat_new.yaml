@@ -32,3 +32,9 @@ ma_flat_new:
   - *mono_mo_scat
   - *mono_mo_abs
   - *mono_reprate
+
+  help:
+    file: "monochromator"
+    summary: "The module ma_flat_new simulates a flat monochromator or analyser crystal with the new monochromator program."
+    markdown: |
+      The new monochromator module simulates a neutron monochromator or analyser as a flat rectangular crystal or as a matrix of flat crystal elements forming a focusing geometry, and for a flat crystal it is enough to use a single crystal element; the geometric and crystallographic properties of that element are set on the main window or in a parameter file. The module is an upgrade of the existing one, which is only kept for backward compatibility, and two functionalities were added: the transmission geometry, where the Bragg angles can be rotated with respect to the crystal surface, and the handling of neutrons that are not reflected by the crystal lattice, in which case a transmitted beam is created in addition to the reflected one and usually two outgoing trajectories are generated for each incoming one hitting a crystal element. The additional simulation run to determine the correct normalisation has become obsolete, since the outgoing neutrons are normalised properly if the peak reflectivity known from dedicated measurements is given; this requires realistic non-zero values for mosaicity and d-spread, and for an almost ideal crystal the reflectivity normalisation can be set below 1 to avoid an outgoing intensity larger than the incoming one.

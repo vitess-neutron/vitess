@@ -185,3 +185,9 @@ monitor2D:
     column: 2
     prefix: "-t"
     required: false
+
+  help:
+    file: "monitor"
+    summary: "The generic module monitor2D monitors the intensity or the polarization distribution of the neutron beam as a function of any combination of two parameters."
+    markdown: |
+      This module allows using any combination of parameters, including the so-called colour, to determine the distribution of either intensity or polarization in a two-dimensional plot, and by using the horizontal and the vertical colour it can even be separated whether reflections occurred on horizontal or vertical guide walls. Moreover, two of these parameters can in addition to the neutron wavelength be used as filters in order to restrict the parameter space shown in the plot, and if desired polarisation analysis is applied, in which the average neutron spin component parallel to the analysis direction is plotted in each bin of the diagram. Like all monitors it does not influence the neutron beam unless the option exclusive counts is activated, and it writes the result as ASCII data into the monitor file for visualisation by the tool implemented in VITESS or by any graphics tool. Together with monitor1D and the brilliance monitor it makes all other monitor modules practically obsolete, since it provides practically all their functions.

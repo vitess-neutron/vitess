@@ -348,3 +348,9 @@ flipper_gradient:
     column: 0
     default: false
     prefix: "-S"
+
+  help:
+    file: "flipper"
+    summary: "The module flipper_gradient simulates spin precessions in the field of a gradient flipper, built from a rotating field of sinusoidal amplitude plus a guide field."
+    markdown: |
+      The first part of such a field is a rotating magnetic field whose amplitude has to have a sinus function with a semi-period corresponding to the dimensions of the rotating field volume, and the magnetic field can rotate about the x, y or z axis, where the x axis has the direction of the neutron beam. The second part of the general field is a guide magnetic field, and a random magnetic field can be added as well. The spin precessions are treated classically, i.e. this module only rotates the spin vectors belonging to trajectories which pass through the rectangular geometry, and no attenuation is considered during the flight.

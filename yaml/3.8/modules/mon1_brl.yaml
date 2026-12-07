@@ -222,3 +222,9 @@ mon1_brl:
     tooltip: "source frequency"
     column: 0
     prefix: "-f"
+
+  help:
+    file: "monitor"
+    summary: "The module mon1_brl monitors the brilliance, or the brilliance transfer with respect to a reference file, in a given phase space as a function of one parameter."
+    markdown: |
+      Any parameter can be chosen as the variable parameter to determine the brilliance distribution in a one-dimensional diagram. For continuous sources the brilliance calculated is always a time averaged brilliance, therefore time interval and frequency have to be left blank, and the same holds if the time averaged brilliance shall be calculated for pulsed sources; otherwise the brilliance is calculated in the given time range and needs to be normalized by the frequency. Depending on the existence of a reference file the monitor file contains either the brilliance in n/(cm2 s sterad Angstrom) or the brilliance transfer, i.e. the fraction of the brilliance that is transferred from the source or another reference point to the position of the actual brilliance monitor, and to get correct results the brilliance monitors should be identical. The average and peak brilliance, that is the average value over all bins and the maximal value found in the monitor file, are written to the log file. Neutrons are only considered if their properties lie within all given ranges for position, time, wavelength or energy and divergence, a missing value being regarded as plus or minus infinity, and one of them has to be chosen as the variable parameter.

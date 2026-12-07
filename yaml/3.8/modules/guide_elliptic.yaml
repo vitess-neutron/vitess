@@ -249,3 +249,9 @@ guide_elliptic:
     column: 0
     prefix: "-J"
     format: "dat"
+
+  help:
+    file: "guide_elliptic"
+    summary: "The module guide_elliptic simulates the neutron flight path through a mirrored guide that has a true elliptic shape in one or both planes, without segmentation into straight pieces."
+    markdown: |
+      While the regular guide module is designed to handle all possible wall shapes, this module is explicitly designed to deal with guides which are elliptic in one or both planes, so for all shapes for which an input file is used the conventional guide module should be used. If the elliptic shape is chosen, two combinations of parameters allow a complete definition of the shape: length, major and minor axis, in which case the ellipse is symmetric with respect to its centre, or length, entrance and exit width and the distance from the exit to the focus. For a linear or constant shape the entrance and exit width or height and the length have to be specified, and for a constant shape the width and height at entrance and exit must agree. The intensity loss is calculated for each reflection in dependence of the neutron wavelength and the incident angle, and the width and height of the guide as a function of length can be stored in an output shape file.

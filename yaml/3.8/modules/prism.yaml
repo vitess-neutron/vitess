@@ -115,3 +115,9 @@ prism:
     column: 0
     prefix: "-D"
     min: 1.0e-6
+
+  help:
+    file: "optical_elements"
+    summary: "The module prism simulates a refractive neutron prism or a stack of identical prisms arranged in columns and rows."
+    markdown: |
+      The prism dimensions are given as input, that is the base width and its height and the prism height, and the orientation of the prism is such that the base lies on the x-z plane, so that the critical angle of the prism is fixed by its height and base dimensions. To define a stack of prisms the user gives the number of columns and rows forming the stack, an option that is very important because of the very small refractive index of all materials for neutron waves. The prism can optionally attenuate neutron trajectories by setting the property that the layer can absorb to yes, in which case the attenuation due to the absorption cross section is taken into account. The refraction index of neutrons follows the law n = 1 - (lambda squared / 2 pi) times the coherent scattering length density, so the refraction gives rise to wavelength-dependent deviations of the neutrons whose deviation power is determined by that density; as an example, an array of 16 columns of prisms with a base of 0.35 x 0.25 mm is able to correct the gravity effect for free-falling neutrons of nearly 20 Angstrom at an appropriate focal distance of nearly 10 m.

@@ -232,8 +232,14 @@ guide:
     unit: "deg"
     tooltip: "maximal deviation from normal of the waviness of the guide surface."
     min: 0.0
-    column: 2
+    column: 0
     prefix: "-r"
+  - name: "WavinessDistr"
+    <<: *VtWaviDistr
+    label: "waviness distribution"
+    tooltip: "distribution of the surface waviness"
+    column: 1
+    prefix: "-q"
   - name: "RotPlane"
     type: "float"
     label: "add. plane angle"
@@ -250,7 +256,7 @@ guide:
     plottable: false
     label: "MCPL file"
     tooltip: "name of the file for writing nuclear gamma and neutron events in MCPL format.  Giving a filename activates this option."
-    prefix: "-Z"
+    prefix: "-z"
 
   - name: "Title_Reflection"
     type: "title"
@@ -405,3 +411,9 @@ guide:
     tooltip: "Upper bound of the y interval in the reflection plot"
     column: 2
     prefix: "-U"
+
+  help:
+    file: "guide"
+    summary: "The module guide simulates the neutron flight path through a mirrored guide consisting of straight, converging or diverging sections, calculating the intensity loss at each reflection."
+    markdown: |
+      The guide can be straight, diverging or converging, or it can consist of several straight parts that form a polygon section with a certain curvature or an elliptic or parabolic shape, and it can also be divided into several vertical channels whose entrance width follows from the total entrance width, the number of channels and the blade width. Each piece may be converging or diverging, elliptical and parabolic shapes are approached by several planar pieces, and linearly converging or diverging guides as well as guides of constant cross-section can be simulated as one piece defined by the input and output width and height, which runs faster than using several pieces as long as no abutment loss is included; the option shape from file allows any symmetric shape and an individual coating for each wall of each piece. A curved guide is described by a polygon, for which a radius of curvature unequal to zero must be given, and the co-ordinate system is rotated by beta = 2.0*arcsin(length/(2*radius)) between two succeeding pieces, the first piece being aligned to the preceding module and the last piece to the following module. The effect of gravity is considered if this option is switched on for the instrument and trajectories with a probability or count rate less than the minimal weight are taken out of the simulation, and a further option allows saving the events of gamma and neutron generation caused by absorption and scattering of the neutrons in MCPL format for use as a source in shielding calculations with MCNP or similar programs.

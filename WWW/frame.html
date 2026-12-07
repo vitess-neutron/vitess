@@ -1,7 +1,7 @@
 <!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <link rel="stylesheet" type="text/css" href="default.css">
   <link rel="shortcut icon" type="image/x-icon" href="vitess.ico" />
   <title>Module Frame</title>
@@ -44,11 +44,11 @@
         <td valign="top">
           In most cases, only one simple rotation about Z, Y or X axis is needed.
           This can be done by giving one rotation angle for the corresponding axis while the other two values have to be set to zero (default).
-          </br>
+          <br>
           IMPORTANT: Positive rotation of a frame means rotation of one positive axis towards a higher index positive axis : +X to +Y, +Y to +Z, +X to +Z .
           That is: A 90&deg; rotation about the Z axis means X+ rotated on Y+; 90&deg; about the Y axis means X+ rotated on Z+; a 90&deg; rotation about the X axis means Y+ rotated on Z+.
           Negative angle (e.g. -90&deg;) means rotation in opposite direction.
-          </br>
+          <br>
           For multiple rotations, it is important to realize that rotation operations are not commutative.
           On the other hand, three successive rotations of a 3D frame about e.g. Z, Y and X axes cover all possible orientations.
           This  module uses the the following sequence: the first rotation performed is always around the Z axis (horizontal plane),

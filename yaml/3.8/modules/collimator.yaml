@@ -75,3 +75,9 @@ collimator:
     column: 2
     prefix: "-s"
     required: true
+
+  help:
+    file: "collimator"
+    summary: "The module collimator simulates a Soller collimator built from channels separated by absorbing walls and follows each neutron through it."
+    markdown: |
+      The collimator has a certain length, width and height and consists of a number of channels separated by absorbing walls of a certain thickness; their walls are vertical planes parallel to the x-z plane and there is no separation in the vertical direction, while exit width and height may differ from those at the entrance. For each trajectory it is checked whether the neutron is outside the exit or the entrance area and whether a channel wall is hit, and in these cases the trajectory is removed; otherwise it is propagated to the collimator exit without loss in intensity. This is a realistic description of a Soller collimator and is therefore the recommended choice among the collimator modules.

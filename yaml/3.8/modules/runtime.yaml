@@ -2,3 +2,9 @@ runtime:
   executable: "runtime"
   label: "runtime"
   category: "evaluation"
+
+  help:
+    file: "evaluation"
+    summary: "The module runtime measures how long the simulation runs up to the position of the module in the pipe."
+    markdown: |
+      The module counts the time it is running in its position in the pipe and it does not alter any neutron. Once the pipe is finished, the runtime module adds the time needed up to this pipe position to the log output, which allows analyzing the runtime of parts of a simulation.

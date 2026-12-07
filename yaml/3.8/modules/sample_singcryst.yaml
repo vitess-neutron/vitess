@@ -303,3 +303,9 @@ sample_singcryst:
     min: 0.000001
     column: 1
     prefix: "-f"
+
+  help:
+    file: "sample"
+    summary: "The module sample_singcryst simulates the Bragg scattering of a single crystal, including correction factors for absorption, extinction and thermal diffuse scattering."
+    markdown: |
+      The integrated intensity of a particular reflection measured in a TOF neutron diffraction experiment can be written as a function of the wavelength and the Bragg angle, where the wavelength dependent correction factors are the incident spectral neutron flux, the detector efficiency, the absorption correction, the extinction correction and the ratio of thermal diffuse scattering to Bragg intensity. This module treats the extinction and the thermal diffuse scattering correction by combining a normalisation factor, a d-spacing spread or a reflection dependent coefficient multiplying the squared structure factor in the structure factor file. The program expects a complete list of h, k, l reflections in the structure factor file, from which the d-spacings and structure factors of the simulated crystallite are obtained.

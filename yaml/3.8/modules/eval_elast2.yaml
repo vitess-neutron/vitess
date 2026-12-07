@@ -246,3 +246,9 @@ eval_elast2:
     default: -1
     prefix: "-A"
     required: false
+
+  help:
+    file: "evaluation"
+    summary: "The module eval_elast2 evaluates elastic scattering into a two-dimensional histogram spanned by two freely chosen evaluation parameters."
+    markdown: |
+      The module is supposed to be used for elastic scattering such as powder diffraction or SANS, and the diffractogram or spectra file contains the neutron probabilities counted for each segment of the evaluation interval with respect to the evaluation parameter of interest. A combination of two parameters is chosen as evaluation parameter, which allows displaying the intensity as a function of the scattering angle on the x-axis and of the wavelength or time of flight on the y-axis, or as a function of Qy and Qz. Each axis has its own minimum, maximum and number of bins, and the bin width can be increased by a percentage from bin to bin so that a logarithmic binning is obtained, in which case the number of bins is ignored; the entries of the data file can be sorted and zero entries can be written or omitted.

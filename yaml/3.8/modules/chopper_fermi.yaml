@@ -143,3 +143,9 @@ chopper_fermi:
     default: 6
     column: 2
     prefix: "-p"
+
+  help:
+    file: "chopper"
+    summary: "The module chopper_fermi simulates a Fermi chopper with straight or curved channels, modulating the beam in time of flight and, for curved channels, in wavelength as well."
+    markdown: |
+      In the straight option the chopper is a rectangular object with a wide channel system built in perpendicular to the beam when transmitting, inserted into a cylinder frame so that neutrons not flying through the channels are not transmitted, and the rotation axis coincides with z; the very fast neutrons are transmitted with only a time modulation whereas slower neutrons are modulated both in time of flight and in wavelength. In the curved option the chopper is a horizontal cylinder with a wide channel system built in vertically when transmitting; at the entrance all channels have the same height, while at the exit the channel height depends on the vertical position and on the other parameters in order to transmit all neutrons having zero divergence and the nominal wavelength. The algorithm of the curved variant works in the rotating chopper framework, and neutrons reflected on the channel walls are absorbed.

@@ -34,3 +34,9 @@ space:
     default: 0.0
     prefix: "-m"
     required: false
+
+  help:
+    file: "spacewindow"
+    summary: "The module space simply simulates the propagation of the neutrons over a certain distance, including attenuation in the medium."
+    markdown: |
+      The module simulates the propagation over a certain distance, and an attenuation inside the medium can be considered by giving the macroscopic absorption and total scattering cross sections; the macroscopic cross section can be calculated from the microscopic cross section by multiplying it with the particle density. It takes gravity into account if this option is chosen for the instrument. Of the modules that simulate propagation to a certain area, space is the one without any aperture, and, as in most other modules, the x-coordinates of the neutrons are reset to 0 when the propagation is finished.

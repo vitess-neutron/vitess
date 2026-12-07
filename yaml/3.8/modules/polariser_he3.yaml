@@ -188,3 +188,9 @@ polariser_he3:
     default: 0
     column: 2
     prefix: "-s"
+
+  help:
+    file: "polariser"
+    summary: "The module polariser_he3 simulates a helium-3 gas polarizer or filter inside a cylindrical chamber with homogeneous field."
+    markdown: |
+      Inside the cylindrical He-3 gas chamber the field component is homogeneous and the guide field is added to the total field. The spin precessions are first approximated classically, i.e. the spin vectors belonging to the trajectories are rotated in order to simulate dephasing as a function of the flight time through the magnetic field, and then the known quantum mechanical formulas are used to define the new spin orientation, since the weights of the mixed up and down states change due to the interaction with the He-3 gas; the polarization belonging to the wavelength bin is read from the polarization file. The probability weight of a trajectory is multiplied by the transmission as a function of the wavelength. As a result, the average polarization and the transmission per wavelength bin are reported, which allows a direct comparison with the measured values of a real He-3 filter.

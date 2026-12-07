@@ -77,3 +77,9 @@ mon2_rdiv:
   - *monitor_FilterMaxY_2D
   - *monitor_FilterMinZ_2D
   - *monitor_FilterMaxZ_2D
+
+  help:
+    file: "monitor"
+    summary: "The module mon2_rdiv monitors the intensity distribution of the neutron beam as a function of the distance from the beam axis and of the radial divergence."
+    markdown: |
+      This module plots the intensity (n/s) as a function of the radius, i.e. the distance of the neutron from the beam axis, and of the radial divergence in a two-dimensional diagram, a representation that is conveniently used together with a radial collimator. Monitor modules are needed to obtain information about the position and divergence dependent intensity distribution of the neutron beam at the position where they are placed; they write the intensity and its variation as ASCII data into the monitor file for visualisation by the tool implemented in VITESS or by any graphics tool, and they do not influence the neutron beam unless the option exclusive counts is activated. Both axes have their own minimum, maximum and number of channels, and the trajectories can be restricted to a given colour. Since practically all monitor functions are available with the generic module monitor2D, which allows any combination of two parameters including the neutron colour, this module is practically obsolete but it is kept for the users who prefer it.

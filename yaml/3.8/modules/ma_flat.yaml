@@ -89,3 +89,9 @@ ma_flat:
     default: 1
     column: 0
     prefix: "-d"
+
+  help:
+    file: "monochromator"
+    summary: "The module ma_flat simulates a flat monochromator or analyser crystal with the legacy monochr_analyser program."
+    markdown: |
+      The module simulates a neutron monochromator or analyser as a flat rectangular crystal element, for which a single crystal element is sufficient; its geometric and crystallographic properties, that is position, horizontal and vertical offset angles and Bragg angles and size, are set on the main window or in a parameter file describing the crystal element, while the mosaic spread horizontally and vertically, the d-spread together with its Lorentzian or Gaussian distribution, the experimentally determined peak reflectivity and the repetition rate, by which each neutron is used several times for better statistics, are direct input parameters. This module uses the older program, which is kept for backward compatibility whereas only the new monochromator module will be maintained, so the ma_flat_new module is recommended; in the new module the additional simulation run needed to determine the correct normalisation has become obsolete, because the normalisation is handled properly if the peak reflectivity is given.

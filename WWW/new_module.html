@@ -1,7 +1,7 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <link rel="stylesheet" type="text/css" href="default.css">
   <link rel="shortcut icon" type="image/x-icon" href="vitess.ico" />
   <title>Module Template</title>
@@ -100,9 +100,9 @@
     In what follows, we explain each one of these steps in detail with an example.
   </p>
   <br />
-  <p>
-    <h4>  1. Write your module </h4>
 
+    <h4>  1. Write your module </h4>
+    <p>
     We provide the `template.c` source file in the `SRC` directory. This template serves as an example on how to create your own module.
     <br />
     A first consideration is that modules are defined by module IDs. These are listed in a `typdef enum` that is in `defines.h`.
@@ -126,11 +126,11 @@
     These functions can be found in `general.c` and may be useful for yor specific module.
     <br />
     'template.c' is based on 'slit.c', one of the simplest modules. It is recommended to look at some other modules in the `SRC` folder to see how these functions work and are implemented.
-  </p>
-  <br />
-  <p>
-    <h4>  2. Include the module in the Makefile `SRC/Makefile` and compile </h4>
+    </p>
+    <br />
 
+    <h4>  2. Include the module in the Makefile `SRC/Makefile` and compile </h4>
+    <p>
     To be able to compile the Vitess software with your newly generated module it is necessary to include it into the `Makefile` which is located in `SRC/Makefile`
     <br />
     If the generated component does not have any external dependencies (best case), then it is sufficient to add the nametag to the `ALL` variable inside the `Makefile`, i.e.
@@ -165,9 +165,9 @@
     Now you have your module included in the vitess package and you can already add it to a command line pipeline to start using it!
   </p>
   <br />
-  <p>
-    <h4>  3. Include the module to the Graphical User Interface (GUI) by modifying ''GUI/vitess.tcl' </h4>
 
+    <h4>  3. Include the module to the Graphical User Interface (GUI) by modifying ''GUI/vitess.tcl' </h4>
+    <p>
     This part is optional; it is needed if you intend to use the module by means of the GUI (recommended).
     GUI files are inside the `GUI` folder. It is necessary to modify the `vitess.tcl` file to include a module by the following two steps: <br />
     <br />
@@ -235,23 +235,25 @@
     The chosen value - X, Y, Z or N - is converted to 9, 1, 2 and -1 resp. This corresponds to the enum 'VtAxis'. Accordingly, this is used in the C code.
     To convert back to text, the function Axis_ID2Txt() is used.
     <br />
-  </p>
-  <p>
+    </p>
+    <p>
     Altogether, the parameter string "-Ffile.dat-A2.5 -B4.2 -D100.0"If you intend to add more parameters, just add more containers {} into the `set`.
-  </p>
-  <p>
-    <h4>  4. Add the YAML file (will be needed in VITESS 4) </h4>
+    </p>
+    <br />
 
+    <h4>  4. Add the YAML file (will be needed in VITESS 4) </h4>
+    <p>
     This if for the module compatibility for future versions of Vitess. A YAML file will be required from version 4.0 onwards. This file should be located in the `YAML` folder of the VITESS directory.
     For general guidelines on how to create the YAML file, visit  <a href="https://iffgit.fz-juelich.de/vitess/vitess-python/-/wikis/Vitess%20YAML%20file%20format"> YAML files description. </a>
     The YAML files are simple to read and you can get the basic ingredients by reading the YAML files of other modules.
-  </p>
-  <p>
-    <h4>  5. Add an HTML help file (optional) </h4>
+    </p>
+    <br />
 
+    <h4>  5. Add an HTML help file (optional) </h4>
+    <p>
     The help file begins with a short comparison of modules simulating similar components, e.g. different kinds of sample.
     Then it describes what happens inside this module. Finally, there is a table containing a descriptioin of all parameters of the module.
-  </p>
+    </p>
 
   <br>
   <h4>Parameters in module 'template'</h4>

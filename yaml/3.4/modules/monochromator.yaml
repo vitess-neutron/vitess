@@ -103,7 +103,7 @@ monochromator:
     type: "float"
     label: "peak reflectivity"
     tooltip: "(Experimentally determined) peak reflectivity of this monochromator."
-    default: 0.7
+    default: 1.0
     min: 0.000001
     max: 1.0
     column: 2

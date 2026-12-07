@@ -235,3 +235,9 @@ sample_sans:
     min: 0.0
     column: 2
     prefix: "-m"
+
+  help:
+    file: "sample"
+    summary: "The module sample_sans describes small angle neutron scattering at monodisperse hard particles."
+    markdown: |
+      The coordinate system of an incoming neutron is defined by the preceding module with the direction of the beamline as the x-axis, the y-axis being the horizontal axis to the left and the z-axis the vertical one upwards, and the module uses the polar angle theta with respect to the x-axis covering the range from 0 to pi and the azimuthal angle phi in the y-z plane covering the range from 0 to 2 pi. A neutron is written to the output by this module if the neutron arrives at the sample surface after scattering; the coordinate system still has the same orientation, but the origin has moved to the centre of the sample, and, as all sample modules do, it considers the divergence of each neutron without any approximation to obtain the true direction of the flight path after the scattering process. First of all it is determined whether the neutron intersects the sample, and if it does not, the neutron is discarded; otherwise the neutron is scattered along its path through the sample at a distance from its entrance determined by a Monte Carlo choice, and the scattering is restricted to an angular range around the input values for theta and phi by the given half widths, within which both angles of the outgoing direction are determined by a Monte Carlo choice, so that the number of trajectories per solid angle in this range depends on the choice of the range.

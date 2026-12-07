@@ -162,6 +162,12 @@ read_in:
     prefix: "-T"
     required: false
 
+  help:
+    file: "read_in"
+    summary: "The module read_in reads neutron trajectories written by the writeout module or by another simulation program and uses them as the starting events of a simulation."
+    markdown: |
+      The module is supposed to be used as the first module in a simulation thereby replacing a source module, and it can read data of the output file or data sets written by the VITESS writeout module or by a corresponding module in another simulation program. Five different formats can be read, namely VITESS, McStas, MCPL, MCNP and MCNPX, both as ASCII and as binary data, and in any case complete data sets are expected, i.e. data sets with a reduced number of parameters as enabled in writeout for the VITESS format cannot be read. Up to three files can be read; if more than one file is used their weights have to be set accordingly, the weight should be proportional to the number of started trajectories and their sum should give 1, and the input files can be read N times to start a longer simulation, which gives a faked improvement of the resolution and divides the weights of the trajectories by N to keep the same total beam intensity. For MCNP data a normalization is foreseen to get correct absolute intensities, and in contrast to writeout only one filter is realized, the filter by colour, which only works for VITESS. Since read_in will often be the first module of the simulation of the second or third part of an instrument, there is the option to give the instrument information file of the first parts so that a complete and correct file for the whole simulation is obtained; the name must then differ from the default one to prevent overwriting.
+
   views:
     eTraceMode:
       NO_TRACING:

@@ -187,3 +187,9 @@ sample_nxs:
     column: 2
     default: 0.0
     prefix: "-Z"
+
+  help:
+    file: "sample"
+    summary: "The module sample_nxs describes a polycrystalline sample from its unit cell definition, using wavelength-dependent neutron cross sections."
+    markdown: |
+      The module was originally developed to simulate Bragg edge neutron transmission experiments and handles coherent and incoherent scattering as well as absorption and transmission. The individual probabilities for those events are determined using the calculation of wavelength-dependent neutron cross sections, the nxs; these cross sections are computed for each atom contributing to a unit cell, such that complex material compositions can be simulated. Prior to any cross section calculation the crystal properties are initialised, where a unit cell is virtually composed using the existing routines of the SgInfo library, and the sample geometry and the nxs parameters are supplied in input files.

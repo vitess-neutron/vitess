@@ -73,3 +73,9 @@ mon2_wldiv:
   - *monitor_bProbWeight
   - *monitor_bExcl
   - *monitor_eFormat
+
+  help:
+    file: "monitor"
+    summary: "The module mon2_wldiv monitors the intensity distribution of the neutron beam as a function of the wavelength and of the horizontal or vertical divergence."
+    markdown: |
+      This module plots the intensity (n/s) as a function of the wavelength on one axis and of the divergence in one of the two transverse directions on the other axis, while the divergence in the perpendicular direction can be constrained to a given range so that only neutrons within a divergence slit are counted. Monitor modules are needed to obtain information about the wavelength and divergence dependent intensity distribution of the neutron beam at the position where they are placed; they write the intensity and its variation as ASCII data into the monitor file for visualisation by the tool implemented in VITESS or by any graphics tool, and they do not influence the neutron beam unless the option exclusive counts is activated. Both axes have their own minimum, maximum and number of channels, and the trajectories can be restricted to a given colour and to a given range of position. Since practically all monitor functions are available with the generic module monitor2D, which allows any combination of two parameters including the neutron colour, this module is practically obsolete but it is kept for the users who prefer it.

@@ -262,3 +262,9 @@ resonator_drabkin:
     default: false
     column: 0
     prefix: "-S"
+
+  help:
+    file: "resonator_drabkin"
+    summary: "The module resonator_drabkin simulates a Drabkin resonator, a periodical magnetic field that flips neutrons in a narrow wavelength range."
+    markdown: |
+      The main field is a periodical magnetic field with constant amplitude or with an amplitude distribution following a Gaussian or sinus law, which improves the peak of the neutrons that were flipped. A permanent magnetic field, the guide magnetic field, must be added to the periodic field and has to be situated in the plane perpendicular to the periodical magnetic field; applying these two fields yields a flipper that works in a narrow wavelength range whose full width at half maximum depends on the number of periods of the periodical field. The incoming neutron beam should contain a range of wavelengths, so no monochromator should be installed before the resonator, and a random magnetic field can be added as well. The axis Ox has the direction of the neutron flight, the spin precessions are treated classically, i.e. the module only rotates the spin vectors belonging to trajectories which pass through the rectangular geometry, and no attenuation is considered during the flight.

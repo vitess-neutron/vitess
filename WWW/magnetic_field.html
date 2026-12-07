@@ -1,7 +1,7 @@
 <!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <link rel="stylesheet" type="text/css" href="default.css">
   <link rel="shortcut icon" type="image/x-icon" href="vitess.ico" />
   <title>Module Precession Field</title>
@@ -72,7 +72,7 @@
       <tr>
         <td>offset horiz./vert. <br>[deg]</td>
         <td>horizontal (first rotation) and vertical rotation angles of the field map</td>
-        <td>-180° - 180°</td>
+        <td>-180Â° - 180Â°</td>
         <td>-i, -j</td>
       </tr>
 
@@ -96,45 +96,45 @@
   <p>The field map file has to be defined as below in order to obtain the proper format: </p>
   <pre>
   (...)
-  
-  /* print number of matrix elements in all 3 dimensions */ 
-  fprintf(FieldMapFile, "%d %d %d\n", i_x_max, i_y_max, i_z_max) ;
-  (...)   
 
-  /* inhomogeneous Field_sph */ 
-  for(i_x=1;i_x&lt;(i_x_max+1);i_x++) 
-  { 
+  /* print number of matrix elements in all 3 dimensions */
+  fprintf(FieldMapFile, "%d %d %d\n", i_x_max, i_y_max, i_z_max) ;
+  (...)
+
+  /* inhomogeneous Field_sph */
+  for(i_x=1;i_x&lt;(i_x_max+1);i_x++)
+  {
     for(i_y=1;i_y&lt;(i_y_max+1);i_y++)
-    { 
-      for(i_z=1;i_z&lt;(i_z_max+1);i_z++) 
+    {
+      for(i_z=1;i_z&lt;(i_z_max+1);i_z++)
       {
-        (...)   
-   
+        (...)
+
         /* generate field vectors in spherical representation */
-        (...)   
-  
-        /* print out to file */ 
+        (...)
+
+        /* print out to file */
         fprintf(FieldMapFile, " %f  %f  %f   %f  %f  %f   %f  %f  %f \n",
-                              Pos[0], Pos[1], Pos[2], 
-                              Dim[0], Dim[1], Dim[2], 
-                              Field_sph[0], Field_sph[1], Field_sph[2]); 
+                              Pos[0], Pos[1], Pos[2],
+                              Dim[0], Dim[1], Dim[2],
+                              Field_sph[0], Field_sph[1], Field_sph[2]);
       }
     }
-  } 
+  }
   </pre>
   <p>
     That is, in a simplest example, a 2x2x2 map file of a homogeneous field of 100 x 10 x 10 cm <sup>3</sup> (L x W x H) of 100 Gauss in x-direction looks like that:
   </p>
   <pre>
   2    2    2
- -25.0000 -2.5000 -2.5000   50.0000  5.0000  5.0000   100.00  0.00  0.00 
- -25.0000 -2.5000  2.5000   50.0000  5.0000  5.0000   100.00  0.00  0.00 
- -25.0000  2.5000 -2.5000   50.0000  5.0000  5.0000   100.00  0.00  0.00 
- -25.0000  2.5000  2.5000   50.0000  5.0000  5.0000   100.00  0.00  0.00 
-  25.0000 -2.5000 -2.5000   50.0000  5.0000  5.0000   100.00  0.00  0.00 
-  25.0000 -2.5000  2.5000   50.0000  5.0000  5.0000   100.00  0.00  0.00 
-  25.0000  2.5000 -2.5000   50.0000  5.0000  5.0000   100.00  0.00  0.00 
-  25.0000  2.5000  2.5000   50.0000  5.0000  5.0000   100.00  0.00  0.00 
+ -25.0000 -2.5000 -2.5000   50.0000  5.0000  5.0000   100.00  0.00  0.00
+ -25.0000 -2.5000  2.5000   50.0000  5.0000  5.0000   100.00  0.00  0.00
+ -25.0000  2.5000 -2.5000   50.0000  5.0000  5.0000   100.00  0.00  0.00
+ -25.0000  2.5000  2.5000   50.0000  5.0000  5.0000   100.00  0.00  0.00
+  25.0000 -2.5000 -2.5000   50.0000  5.0000  5.0000   100.00  0.00  0.00
+  25.0000 -2.5000  2.5000   50.0000  5.0000  5.0000   100.00  0.00  0.00
+  25.0000  2.5000 -2.5000   50.0000  5.0000  5.0000   100.00  0.00  0.00
+  25.0000  2.5000  2.5000   50.0000  5.0000  5.0000   100.00  0.00  0.00
   </pre>
 
 
@@ -145,35 +145,35 @@
     The magnetic field can rotate about any of the axes X, Y or Z.
     A permanent magnetic field can be added to the rotating field. (This can be useful for simulations of RF-flippers and so NRSE instruments.)
     A random magnetic field can also be added <br>
-    If the bootstrap option is activated, the precession volume is devided into 2 parts. 
-    For the first part, the frequency of the rotating field and all permanent components are chosen as input data. 
+    If the bootstrap option is activated, the precession volume is devided into 2 parts.
+    For the first part, the frequency of the rotating field and all permanent components are chosen as input data.
     For the second part, all these parameters become negative (multiplied by -1.0).       <br>
     The spin precessions are treated classically i.e. this module only rotates the spin vectors belonging to trajectories which pass through the rectangular geometry.
     No attenuation is considered during the flight.
   </p>
   <pre>
-  ------ROTATING FIELD-WITH-PERMANENT-MAGNETIC-FIELD-------- 
-  
-  FORMULAS OF ROTATION: AROUND X AXIS 
-  B_x = B0_x 
-  B_y = B0_y + B_rot*sin(Omega*(T + TOF) + BeginPhase) 
-  B_z = B0_z + B_rot*cos(Omega*(T + TOF) + BeginPhase) 
-  
-  FORMULAS OF ROTATION: AROUND Y AXIS 
-  B_x = B0_x + B_rot*sin(Omega*(T + TOF) + BeginPhase) 
-  B_y = B0_y 
-  B_z = B0_z + B_rot*cos(Omega*(T + TOF) + BeginPhase) 
-  
-  FORMULAS OF ROTATION: AROUND Z AXIS 
-  B_x = B0_x + B_rot*cos(Omega*(T + TOF) + BeginPhase) 
-  B_y = B0_y + B_rot*sin(Omega*(T + TOF) + BeginPhase) 
-  B_z = B0_z 
-  
-  B0_x, B0_y, B0_z: components of permanent magnetic field [Gauss] 
-  B_rot           : strength amplitude) of rotating magnetic field in Gauss  
-  TOF             : time of flight of neutron from preceding modules for rotating field phase  
-  Omega           = 2*PI*omega/1000, omega = [Hz], Omega = [rad/ms]  
-  BeginPhase        in degree 
+  ------ROTATING FIELD-WITH-PERMANENT-MAGNETIC-FIELD--------
+
+  FORMULAS OF ROTATION: AROUND X AXIS
+  B_x = B0_x
+  B_y = B0_y + B_rot*sin(Omega*(T + TOF) + BeginPhase)
+  B_z = B0_z + B_rot*cos(Omega*(T + TOF) + BeginPhase)
+
+  FORMULAS OF ROTATION: AROUND Y AXIS
+  B_x = B0_x + B_rot*sin(Omega*(T + TOF) + BeginPhase)
+  B_y = B0_y
+  B_z = B0_z + B_rot*cos(Omega*(T + TOF) + BeginPhase)
+
+  FORMULAS OF ROTATION: AROUND Z AXIS
+  B_x = B0_x + B_rot*cos(Omega*(T + TOF) + BeginPhase)
+  B_y = B0_y + B_rot*sin(Omega*(T + TOF) + BeginPhase)
+  B_z = B0_z
+
+  B0_x, B0_y, B0_z: components of permanent magnetic field [Gauss]
+  B_rot           : strength amplitude) of rotating magnetic field in Gauss
+  TOF             : time of flight of neutron from preceding modules for rotating field phase
+  Omega           = 2*PI*omega/1000, omega = [Hz], Omega = [rad/ms]
+  BeginPhase        in degree
   </pre>
   <p>
     So for T+TOF=0, the magnetic field is directed vertically upwards for rotation about the X axis.
@@ -194,11 +194,11 @@
     Example:
   </p>
   <pre>
-   -1.0	100.0 
-   -0.5	120.0 
-    0.0	150.0 
-    0.5	170.0 
-    1.0	200.0 
+   -1.0	100.0
+   -0.5	120.0
+    0.0	150.0
+    0.5	170.0
+    1.0	200.0
   </pre>
   <p>
     The first row "Position" must have a increasing values. Minimal and maximal
@@ -240,7 +240,7 @@
           Horizontal rotation angle (about vertical axis) of the magnetic field volume.
           This is useful for the simulations of NRSE and/or SESANS instruments
         </td>
-        <td>-180° - 180°</td>
+        <td>-180Â° - 180Â°</td>
         <td>-i</td>
       </tr>
 
@@ -279,7 +279,7 @@
       <tr>
         <td>begin phase <br>[deg]</td>
         <td>Initial phase        </td>
-        <td>0° - 360°</td>
+        <td>0Â° - 360Â°</td>
         <td>-z</td>
       </tr>
       <tr>
@@ -419,7 +419,7 @@
     For a triangular prism, points D and H have to be set identical to C and G (see figure).
     Everything behind a '#' symbol is treated as a comment.
   </p>
-  
+
   <br>
   <h4> Parameters for module 'quadr_field' </h4>
   <br>

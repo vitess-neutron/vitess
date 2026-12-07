@@ -196,3 +196,9 @@ ma_focus:
     default: 0.0
     column: 0
     prefix: "-T"
+
+  help:
+    file: "monochromator"
+    summary: "The module ma_focus simulates a focusing monochromator or analyser built from a matrix of flat crystal elements, using the legacy monochr_analyser program."
+    markdown: |
+      The simulation of a curved focusing surface works with a matrix of crystal elements, as these monochromators are really constructed, therefore all positions, orientations and size parameters are needed: the number of elements horizontally and vertically, the horizontal and vertical radius of focusing, the vertical angle of the bottom row, the gaps between columns and rows and the allowed horizontal and vertical deviations from the exact crystal orientation. The focusing option selects between no focusing, constant wavelength, spherical, vertical cylinder and double focusing geometry, and for convenience the deviations relative to the corresponding main values given in the parameter file can be defined in and read from a properly formatted focus file. Crystal properties are given by the horizontal and vertical mosaic spread, the d-spread and its distribution and the experimentally determined peak reflectivity. This module uses the older program, which is kept for backward compatibility whereas only the new monochromator module will be maintained, so the ma_focus_new module is recommended.

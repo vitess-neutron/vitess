@@ -179,9 +179,15 @@ grid:
   - name: "wavemon"
     type: "float"
     label: "standard wavelength"
-    unit: "cm"
+    unit: "Ang"
     tooltip: "Wavelength for which the grid system is calculated"
     column: 2
     min: 0
     default: 0.0
     prefix: "-n"
+
+  help:
+    file: "spacewindow"
+    summary: "The module grid simulates the propagation to a multi-aperture collimator of rectangular or circular holes arranged in a regular ensemble."
+    markdown: |
+      The grid collimator represents a disk with multiple rectangular or circular apertures transmitting neutrons, and the size of the circular or rectangular disk and the distance from the former module to the current disk along the x-axis have to be given by the user, the disk being perpendicular to the x direction. The size and centre position of each aperture is defined in a parameter file that has to be created by the user, and the collimator disk can be shifted horizontally and vertically, the vertical shifting being useful to consider gravitational effects. That vertical shift can be calculated automatically by the module if the parameters belonging to the gravity option are set; at the same time the ideal sizes of the apertures are then calculated from the length of the grid system and from the distance between the beginning of the grid system and the current grid, so that the file describing the first grid item is sufficient for the whole grid system. Deviations of some parameters from ideal values can be simulated, and non-ideal absorption in the plate can be treated as well, the transmission being calculated as exp(-mu*pathlen) with the path length in the material obtained automatically from its thickness; the x-coordinates are reset to 0 at the end of the module as usual.

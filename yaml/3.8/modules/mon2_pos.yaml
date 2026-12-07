@@ -57,3 +57,9 @@ mon2_pos:
   - *monitor_Title_Filter
   - *monitor_FilterMinLambda
   - *monitor_FilterMaxLambda
+
+  help:
+    file: "monitor"
+    summary: "The module mon2_pos monitors the intensity distribution of the neutron beam as a function of the y and z position."
+    markdown: |
+      This module plots the intensity (n/s) of the neutron beam as a function of the horizontal and vertical position in a two-dimensional diagram. Monitor modules are needed to obtain information about the wavelength, time, divergence or position dependent intensity distribution of the neutron beam at the position where they are placed; they write the intensity and its variation as ASCII data into the monitor file, so that it can be visualised by the tool implemented in VITESS or by any graphics tool, and they do not influence the neutron beam unless the option exclusive counts is activated. Both axes have their own minimum, maximum and number of channels, and the trajectories can be restricted to a given colour and to given ranges of the remaining neutron parameters. Modules of this family exist for the combinations position, divergence, wave vector components, time of flight with wavelength, wavelength with divergence, horizontal position with horizontal divergence, vertical position with vertical divergence and radius with radial divergence; since practically all monitor functions are available with the generic module monitor2D, which allows any combination of two parameters including the neutron colour, they are practically obsolete, but mon2_pos and mon2_div will be kept in the future because many users like to go on using them.

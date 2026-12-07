@@ -30,3 +30,6 @@ source_ai:
     default: 10
     prefix: "-b"
     required: true
+
+  help:
+    summary: "Source which uses a Variational Autoencoder model with libtorch."

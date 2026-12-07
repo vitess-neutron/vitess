@@ -99,3 +99,9 @@ collimator_radial:
     column: 1
     prefix: "-s"
     required: true
+
+  help:
+    file: "collimator"
+    summary: "The module collimator_radial simulates a radial collimator around the sample by calculating the neutron path through a set of channels defining different directions in the horizontal plane."
+    markdown: |
+      The walls of the channels are vertical planes through the origin; a thickness of these blades can be considered but zero thickness works as well, and all walls are treated as completely absorbing. There is no separation in the vertical direction, but the entrance and exit heights of the collimator are taken into account. As the module collimator does, it calculates the neutron trajectory through the collimator and removes it from the simulation if it hits one of the absorbing walls, and otherwise propagates the neutrons to the end of the radial collimator. Furthermore an oscillation of the collimator can be treated: the orientation of the collimator at the time the neutron passes is then determined by a random choice within a given range, which allows the shadowing effect of the blades to be simulated and the extent of this effect to be estimated.

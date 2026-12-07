@@ -6,7 +6,16 @@ polariser_sm:
   parameters:
   - name: "Title_Files"
     type: "title"
-    label: "Reflectivity files"
+    label: "Input files"
+  - name: "sParFile"
+    type: "file"
+    plottable: false
+    editable: true
+    label: "Parameter file"
+    tooltip: "File containing the dimensions, channels, etc."
+    prefix: "-P"
+    required: true
+    default: "polariser_SM.par"
   - name: "sReflUpFile"
     type: "file"
     plottable: false
@@ -98,95 +107,102 @@ polariser_sm:
     tooltip: "vertical angle of the output frame, relative to input orientation"
     prefix: "-v"
 
-  - name: "Title_Geom"
-    type: "title"
-    label: "Size and Geometry of the polariser"
-  - name: "Depth"
-    type: "float"
-    label: "dimension X"
-    unit: "cm"
-    tooltip: "x-component of the size of the polarizer"
-    min: 0.001
-    prefix: "-d"
-    column: 0
-  - name: "Width"
-    type: "float"
-    label: "dimension Y"
-    unit: "cm"
-    tooltip: "y-component of the size of the polarizer"
-    min: 0.001
-    prefix: "-w"
-    column: 1
-  - name: "Height"
-    type: "float"
-    label: "dimension Z"
-    unit: "cm"
-    tooltip: "z-component of the size of the polarizer"
-    min: 0.001
-    column: 2
-    prefix: "-h"
-  - name: "nChannels"
-    type: "int"
-    label: "number of channels"
-    tooltip: "number of channels"
-    min: 1
-    prefix: "-n"
-    column: 0
-  - name: "Thickness"
-    type: "float"
-    label: "wall width"
-    unit: "cm"
-    tooltip: "thickness of the blades dividing the channels"
-    min: 0.001
-    prefix: "-T"
-    column: 1
+  # TODO: these are in the input file, update the module to read them directly
+  # - name: "Title_Geom"
+  #   type: "title"
+  #   label: "Size and Geometry of the polariser"
+  # - name: "Depth"
+  #   type: "float"
+  #   label: "dimension X"
+  #   unit: "cm"
+  #   tooltip: "x-component of the size of the polarizer"
+  #   min: 0.001
+  #   prefix: "-d"
+  #   column: 0
+  # - name: "Width"
+  #   type: "float"
+  #   label: "dimension Y"
+  #   unit: "cm"
+  #   tooltip: "y-component of the size of the polarizer"
+  #   min: 0.001
+  #   prefix: "-w"
+  #   column: 1
+  # - name: "Height"
+  #   type: "float"
+  #   label: "dimension Z"
+  #   unit: "cm"
+  #   tooltip: "z-component of the size of the polarizer"
+  #   min: 0.001
+  #   column: 2
+  #   prefix: "-h"
+  # - name: "nChannels"
+  #   type: "int"
+  #   label: "number of channels"
+  #   tooltip: "number of channels"
+  #   min: 1
+  #   prefix: "-n"
+  #   column: 0
+  # - name: "Thickness"
+  #   type: "float"
+  #   label: "wall width"
+  #   unit: "cm"
+  #   tooltip: "thickness of the blades dividing the channels"
+  #   min: 0.001
+  #   prefix: "-T"
+  #   column: 1
+  #
+  # - name: "Title_Field"
+  #   type: "title"
+  #   label: "Guide field"
+  # - name: "GuideFieldX"
+  #   type: "float"
+  #   label: "guide field X"
+  #   unit: "Oe"
+  #   tooltip: "strength of the magnetic guide field"
+  #   prefix: "-x"
+  #   column: 0
+  # - name: "GuideFieldY"
+  #   type: "float"
+  #   label: "guide field Y"
+  #   unit: "Oe"
+  #   tooltip: "strength of the magnetic guide field"
+  #   prefix: "-y"
+  #   column: 1
+  # - name: "GuideFieldZ"
+  #   type: "float"
+  #   label: "guide field Z"
+  #   unit: "Oe"
+  #   tooltip: "strength of the magnetic guide field"
+  #   prefix: "-z"
+  #   column: 2
+  #
+  # - name: "Title_Dir"
+  #   type: "title"
+  #   label: "Analysis direction"
+  # - name: "AnalysisDirX"
+  #   type: "float"
+  #   label: "analysis dir. X"
+  #   unit: ""
+  #   tooltip: "analysis direction of the polarizer"
+  #   prefix: "-X"
+  #   column: 0
+  # - name: "AnalysisDirY"
+  #   type: "float"
+  #   label: "analysis dir. Y"
+  #   unit: ""
+  #   tooltip: "analysis direction of the polarizer"
+  #   prefix: "-Y"
+  #   column: 1
+  # - name: "AnalysisDirZ"
+  #   type: "float"
+  #   label: "analysis dir. Z"
+  #   unit: ""
+  #   tooltip: "analysis direction of the polarizer"
+  #   prefix: "-Z"
+  #   column: 2
 
-  - name: "Title_Field"
-    type: "title"
-    label: "Guide field"
-  - name: "GuideFieldX"
-    type: "float"
-    label: "guide field X"
-    unit: "Oe"
-    tooltip: "strength of the magnetic guide field"
-    prefix: "-x"
-    column: 0
-  - name: "GuideFieldY"
-    type: "float"
-    label: "guide field Y"
-    unit: "Oe"
-    tooltip: "strength of the magnetic guide field"
-    prefix: "-y"
-    column: 1
-  - name: "GuideFieldZ"
-    type: "float"
-    label: "guide field Z"
-    unit: "Oe"
-    tooltip: "strength of the magnetic guide field"
-    prefix: "-z"
-    column: 2
-
-  - name: "Title_Dir"
-    type: "title"
-    label: "Analysis direction"
-  - name: "AnalysisDirX"
-    type: "float"
-    label: "analysis dir. X"
-    unit: ""
-    tooltip: "analysis direction of the polarizer"
-    prefix: "-X"
-    column: 0
-  - name: "AnalysisDirY"
-    type: "float"
-    label: "analysis dir. Y"
-    unit: ""
-    tooltip: "analysis direction of the polarizer"
-    prefix: "-Y"
-    column: 1
-  - name: "AnalysisDirZ"
-    type: "float"
-    label: "analysis dir. Z"
-    unit: ""
-    tooltip: "analysis direction of the polarizer"
-    prefix: "-Z"
-    column: 2
+  help:
+    file: "polariser"
+    summary: "The module polariser_sm simulates a multichannel supermirror polarizer built as a vertical stack of nearly horizontal, parallel plane mirrors."
+    markdown: |
+      The stack consists of rectangular, parallel plane mirrors with different reflectivity curves for up and down neutrons; the module assumes an odd number of channels, absorption on the left and right side of the stack, a polarizing magnetic field along the x-axis and identical reflectivities for all mirrors, and a stack of vertical mirrors can be realized using the frame module before and after this component. For any other situation the module sm_ensemble has to be used, and if the polarizer consists of only one mirror it is easiest to use the module pol_mirror, which allows horizontal and vertical mirror orientation. In addition to the geometry, the reflectivity data of the supermirror coating have to be given in a parameter file, so that the transmission and the polarization of the outgoing beam can be compared with the measured values.

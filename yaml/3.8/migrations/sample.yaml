@@ -1,0 +1,40 @@
+sample_elasticisotr:
+  parameters:
+    ScatHor:
+      rename: Theta
+    DelScatHor:
+      rename: dTheta
+    ScatVert:
+      rename: Phi
+    DelScatVert:
+      rename: dPhi
+sample_inelast:
+  parameters:
+    ScatHor:
+      rename: Theta
+    DelScatHor:
+      rename: dTheta
+    ScatVert:
+      rename: Phi
+    DelScatVert:
+      rename: dPhi
+sample_sq:
+  parameters:
+    ScatHor:
+      rename: Theta
+    DelScatHor:
+      rename: dTheta
+    ScatVert:
+      rename: Phi
+    DelScatVert:
+      rename: dPhi
+sample_powder:
+  parameters:
+    ScatHor:
+      rename: Theta
+    DelScatHor:
+      rename: dTheta
+    ScatVert:
+      rename: Phi
+    DelScatVert:
+      rename: dPhi

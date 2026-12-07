@@ -206,3 +206,9 @@ eval_elast:
     default: -1
     prefix: "-C"
     required: false
+
+  help:
+    file: "evaluation"
+    summary: "The module eval_elast evaluates elastic scattering such as powder diffraction or SANS into a one-dimensional spectrum of the chosen evaluation parameter."
+    markdown: |
+      The spectrum file contains the neutron intensities counted for each channel of the evaluation interval with respect to the evaluation parameter of interest. An application that is useful especially for integrating the peak intensities of a powder spectrum within the evaluation interval writes the integrated intensities to the intensity file; the ranges have to be defined in an info file that is simply a data file created before the run, where each line contains the centre of an integration interval and its width, so that the lines 0.1 0.2 and 0.3 0.1 mean integration between 0.0 and 0.2 with the result referred to the centre 0.1 and integration between 0.25 and 0.35 with the result referred to 0.3. Since the ranges of the info file must lie within the evaluation interval, a first run that only generates the spectrum file is recommended when the info file has to be defined appropriately.

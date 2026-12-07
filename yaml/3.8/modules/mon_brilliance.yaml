@@ -223,3 +223,9 @@ mon_brilliance:
     tooltip: "source frequency"
     column: 0
     prefix: "-f"
+
+  help:
+    file: "monitor"
+    summary: "The deprecated module mon_brilliance monitors the brilliance in a given phase space as a function of one parameter."
+    markdown: |
+      The brilliance is calculated in a one-dimensional diagram for any chosen variable parameter, namely time, wavelength, energy, y or z position, radial distance from the beam axis, horizontal, vertical or radial divergence. For continuous sources the brilliance calculated is always a time averaged brilliance, therefore time interval and frequency have to be left blank, and the same holds if the time averaged brilliance shall be calculated for pulsed sources; otherwise the brilliance is calculated in the given time range and needs to be normalized by the frequency, and if time is the variable parameter and no frequency is given, the frequency is taken from the simulation information file. Depending on the existence of a reference file the monitor file contains either the brilliance in n/(cm2 s sterad Angstrom) or the brilliance transfer, i.e. the fraction of the brilliance that is transferred from the source or another reference point to the position of the actual brilliance monitor, and to get correct results the brilliance monitors should be identical. Neutrons are only considered if their properties are within all given ranges, a missing value being regarded as plus or minus infinity, and the average and peak brilliance are written to the log file. Since the generic brilliance monitor mon1_brl provides the same functions, this module is practically obsolete and will not be ported to VITESS 4.

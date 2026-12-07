@@ -166,3 +166,9 @@ precessionfield:
     default: 0
     column: 2
     prefix: "-s"
+
+  help:
+    file: "magnetic_field"
+    summary: "The module precessionfield simulates the propagation and spin precession in a magnetic field that may vary in space but is constant in time."
+    markdown: |
+      The module simulates spin precessions in an inhomogeneous field given by an external field map file or in a homogeneous field defined by its size and the magnetic strength vectors. The spin precessions are treated classically, i.e. this module only rotates the spin vectors belonging to trajectories which pass through the rectangular geometry, and no attenuation is considered during the flight. The field can vary in space but is constant within areas of cuboid shape and constant in time, and the position of the output frame in the input frame can be shifted so that the geometry of a real field coil or permanent magnet assembly can be reproduced.

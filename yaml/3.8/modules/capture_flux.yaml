@@ -112,6 +112,12 @@ capture_flux:
     prefix: "-L"
     required: false
 
+  help:
+    file: "capture_flux"
+    summary: "The module capture_flux calculates the capture flux, the wavelength-weighted flux integral that is obtained from an activation measurement, at any point of the instrument."
+    markdown: |
+      The capture flux method is used to determine absolute flux values in a beam line: a gold foil is introduced for some hours and the activation of the gold is measured. Since the absorption probability of neutrons rises linearly with wavelength one does not get the real flux but the integral Phi_capture = integral phi(lambda) * lambda/lambda_ref dlambda, the reference wavelength usually being 1.798 Angstrom. The module calculates exactly this integral, thus allowing a direct comparison of a simulation with a measurement. The reference wavelength and the shape and size of the foil have to be given, and in addition the wavelength range contributing to the capture flux can be limited.
+
   views:
     WndType:
       0:

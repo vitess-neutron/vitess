@@ -1,7 +1,7 @@
 <!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
   <link rel="stylesheet" type="text/css" href="default.css"/>
   <link rel="shortcut icon" type="image/x-icon" href="vitess.ico" />
   <title>Modules Writeout</title>
@@ -37,10 +37,10 @@
     As one might investigate more than one of these effects in an instrument, it is necessary to reset the colour.
     If you give '1' as 'number of colours', all trajectories will set to colour 1.
     If you give 'N' colours, trajectory i (i&gt;=1) will get colour (i mod N),
-    i.e. the first will get colour 1, the second colour 2, ... the Nthe number 'N', the (N+1)th again colour 1, and so on.
-  <p>
+    i.e. the first will get colour 1, the second colour 2, ... the Nthe number 'N', the (N+1)th again colour 1, and so on.</p>
+  <p></p>
     <h4>Parameters for module 'spin_reset'</h4>
-  <p>
+  <p></p>
   <table cellpadding="2" cellspacing="2" border="1" width="100%">
     <tbody>
       <tr>
@@ -115,7 +115,7 @@
         <td valign="top"><b>Range or Values<br />  </b></td>
         <td valign="top"><b>Command Option<br />   </b></td>
       </tr>
-      <tr>
+      <tr></tr>
       <tr>
         <td valign="top">data format</td>
         <td valign="top">Format in which the input was written </td>
@@ -138,7 +138,7 @@
     </td>
     <td valign="top"> -  </td>
     <td valign="top">-A -B -D </td>
-    </tr>
+
     <tr>
       <td valign="top">Weight of the trajectories in file 1, 2, 3</td>
       <td valign="top">
@@ -363,39 +363,39 @@
   </p>
   The following information is written for each trajectory (or neutron) in VITESS format: <br />
   <pre>
-  column                                                                
-      1    ID of the trajectory.                         (e.g. AA000123456)                  
-      2    tracing information                           (T: tracing, N: no tracing)           
+  column
+      1    ID of the trajectory.                         (e.g. AA000123456)
+      2    tracing information                           (T: tracing, N: no tracing)
       3    'color' of the trajectory                     (reserved for the user's demands)
-      4    time of flight                        [ms]                                    
-      5    neutron wavelength                     [&Aring;]                               
-      6    intensity (or weight)                 [n/s]   (represented by the trajectory)     
-    7 - 9  x-,y-,z-coordinate of the position    [cm]    (with respect to the coordinate system provided by the module preceding <b>writeout</b>) 
-  10 -12  x-,y-,z-coordinate of the flight dir.         (direction cosinus) 
-  13 -15  x-,y-,z-coordinate of the spin 
+      4    time of flight                        [ms]
+      5    neutron wavelength                     [&Aring;]
+      6    intensity (or weight)                 [n/s]   (represented by the trajectory)
+    7 - 9  x-,y-,z-coordinate of the position    [cm]    (with respect to the coordinate system provided by the module preceding <b>writeout</b>)
+  10 -12  x-,y-,z-coordinate of the flight dir.         (direction cosinus)
+  13 -15  x-,y-,z-coordinate of the spin
   </pre>
   <br />
   The following information is written for each trajectory (or neutron) in McStas format: <br />
   <pre>
-  column                                                                
-      1    intensity (or weight)                 [n/s]   (represented by the trajectory)     
-    2 - 4  x-,y-,z-coordinate of the position     [m]    (with respect to the coordinate system provided by the module preceding <b>writeout</b>) 
+  column
+      1    intensity (or weight)                 [n/s]   (represented by the trajectory)
+    2 - 4  x-,y-,z-coordinate of the position     [m]    (with respect to the coordinate system provided by the module preceding <b>writeout</b>)
     5 - 7  x-,y-,z-coordinate of the speed       [m/s]
-      8    time of flight                         [s]                                    
-    9 -11  x-,y-,z-coordinate of the polarization 
+      8    time of flight                         [s]
+    9 -11  x-,y-,z-coordinate of the polarization
   </pre>
   <br />
   The following information is written for each trajectory (or neutron) in MCNP6 format: <br />
   <pre>
-  column                                                                
-      1    history                                [-]    not used, 0 written                           
-      2    ID                                     [-]    not used, 0 written          
-      3    weight                                [n/s]   (represented by the trajectory)     
-      4    neutron energy                        [MeV]                               
-      5    time of flight                    [shakes=1e-8s]                                    
-    6 - 8  x-,y-,z-coordinate of the position    [cm]    (with respect to the coordinate system provided by the module preceding <b>writeout</b>) 
-    9 -11  x-,y-,z-coordinate of the flight dir.         (direction cosinus) 
-    12    unused                                 [-]    not used, 0 written                             
+  column
+      1    history                                [-]    not used, 0 written
+      2    ID                                     [-]    not used, 0 written
+      3    weight                                [n/s]   (represented by the trajectory)
+      4    neutron energy                        [MeV]
+      5    time of flight                    [shakes=1e-8s]
+    6 - 8  x-,y-,z-coordinate of the position    [cm]    (with respect to the coordinate system provided by the module preceding <b>writeout</b>)
+    9 -11  x-,y-,z-coordinate of the flight dir.         (direction cosinus)
+    12    unused                                 [-]    not used, 0 written
   </pre>
 
 
@@ -404,4 +404,3 @@
 
 </body>
 </html>
- 

@@ -250,7 +250,7 @@ guide:
     plottable: false
     label: "MCPL file"
     tooltip: "name of the file for writing nuclear gamma and neutron events in MCPL format.  Giving a filename activates this option."
-    prefix: "-Z"
+    prefix: "-z"
 
   - name: "Title_Reflection"
     type: "title"

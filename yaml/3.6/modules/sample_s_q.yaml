@@ -177,7 +177,7 @@ sample_s_q:
     <<: *VtDataSrc
     options: ["VT_FR_FILE", "VT_AS_FCT"]
     default: "VT_FR_FILE"
-    prefix: "-G"
+    prefix: "-F"
     column: 0
   - name: "sStructFile"
     type: "file"

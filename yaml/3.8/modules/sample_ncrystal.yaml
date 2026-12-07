@@ -329,3 +329,9 @@ sample_ncrystal:
     column: 1
     default: 0.0
     prefix: "-U"
+
+  help:
+    file: "sample"
+    summary: "The module sample_ncrystal integrates the NCrystal sample database into the VITESS simulation framework."
+    markdown: |
+      This module facilitates advanced neutron transport simulations by enabling coherent and incoherent scattering, absorption and spin-flip effects in materials described using the scattering models of NCrystal. It computes the coherent and incoherent scattering cross sections for neutrons interacting with materials using the S(q,w) scattering kernel of NCrystal and it supports neutron spin-flip processes during incoherent scattering, and it handles multiple material geometries such as cylinders, spheres and hollow cylinders. If the state of matter of the sample is solid, the crystal directions are set in the laboratory frame independently from the orientation of the scattering volume, and the two offset angles allow aligning the scattering volume to the crystal axes if this is desired. The neutron scattering follows the process that VITESS propagates the neutron until the scattering point and that NCrystal then defines the probability of a scattering event and the final neutron properties.

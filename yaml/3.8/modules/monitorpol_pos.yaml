@@ -87,7 +87,7 @@ monitorpol_pos:
     tooltip: "x component of the direction vector representing the quantization direction"
     default: 1
     column: 0
-    prefix: "-r"
+    prefix: "-a"
     required: true
 
   - name: "diry"
@@ -97,7 +97,7 @@ monitorpol_pos:
     tooltip: "y component of the direction vector representing the quantization direction"
     default: 0
     column: 1
-    prefix: "-s"
+    prefix: "-b"
     required: true
 
   - name: "dirz"
@@ -107,5 +107,11 @@ monitorpol_pos:
     tooltip: "z component of the direction vector representing the quantization direction"
     default: 0
     column: 2
-    prefix: "-t"
+    prefix: "-c"
     required: true
+
+  help:
+    file: "monitor"
+    summary: "The module monitorpol_pos plots the polarization of the neutron beam as a function of the horizontal and vertical position in a two-dimensional diagram."
+    markdown: |
+      The polarization is evaluated in each of the position bins defined by the minimum, maximum and number of channels in horizontal and vertical direction, where the average neutron spin component parallel to the given analysis direction is determined from the spin of the trajectories falling into the bin. Monitor modules are needed to obtain information about the position dependent polarization distribution of the neutron beam at the position where they are placed; they write the result as ASCII data into the monitor file for visualisation by the tool implemented in VITESS or by any graphics tool, and they do not influence the neutron beam unless the option exclusive counts is activated. Since the generic module monitor2D allows polarisation analysis for any combination of two parameters, this module is practically obsolete, but it is kept for the users who prefer it.

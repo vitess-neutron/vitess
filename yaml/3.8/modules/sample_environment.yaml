@@ -125,3 +125,9 @@ sample_environment:
     min: 0.0001
     default: 65.0
     prefix: "-U"
+
+  help:
+    file: "sample_environment"
+    summary: "The module sample_environment simulates coherent and incoherent elastic scattering in a hollow cylindrical sample environment centred around the sample."
+    markdown: |
+      Since the beam has to pass through the sample environment twice, it has to be added twice to the list of components in the instrument, and for more than one sample environment all of them have to appear twice in the order in which the neutrons pass through them, each one being marked with the direction in for the modules before the sample and out for those after the sample. Coherent as well as incoherent scattering is treated, so data about the properties of each sample environment, that is size, scattering coefficients, structure factor file and unit cell volume, have to be given in a parameter file; the first sample environment defines the centre position of the sample and all sample environments, and the sample and all following sample environment modules have to give zero as their position to express that they are all concentric. Passing through the sample environment creates new trajectories: for each incoming trajectory, N trajectories for Bragg scattered neutrons, one for a transmitted neutron and, if the incoherent scattering cross section is greater than zero, also one for an isotropically scattered neutron, where N is the number of d-spacings in the structure factor file that fulfil the Bragg condition. The colour marking the coherently scattered neutrons can be set, the incoherently scattered neutrons are marked by a number one higher than the coherently scattered ones and the neutrons scattered at the sample can also be marked by a colour, so that scattering from all parts of sample and sample environment can be distinguished and separated later on.

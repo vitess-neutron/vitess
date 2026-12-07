@@ -122,3 +122,9 @@ sm_ensemble:
     column: 1
     default: 0.0
     prefix: "-v"
+
+  help:
+    file: "sm_ensemble"
+    summary: "The module sm_ensemble simulates an ensemble of up to 50 plane mirror or supermirror elements in any geometry, including branch geometries."
+    markdown: |
+      This can be used for the simulation of more complicated optical systems with branch geometry, for example one can use four elements as a normal guide and put one transparent element into this tilted by an angle relative to the main beam axis and use it as a polarizer, where both sides of the supermirror plates reflect. Shapes and positions of the elements have to be given in the file with the geometry and reflectivity data: the size and shape of each element are defined by giving the four corners in a plane perpendicular to the beam, the centre of each mirror is then moved to its final position and two rotations are executed to bring the mirror into the right orientation, and a triangular shape can also be treated by making three corners co-linear. The algorithm calculates the angle of inclination for each trajectory and decides about reflection or transmission depending on the reflectivity, and the reflectivity model used depends on the format of the parameter file: with the old format a reflectivity of 1 is assumed below the critical angle and 0 above the supermirror cut-off angle, decreasing linearly in between, whereas with the new format only the m number is given for spin-up and spin-down neutrons and the reflectivity is calculated according to the empirical model describing the behaviour of Swiss Neutronics mirrors. Visualisation of neutron paths or collision points is available, but only the first 10000 trajectories or points are visualised.

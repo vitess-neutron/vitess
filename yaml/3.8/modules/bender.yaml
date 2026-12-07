@@ -294,6 +294,16 @@ bender:
     prefix: "-r"
     min: 0
 
+  - name: "abut"
+    type: "float"
+    label: "abutment loss length"
+    unit: "cm"
+    tooltip: "Neutrons that hit the surface close to one of the ends of the guide(<= length) are rejected"
+    column: 1
+    min: 0.0
+    default: 0.0
+    prefix: "-a"
+
   - name: "visu"
     type: "bool"
     label: "visualisation"
@@ -335,3 +345,9 @@ bender:
     default: false
     column: 0
     prefix: "-t"
+
+  help:
+    file: "bender"
+    summary: "The module bender simulates a truly curved guide section whose surfaces are circles, optionally as a converging or diverging bender polarizer."
+    markdown: |
+      Bender is similar to the module guide using the bender option, but whereas a bended guide consists of several straight parts forming a polygon section, the bender surfaces are real circles, although straight surfaces are also possible; the surfaces lie in the x-z plane. The geometry is defined by the entrance and exit heights, the length and the radius of curvature, and spacing inside the bender can be introduced. Converging or diverging bender polarizers can be simulated with the polarization enabled or disabled; when it is enabled, an individual reflectivity file has to be given for each spin direction and each plane and neutrons having another quantization direction are rejected. Gravity is taken into account when the corresponding option is chosen, neutrons with a probability below the minimal weight are removed, and the roughness of the reflecting surface as well as the abutment loss, which rejects neutrons reflecting close to the exit edge, can be included. The module also offers a 2D visualization of the surfaces and of the trace of the neutron paths using the PGPLOT and G2 graphics libraries, showing at most the first 10000 trajectories on display, in a file or in both.

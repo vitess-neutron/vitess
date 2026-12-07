@@ -117,7 +117,7 @@ monitorpol_pos:
     tooltip: "x component of the direction vector representing the quantization direction"
     default: 1
     column: 0
-    prefix: "-r"
+    prefix: "-a"
 
   - name: "diry"
     type: "float"
@@ -125,7 +125,7 @@ monitorpol_pos:
     tooltip: "y component of the direction vector representing the quantization direction"
     default: 0
     column: 1
-    prefix: "-s"
+    prefix: "-b"
 
   - name: "dirz"
     type: "float"
@@ -133,4 +133,4 @@ monitorpol_pos:
     tooltip: "z component of the direction vector representing the quantization direction"
     default: 0
     column: 2
-    prefix: "-t"
+    prefix: "-c"

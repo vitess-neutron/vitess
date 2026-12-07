@@ -63,6 +63,12 @@ beamstop:
     prefix: "-H"
     required: false
 
+  help:
+    file: "beamstop"
+    summary: "The module beamstop simulates a rectangular or circular beamstop centred on the beam axis and removes every neutron that hits it."
+    markdown: |
+      The beamstop is regarded as a plane area at a given distance from the sample, and, since it is usually placed between sample and detector, it does not change the coordinate system in contrast to most other modules: the origin remains at the sample position, so that the distance given to the detector module is the distance to the sample in any case. Two options are available, either all neutrons are propagated to the plane through the beamstop or the neutrons remain at their positions. In both cases those neutrons that hit the beamstop or would hit it are removed; the first option only makes sense if the beamstop is in front of a planar detector, because otherwise the neutrons may not reach the plane through the beamstop or may end up behind the detector.
+
   views:
     eShape:
       VT_SQUARE:
