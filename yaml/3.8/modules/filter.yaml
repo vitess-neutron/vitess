@@ -108,3 +108,9 @@ filter:
     column: 0
     prefix: "-C"
     required: true
+
+  help:
+    file: "filter"
+    summary: "The module filter keeps only those trajectories whose parameters lie within given ranges, combining up to four parameter conditions with AND, OR or both."
+    markdown: |
+      Filtering is a numerical operation that does not have an equivalent in reality, although some instrument components have a similar task: only trajectories with values of the chosen parameters within the given ranges are considered further. In filter up to four parameters can be chosen and combined logically with AND, OR or the combination (par1 AND par2) OR (par3 AND par4) for sufficient flexibility.

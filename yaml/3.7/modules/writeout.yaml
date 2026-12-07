@@ -129,35 +129,35 @@ writeout:
     min: 0.0
     prefix: "-L"
     required: false
-  - name: "FilterWidthMin"
+  - name: "FilterYMin"
     type: "float"
     label: "y-pos min"
     unit: "cm"
     tooltip: "minimal horizontal position to be taken into account"
     column: 0
-    prefix: "-u"
+    prefix: "-y"
     required: false
-  - name: "FilterWidthMax"
+  - name: "FilterYMax"
     type: "float"
     label: "y-pos max"
     unit: "cm"
     tooltip: "maximal horizontal position to be taken into account"
     column: 1
-    prefix: "-U"
+    prefix: "-Y"
     required: false
-  - name: "FilterHeightMin"
+  - name: "FilterZMin"
     type: "float"
     label: "z-pos min"
     unit: "cm"
     tooltip: "minimal vertical position to be taken into account"
     column: 0
-    prefix: "-v"
+    prefix: "-z"
     required: false
-  - name: "FilterHeightMax"
+  - name: "FilterYMax"
     type: "float"
     label: "z-pos max"
     unit: "cm"
     tooltip: "maximal vertical position to be taken into account"
     column: 1
-    prefix: "-V"
+    prefix: "-Z"
     required: false

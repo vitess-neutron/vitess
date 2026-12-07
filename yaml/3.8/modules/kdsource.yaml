@@ -25,3 +25,5 @@ kdsource:
     default: true
     prefix: "-K"
 
+  help:
+    summary: "A source which increases the number of neutron trajectories - simulated by the external software - by creating new ones using the kernel density estimation method."

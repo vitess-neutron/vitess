@@ -273,3 +273,9 @@ sample_reflectom:
     default: 0.0
     prefix: "-K"
     column: 1
+
+  help:
+    file: "sample"
+    summary: "The module sample_reflectom simulates the sample of a reflectometer, taking the reflectivity data from a file."
+    markdown: |
+      The reflectivity data of a sample with specular scattering are taken from a file that contains the reflectivity R as a function of the momentum transfer Q, and to be able to get a simulated function R(Q) it is possible to simulate a reference measurement with a reference sample whose reflectivity is 1 for all Q values. If the offspecular scattering mode is desired, the reflectivity file should contain a look-up table of the reflectivity as a function of the incoming and the outgoing scattering vector component, where the incoming component is 2 pi divided by the wavelength times the sine of the angle between the sample and the beam axis and the outgoing components form an array of possible values, the specular case being the one equal to the incoming one and the negative value standing for the direct beam. Both the values for the incoming and for the outgoing components have to be given in ascending order, and the table is separated into blocks of constant incoming component.

@@ -113,6 +113,7 @@ writeout:
     min: -1
     prefix: "-C"
     required: false
+  # TODO: make consistent with monitor and filter modules
   - name: "FilterLambdaMin"
     type: "float"
     label: "lambda min"
@@ -130,35 +131,41 @@ writeout:
     min: 0.0
     prefix: "-L"
     required: false
-  - name: "FilterWidthMin"
+  - name: "FilterYMin"
     type: "float"
     label: "y-pos min"
     unit: "cm"
     tooltip: "minimal horizontal position to be taken into account"
     column: 0
-    prefix: "-u"
+    prefix: "-y"
     required: false
-  - name: "FilterWidthMax"
+  - name: "FilterYMax"
     type: "float"
     label: "y-pos max"
     unit: "cm"
     tooltip: "maximal horizontal position to be taken into account"
     column: 1
-    prefix: "-U"
+    prefix: "-Y"
     required: false
-  - name: "FilterHeightMin"
+  - name: "FilterZMin"
     type: "float"
     label: "z-pos min"
     unit: "cm"
     tooltip: "minimal vertical position to be taken into account"
     column: 0
-    prefix: "-v"
+    prefix: "-z"
     required: false
-  - name: "FilterHeightMax"
+  - name: "FilterYMax"
     type: "float"
     label: "z-pos max"
     unit: "cm"
     tooltip: "maximal vertical position to be taken into account"
     column: 1
-    prefix: "-V"
+    prefix: "-Z"
     required: false
+
+  help:
+    file: "writeout"
+    summary: "The module writeout records the trajectories delivered by the preceding module by writing them into an ASCII or binary event file."
+    markdown: |
+      The module can be inserted between two other VITESS modules or put to the end of the instrument, and it records the output of the preceding module by writing data sets of trajectories, or neutrons or events, into an ASCII or binary file. The data can be written in five different formats, namely VITESS, McStas, MCPL, MCNP and MCNPX, and for ASCII output the separator, space or tab, and the data format, float or exponential, have to be specified. It is possible to write all data sets, but there are also different options to select the trajectories that are written to the file; in any case all trajectories are written unchanged to the pipe for the following module, so the simulation is not disturbed by using this module, and the module itself can also be disabled to suppress writing the output. For the VITESS format the written parameters can be selected, and note that the output file needs something like 0.1 kByte per trajectory and may therefore become very large. The module read_in can read the data of the output file written by writeout or by a corresponding module in another simulation program, and the module read_in is an alternative to creating the neutron trajectories by the module source; to read and write data in MCPL format the utility mcpl by Thomas Kittelmann is used, which stores the trajectories in binary format, so its interface does not allow options like using several input files or ASCII format.

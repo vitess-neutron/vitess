@@ -1,7 +1,7 @@
 <!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <link rel="stylesheet" type="text/css" href="default.css">
   <link rel="shortcut icon" type="image/x-icon" href="vitess.ico" />
   <title>Sample Modules</title>
@@ -19,7 +19,7 @@
     <a href="#sample_sans"><b>sample_sans</b></a> is meant for samples in SANS measurements, but also allows isotropic scattering. <br />
     <a href="#sample_s_q"><b>sample_s_q</b></a> assuming any function S(Q) is more general. <br />
     <a href="#sample_reflectom"><b>sample_reflectom</b></a> is used for reflectometer samples. <br />
-    <a href="#sample_powder"><b>sample_powder</b></a> or 
+    <a href="#sample_powder"><b>sample_powder</b></a> or
     <a href="#sample_nxs"><b>sample_nxs</b></a> can be used for powder samples. <br />
     <a href="#sample_singcryst"><b>sample_singcryst</b></a> simulates scattering of a single crystal. <br />
     <a href="#sample_inelast"><b>sample_inelast</b></a> is used for inelastic virtual experiments. <br />
@@ -244,7 +244,7 @@
     The y-axis is defined as the horizontal axis to the left and the z-axis as the vertical one upwards.
     The module SANS sample uses the angles &theta; and &phi;.
     &theta; is defined as the angle between a vector a vector <b>R</b> defining the flight direction of the neutron and the +x-axis and covers a range of [0..&pi;].
-    &phi; is the angle between the projection of the vector r in the yz-plane and the +y-axis and has a range of [0..2&pi;[.
+    &phi; is the angle between the projection of the vector r in the yz-plane and the +y-axis and has a range of [0..2&pi;[.</p>
   <p>
     A neutron is written to the output by this module, if the neutron arrives
     at the sample surface after scattering. The coordinate system has still the
@@ -304,12 +304,12 @@
     Now it is possible to calculate the cross section for scattering into a solid angle &Omega;.
     For a discrete number of orientations (&theta;<sub>i</sub>,&phi;<sub>i</sub>):
   </p>
-  <p>
+  <p></p>
     <center>
       &sigma;<sub>coh</sub>(&Omega;) = d&sigma;/d&Omega; (&phi;<sub>max</sub>-&phi;<sub>min</sub>)(&theta;<sub>max</sub>-&theta;<sub>min</sub>)
       1/N<sub>i</sub> &sum; sin &theta;<sub>i</sub>
     </center>
-  </p>
+
   <p>
     (The meaning of N<sub>i</sub> is explained below). Here, we get:
   </p>
@@ -341,7 +341,7 @@
     P<sub>coh</sub> = G<sub>coh</sub> 4&pi; (&rho;<sub>p</sub>-&rho;<sub>s</sub>)<sup>2</sup> f<sub>p</sub> V<sub>p</sub> V<sub>smpl</sub>/A<sub>smpl</sub> F(<b>Q</b>)
     1/N<sub>i</sub> &sum; sin &theta;<sub>i</sub>
     <br>
-    = G<sub>coh</sub> 4&pi; (&rho;<sub>p</sub>-&rho;<sub>s</sub>)<sup>2</sup> f<sub>p</sub> V<sub>p</sub> </sub>L<sub>i </sub>F(<b>Q</b>) &sum; sin &theta;<sub>i</sub>
+    = G<sub>coh</sub> 4&pi; (&rho;<sub>p</sub>-&rho;<sub>s</sub>)<sup>2</sup> f<sub>p</sub> V<sub>p</sub> L<sub>i </sub>F(<b>Q</b>) &sum; sin &theta;<sub>i</sub>
     <br>
     =: G<sub>coh</sub> p<sub>coh</sub> 1/N<sub>i</sub> &sum; sin &theta;<sub>i</sub>
   </center>
@@ -394,7 +394,7 @@
   </p>
   <center>
     <p>
-      A<sub>t</sub> = exp{-L<sub>n </sub>(&mu;<sub>tot</sub> + &mu;<sub>abs</sub> &lambda;/1.798 &Aring)}
+      A<sub>t</sub> = exp{-L<sub>n </sub>(&mu;<sub>tot</sub> + &mu;<sub>abs</sub> &lambda;/1.798 &Aring;)}
     </p>
   </center>
 
@@ -404,7 +404,7 @@
     &mu;<sub>tot</sub> = &sigma;<sub>tot</sub>/v<sub>0</sub>
     denotes the total macroscopic scattering cross section to be interpreted
     as wavelength independent, &mu;<sub>abs</sub> = &sigma;<sub>abs</sub>/v<sub>0</sub>is the macroscopic absorption
-    cross section (to be provided for &lambda;= 1.798 &Aring).
+    cross section (to be provided for &lambda;= 1.798 &Aring;).
   </p>
   <p>
     For each incoming trajectory, N<sub>r </sub>- only coherent scattering
@@ -424,7 +424,7 @@
 
   <br />
   <h4>Module parameters</h4>
-  <p>
+  <p></p>
     <table border="1" width="95%">
       <tbody>
         <tr>
@@ -447,7 +447,7 @@
             In SANS, neutrons are always scattered in a cone around the positive x-axis <br />
             This parameter defines the edge of the cone, i.e. the maximal deviation from the forward direction.
           </td>
-          <td>0&deg - 180&deg</td>
+          <td>0&deg; - 180&deg;</td>
           <td>-M</td>
         </tr>
 
@@ -652,9 +652,9 @@
     Therefore, the number of trajectories per solid angle in this range depends on the choice of the range.
     To get the real flux into this solid angle, this has to be considered by the factors
   </p>
-  <p>
+  <p></p>
     <center>G<sub>inc </sub>= G<sub>coh </sub>= &Delta;&phi;/&pi; * &Delta;&theta;</center>
-  </p>
+
   <p>
     (see below). With the equation for the differential cross section (Squires,
     Thermal Neutron Scattering (5.29)):
@@ -781,14 +781,14 @@
         </td>
         <td>
           These parameters describe the solid angle covered by the detector.
-          The direction (&theta; &phi;) points to the middle of the covered area, which extends from [&theta;-&Delta;&theta; &theta;+&Delta;&theta;] and [&phi;-&Delta;&phi;, &phi;+&Delta&phi;].  <br>
+          The direction (&theta; &phi;) points to the middle of the covered area, which extends from [&theta;-&Delta;&theta; &theta;+&Delta;&theta;] and [&phi;-&Delta;&phi;, &phi;+&Delta;&phi;].  <br>
           &theta; is defined as the angle between +x-axis (main flight direction of the neutrons) and the Vector R to be described.
           &phi; is the angle between the +y-axis and the projection of R to the yz-plane. x,y and z form a right-handed system. <br>
           !!!Note: If you specify any of the parameters &Delta;&theta;, &theta;, &Delta;&phi; or &phi;, you must specify all of them.!!! <br>
           The default is a coverage of 4&pi;.
         </td>
         <td>
-          Example: 20&deg to 160&deg scattering to the right in +/-20&deg vert.:<br /> &theta;=90&deg, &Delta;&theta;=70&deg<br /> &phi;=180&deg &Delta;&phi;=20&deg
+          Example: 20&deg; to 160&deg; scattering to the right in +/-20&deg; vert.:<br /> &theta;=90&deg;, &Delta;&theta;=70&deg;<br /> &phi;=180&deg; &Delta;&phi;=20&deg;
         </td>
         <td>
           -D, -d, <br>
@@ -956,7 +956,7 @@
     Both, the values for q<sub>i</sub> and for q<sub>f,j</sub>, have to be in ascending order.
     A reflectivity table thus looks like this:
   </p>
-  <p>
+  <p></p>
     <pre>
        q<sub>i</sub>    q<sub>f,j</sub>   R(q<sub>i</sub>, q<sub>f,j</sub>) <br>
     0.0120  0.0030   0.00639
@@ -987,10 +987,10 @@
     Note that the reflectivity is calculated by interpolation both between the neighboring q<sub>i</sub> and the q<sub>f,j</sub> values in the same row.
     As a consequence, two lines are needed for both parameters
      a high number of q<sub>i</sub> and of q<sub>f,j</sub> values, both covering (for a given q<sub>i</sub>) a large q range are useful,
-     
+
     An empty line between two subsequent q<sub>i</sub>values is recommended to match the plotting format of gnuplot. An example file with a
     generic offspecular look-up table is provided in the FILES folder.
-  </p>
+
   <p>
     The reflectometry sample can also handle <b>incoherent isotropic scattering</b>.
     It requires information on the scattering path length &mu;, with P = &mu;x being the scattering probability (0.00288 1/cm for D<sub>2</sub>O), and on some detector parameters.
@@ -1057,7 +1057,7 @@
         <td>
           &theta;=0 means: no reflection, sample parallel to incoming beam<br>
           positive q.value means: reflection towards the positive z- or positive y-direction resp.<br>
-          for reflection by 2 &alpha; into the negative direction choose angles of &theta; = 180&deg - &alpha;
+          for reflection by 2 &alpha; into the negative direction choose angles of &theta; = 180&deg; - &alpha;
         </td>
         <td>-90&deg; .....90&deg;<br>typical. +1&deg;....+4&deg; </td>
         <td> -a </td>
@@ -1130,7 +1130,7 @@
           The specular signal is expected in the center of the detector.
         </td>
         <td> &gt; 0</td>
-        <td> -d - p -t </td>
+        <td> -d - p -t </td></tr>
     </tbody>
   </table>
 
@@ -1242,7 +1242,7 @@
     The y-axis is defined as the horizontal axis to the left and the z-axis as the vertical one upwards.
     The powder sample module uses the angles &theta; and &phi;.
     &theta; is defined as the angle between a vector <b>R</b> defining the flight direction of the neutron and the +x-axis and covers a range of [0..&pi;].
-    &phi; is the angle between the projection of the vector <b>R</b> to the yz-plane and the +y-axis and has a range of [0..2 &pi;[.
+    &phi; is the angle between the projection of the vector <b>R</b> to the yz-plane and the +y-axis and has a range of [0..2 &pi;[.</p>
   <p>
     A neutron is written to the output by this module, if the neutron arrives
     at the sample surface after scattering. The coordinate system has still the
@@ -1291,8 +1291,8 @@
     the sample. The values for |F<sub>d</sub>|<sup>2</sup>&nbsp; contain the Debye-Waller factor.
     <br>
     The direction of the trajectory i after the sample is given by (&theta;<sub>i</sub>, &phi;<sub>i</sub>).
-    The angle &theta;<sub>i</sub> is determined by &theta<sub>sc,i </sub>; &phi;<sub>i</sub>
-    is given by a Monte Carlo choice between &phi - &Delta;&phi; and &phi + &Delta;&phi;.
+    The angle &theta;<sub>i</sub> is determined by &theta;<sub>sc,i </sub>; &phi;<sub>i</sub>
+    is given by a Monte Carlo choice between &phi; - &Delta;&phi; and &phi; + &Delta;&phi;.
   </p>
   <p>
     In addition to the coherent scattering, incoherent scattering can be treated.
@@ -1324,7 +1324,7 @@
   <center>
     <p>
       G<sub>inc&nbsp; </sub> = &Delta;&phi;/&pi; * &Delta;&theta; <br>
-      G<sub>coh </sub> = &Delta;&phi;/&pi; </font>.
+      G<sub>coh </sub> = &Delta;&phi;/&pi; .
     </p>
   </center>
 
@@ -1344,18 +1344,18 @@
     For one incoming trajectory, N<sub>r</sub>(N<sub>coh</sub> + 1) trajectories are generated, where N<sub>r</sub> denotes the number of repetitions.
     Summing over these trajectories, the total probability for the scattering of a trajectory is then given by:
   </p>
-  <p>
+  <p></p>
     <center>
-      P = <font face="Symbol">(</font>G<sub>coh </sub>p<sub>coh,d</sub> + G<sub>inc </sub>p<sub>inc </sub>sin &theta;<sub>i</sub>) </font>A<sub>t</sub> / N<sub>r</sub>
-  </p>
+      P = <font face="Symbol">(</font>G<sub>coh </sub>p<sub>coh,d</sub> + G<sub>inc </sub>p<sub>inc </sub>sin &theta;<sub>i</sub>) A<sub>t</sub> / N<sub>r</sub>
+
   </center>
   <p>
     sin &theta;<sub>i</sub> considers the &theta;-dependence of the isotropic distribution of the scattering orientations.
     Due to considering all accessible Bragg peaks, N<sub>coh </sub>is often greater than 1, even if N<sub>r</sub> = 1.
-    So don't worry about obtaining more output than input trajectories.
-  <p>
+    So don't worry about obtaining more output than input trajectories.</p>
+  <p></p>
     <h4>Module parameters</h4>
-  <p>
+  <p></p>
     <table border="1" width="95%">
       <tbody>
         <tr>
@@ -1379,10 +1379,10 @@
             which extends from [&theta;-&Delta;&theta;, &theta;+&Delta;&theta;] and [&phi;-&Delta;&phi;, &phi;+&Delta;&phi;].<br>
             &theta; is the scattering angle defined as the angle between +x-axis (main flight direction of the neutrons) and the vector <b>R</b> describing the flight direction after scattering.
             &phi; is the direction on the cone defined as the angle between the +y-axis and the projection of R to the yz-plane. (x,y and z form a right-handed system.)<br>
-            The default is Theta=DelTheta=90&deg, Phi=DelPhi=180&deg corresponding to a coverage of 4&pi;.
+            The default is Theta=DelTheta=90&deg;, Phi=DelPhi=180&deg; corresponding to a coverage of 4&pi;.
           </td>
           <td>
-            Example: 20&deg to 160&deg scattering to the right in +/-20&deg vert.:<br /> &theta;=90&deg, &Delta;&theta;=70&deg<br /> &phi;=180&deg &Delta;&phi;=20&deg
+            Example: 20&deg; to 160&deg; scattering to the right in +/-20&deg; vert.:<br /> &theta;=90&deg;, &Delta;&theta;=70&deg;<br /> &phi;=180&deg; &Delta;&phi;=20&deg;
           </td>
           <td>-D, -d,<br>-P, -p</td>
         </tr>
@@ -1426,7 +1426,7 @@
 
       </tbody>
     </table>
-  <p>
+  <p></p>
     <h4>Sample file parameters</h4>
   <p>
     first an example (the order written to the sample file differs from the sequence chosen in the GUI): <br />
@@ -1581,18 +1581,18 @@
         <td>
           <em>
             Space Group Info (c) 1994-96 Ralf W. Grosse-Kunstleve<br><br>
-            Permission to use and distribute this software and its documentation for noncommercial use and without fee is hereby granted, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in the supporting documentation. It is not allowed to sell this software in any way. This software is not in the public domain.
+            Permission to use and distribute this software and its documentation for noncommercial use and without fee is hereby granted, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in the supporting documentation. It is not allowed to sell this software in any way. This software is not in the public domain.</em>
         </td>
       </tr>
-    </table></em>
+    </table>
   </center><br>
 
   The unit cell initialisation requires a number of input parameters:
   <UL>
-    <LI>Space group number (Sch&ouml;nflies and Hermann-Mauguin symbols are also possible),
-    <LI>Lattice parameters (<em>a, b, c, &alpha;, &beta; and &gamma;</em>),
-    <LI>Properties of atoms contributing to the unit cell (<em>&sigma;</span><sub>coh</sub></em>, <em>&sigma;</span><sub>inc</sub></em>, <em>&sigma;<sub>abs</sub></em>, <em>M</em> and <em>&theta;<sub>D</sub></em>)
-    <LI>Arrangment of atoms inside the unit cell (given by the Wyckoff position).
+    <LI>Space group number (Sch&ouml;nflies and Hermann-Mauguin symbols are also possible),</li>
+    <LI>Lattice parameters (<em>a, b, c, &alpha;, &beta; and &gamma;</em>),</li>
+    <LI>Properties of atoms contributing to the unit cell (<em>&sigma;<sub>coh</sub></em>, <em>&sigma;<sub>inc</sub></em>, <em>&sigma;<sub>abs</sub></em>, <em>M</em> and <em>&theta;<sub>D</sub></em>)</li>
+    <LI>Arrangment of atoms inside the unit cell (given by the Wyckoff position).</li>
   </UL>
   Each of these parameters is served by an nxs parameter file (see <a href="#section3.2">§3.2</a> for details). A unit cell is composed and the present lattice reflections and symmetry equivalent lattice planes are determined. As part of the initialisation of the virtual sample, the lattice distances <em>d</em>, structure factors <em>F</em> for all <em>hkl</em> Miller indices and the unit cell volume are calculated to provide the necessary parameters for the neutron cross section calculation.
 
@@ -1667,7 +1667,7 @@
         </td>
         <td> -D, -d, <br>&nbsp;-P, -p</td>
         <td>
-          Example: 20&deg to 160&deg scattering to the right in +/-20&deg vert.:<br /> &theta;=90&deg, &Delta;&theta;=70&deg<br /> &phi;=180&deg &Delta;&phi;=20&deg
+          Example: 20&deg; to 160&deg; scattering to the right in +/-20&deg; vert.:<br /> &theta;=90&deg;, &Delta;&theta;=70&deg;<br /> &phi;=180&deg; &Delta;&phi;=20&deg;
         </td>
       </tr>
       <tr>
@@ -1743,9 +1743,9 @@
 
   The sample_nxs module provides three geometry to be simulated (cylinder, sphere (ball), cuboid). Depending on the selected shape, thickness, height and width and/or radius need to be defined. The sample orientation is given by vector components:<br>
   <UL>
-    <LI>Cylinder: the vector is always perpendicular to the top of the cylinder (standard cyl. position (001), height along the z-axis).
-    <LI>Cuboid: Standard is the (1,0,0) direction, i.e. the sample has a thickness in x-direction, a width in y-direction and height in z-direction. By giving a different vector the whole sample is rotated in this direction, i.e. the planes separated by 'thickness' remain perpendicular to this vector.
-    <LI>Sphere: no values required.
+    <LI>Cylinder: the vector is always perpendicular to the top of the cylinder (standard cyl. position (001), height along the z-axis).</li>
+    <LI>Cuboid: Standard is the (1,0,0) direction, i.e. the sample has a thickness in x-direction, a width in y-direction and height in z-direction. By giving a different vector the whole sample is rotated in this direction, i.e. the planes separated by 'thickness' remain perpendicular to this vector.</li>
+    <LI>Sphere: no values required.</li>
   </UL>
   Another input file (nxs parameter file) is used to define a unit cell. If no input file is assigned or the path the file cannot be found, the sample_nxs module uses a fallback solution. By default an alpha-Fe (bcc) unit cell will be created and used for the simulation. Anything after the # character is interpreted as a comment.
   <p>
@@ -1794,24 +1794,24 @@ add_atom = Al 3.449 0.008 0.23 26.98 0.0 0.0 0.0
   <h4><a name="development">4. Further developments</a></h4>
   The first official sample_nxs module was release with Vitess 2.11. This sample_nxs version 1.1 was created to take advantage of an updated nxs library. Besides the implementation into Vitess, a sample module for McStas has been realised and is available from the <a href="http://www.mcstas.org/">McStas repository</a>. Furthermore, a <a href="http://geant4.cern.ch/">Geant4</a> module, called <a href="http://nxsg4.web.cern.ch/nxsg4/">NXSG4</a>, for proper simulations of thermal and cold neutrons through crystalline matter was developed. Last but not least, a number of users have successfully applied the nxs routines for their research activities. The list below references publications about the development and applications of nxs: <BR><BR>
   <UL>
-    <LI><a name="boin2011">M. Boin, A. Hilger, N. Kardjilov, S.Y. Zhang, E.C. Oliver, J.A. James, C. Randau &amp; R.C. Wimpory (2011)</a>, <em>J. Appl. Cryst.</em> <b>44</b>(5), 1040-1046, <a href="http://dx.doi.org/10.1107/S0021889811025970">doi:10.1107/S0021889811025970</a>
-    <LI><a name="strobl2011">Strobl, M.; Hilger, A.; Boin, M.; Kardjilov, N.; Wimpory, R.; Clemens, D.; M\"uhlbauer, M.; Schillinger, B.; Wilpert, T.; Schulz, C.; Rolfs, K.; Davies, C. M.; O'Dowd, N.; Tiernan, P. & Manke, I. (2011)</a>, <em>Nucl. Instrum. Methods Phys. Res., Sect. A</em> <b>651</b>, 149-155, <a href="http://dx.doi.org/10.1016/j.nima.2010.12.121">doi:10.1016/j.nima.2010.12.121</a>
-    <LI><a name="boin2012a">M. Boin (2012)</a>, <em>J. Appl. Cryst.</em> <b>45</b>, 603-607, <a href="http://dx.doi.org/10.1107/S0021889812016056">doi:10.1107/S0021889812016056</a>
-    <LI><a name="boin2012b">M. Boin, R.C. Wimpory, A. Hilger, N. Kardjilov, S.Y. Zhang, M. Strobl (2012)</a>, <em>J. Phys.: Conf. Ser.</em> <b>340</b>, 012022, <a href="http://dx.doi.org/10.1088/1742-6596/340/1/012022">doi:10.1088/1742-6596/340/1/012022</a>
-    <LI><a name="kittelmann2014">Kittelmann, T.; Stefanescu, I.; Kanaki, K.; Boin, M.; Hall-Wilton, R. & Zeitelhack, K. (2014)</a>, <em>J. Phys.: Conf. Ser.</em> <b>513</b>, 022017, <a href="http://dx.doi.org/10.1088/1742-6596/513/2/022017">doi:10.1088/1742-6596/513/2/022017</a>
-    <LI><a name="peetermans2014">Peetermans, S.; Tamaki, M.; Hartmann, S.; Kaestner, A.; Morgano, M. & Lehmann, E. H. (2014)</a>, <em>Nucl. Instrum. Methods Phys. Res., Sect. A</em> <b>757</b>, 28-32, <a href="http://dx.doi.org/10.1016/j.nima.2014.04.033">doi:10.1016/j.nima.2014.04.033</a>
+    <LI><a name="boin2011">M. Boin, A. Hilger, N. Kardjilov, S.Y. Zhang, E.C. Oliver, J.A. James, C. Randau &amp; R.C. Wimpory (2011)</a>, <em>J. Appl. Cryst.</em> <b>44</b>(5), 1040-1046, <a href="http://dx.doi.org/10.1107/S0021889811025970">doi:10.1107/S0021889811025970</a></li>
+    <LI><a name="strobl2011">Strobl, M.; Hilger, A.; Boin, M.; Kardjilov, N.; Wimpory, R.; Clemens, D.; M\"uhlbauer, M.; Schillinger, B.; Wilpert, T.; Schulz, C.; Rolfs, K.; Davies, C. M.; O'Dowd, N.; Tiernan, P. &amp; Manke, I. (2011)</a>, <em>Nucl. Instrum. Methods Phys. Res., Sect. A</em> <b>651</b>, 149-155, <a href="http://dx.doi.org/10.1016/j.nima.2010.12.121">doi:10.1016/j.nima.2010.12.121</a></li>
+    <LI><a name="boin2012a">M. Boin (2012)</a>, <em>J. Appl. Cryst.</em> <b>45</b>, 603-607, <a href="http://dx.doi.org/10.1107/S0021889812016056">doi:10.1107/S0021889812016056</a></li>
+    <LI><a name="boin2012b">M. Boin, R.C. Wimpory, A. Hilger, N. Kardjilov, S.Y. Zhang, M. Strobl (2012)</a>, <em>J. Phys.: Conf. Ser.</em> <b>340</b>, 012022, <a href="http://dx.doi.org/10.1088/1742-6596/340/1/012022">doi:10.1088/1742-6596/340/1/012022</a></li>
+    <LI><a name="kittelmann2014">Kittelmann, T.; Stefanescu, I.; Kanaki, K.; Boin, M.; Hall-Wilton, R. &amp; Zeitelhack, K. (2014)</a>, <em>J. Phys.: Conf. Ser.</em> <b>513</b>, 022017, <a href="http://dx.doi.org/10.1088/1742-6596/513/2/022017">doi:10.1088/1742-6596/513/2/022017</a></li>
+    <LI><a name="peetermans2014">Peetermans, S.; Tamaki, M.; Hartmann, S.; Kaestner, A.; Morgano, M. &amp; Lehmann, E. H. (2014)</a>, <em>Nucl. Instrum. Methods Phys. Res., Sect. A</em> <b>757</b>, 28-32, <a href="http://dx.doi.org/10.1016/j.nima.2014.04.033">doi:10.1016/j.nima.2014.04.033</a></li>
   </UL>
 
-  It is further planned to continue the development of the Vitess module to provide additional capabilities such as strain, texture and multiple scattering as it has been done for McStas [e.g. <a href="#boin2011">Boin et al., 2011</a>].</a>.
+  It is further planned to continue the development of the Vitess module to provide additional capabilities such as strain, texture and multiple scattering as it has been done for McStas [e.g. <a href="#boin2011">Boin et al., 2011</a>].
 
 
   <h4><a name="references">5. References</a></h4>
   <UL>
-    <LI><a name="binder1970">K. Binder (1970)</a>, <em>Phys. Stat. Sol. B</em> <b>41</b>(5), 767-779, <a href="http://dx.doi.org/10.1002/pssb.19700410233">doi:10.1002/pssb.19700410233</a>
-    <LI><a name="granada1984">J.R. Granada (1984)</a>, <em>Z. Naturforsch. Teil A</em> <b>39</b>, 1160-1167.
-    <LI><a name="grosse1995"> R.W. Grosse-Kunstleve (1995)</a>, <em>SgInfo - a Comprehensive Collection of ANSI C Routines for the Handling of Space Groups</em>, <a href="http://cci.lbl.gov/sginfo/">http://cci.lbl.gov/sginfo/</a>
-    <LI><a name="vogel2000">S.C. Vogel (2000)</a>, PhD thesis, Christian-Albrecht University, Kiel, Germany.
-    <LI><a name="freund1983">A.K. Freund (1983)</a>, <em>Nucl. Instr. Meth.</em> <b>213</b>, 495-501.
+    <LI><a name="binder1970">K. Binder (1970)</a>, <em>Phys. Stat. Sol. B</em> <b>41</b>(5), 767-779, <a href="http://dx.doi.org/10.1002/pssb.19700410233">doi:10.1002/pssb.19700410233</a></li>
+    <LI><a name="granada1984">J.R. Granada (1984)</a>, <em>Z. Naturforsch. Teil A</em> <b>39</b>, 1160-1167.</li>
+    <LI><a name="grosse1995"> R.W. Grosse-Kunstleve (1995)</a>, <em>SgInfo - a Comprehensive Collection of ANSI C Routines for the Handling of Space Groups</em>, <a href="http://cci.lbl.gov/sginfo/">http://cci.lbl.gov/sginfo/</a></li>
+    <LI><a name="vogel2000">S.C. Vogel (2000)</a>, PhD thesis, Christian-Albrecht University, Kiel, Germany.</li>
+    <LI><a name="freund1983">A.K. Freund (1983)</a>, <em>Nucl. Instr. Meth.</em> <b>213</b>, 495-501.</li>
   </UL>
 
   <div class="back-to-top"><a href="#top">Back to Top</a></div>
@@ -1959,7 +1959,7 @@ add_atom = Al 3.449 0.008 0.23 26.98 0.0 0.0 0.0
       <tr>
         <td> output angle <br> horizontal, vertical <br> [deg] </td>
         <td> a frame rotation about the Z axis and then a rotation about the (new) Y axis defines a new orientation for the neutrons written to the output </td>
-        <td> hor: -180&deg ... 180&deg <br /> vert: -90&deg ... 90&deg <br /> default: 0&deg 0&deg  </td>
+        <td> hor: -180&deg; ... 180&deg; <br /> vert: -90&deg; ... 90&deg; <br /> default: 0&deg; 0&deg;  </td>
         <td> -u -U </td>
       </tr>
       <tr>
@@ -2429,11 +2429,11 @@ add_atom = Al 3.449 0.008 0.23 26.98 0.0 0.0 0.0
   <br /><br />
   <h2 id="sample_ncrystal"><font size="+1"> VITESS Module 'sample_ncrystal' for scattering with NCrystal sample database.</font></h2>
   <p>
-    
+
 
     This module integrates the NCrystal library into the Vitess simulation framework. <br>
     This module facilitates advanced neutron transport simulations by enabling coherent and incoherent scattering, absorption, and spin-flip effects in materials described using NCrystal's scattering models.<br>
-  
+
     The module computes scattering cross-sections (coherent and incoherent) for neutrons interacting with materials using NCrystal's S(q,w) scattering kernel.<br>
     It supports neutron spin-flip processes during incoherent scattering.<br>
     It handles multiple material geometries such as cylinders, spheres, and hollow cylinders.<br>
@@ -2444,7 +2444,7 @@ add_atom = Al 3.449 0.008 0.23 26.98 0.0 0.0 0.0
     2. Ncrystal defines the probability of a scattering event and defines the final neutron properties.<br>
     3. Vitess reads the neutron properties from NCrystal and propagates further.<br>
 
-    <h5>Workflow</h5>
+    </p><h5>Workflow</h5>
 
 	  A material is initialized using the NCrystal configuration string (configString).<br>
     The material information is logged.<br>
@@ -2469,7 +2469,7 @@ add_atom = Al 3.449 0.008 0.23 26.98 0.0 0.0 0.0
     <h5>Sample material setup</h5>
 
     To use NCrystal materials, Vitess generates a valid configuration string based on the following input, provided by the user in the module GUI:
-     
+
     <table border="1" cellpadding="5" width="95%">
       <tbody>
         <tr>
@@ -2492,7 +2492,7 @@ add_atom = Al 3.449 0.008 0.23 26.98 0.0 0.0 0.0
         </tr>
         <tr>
           <td>Solid sample <br>[yes/no]</td>
-          <td>If the sample is solid please insert the desired crystal axis directions. If no, 
+          <td>If the sample is solid please insert the desired crystal axis directions. If no,
             please give default values.</td>
           <td>yes/no</td>
           <td>-s</td>
@@ -2685,10 +2685,10 @@ add_atom = Al 3.449 0.008 0.23 26.98 0.0 0.0 0.0
         </tr>
       </tbody>
     </table>
-    
+
     For more information about NCrystal, please visit the repository pagea at <a href="https://github.com/mctools/ncrystal" target="_blank">https://github.com/mctools/ncrystal</a>.
 
-  </p>
+
 
   <hr>
   <div class="back-to-top"><a href="#top">Back to Top</a></div>

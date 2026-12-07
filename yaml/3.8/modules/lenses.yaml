@@ -312,3 +312,9 @@ lenses:
     column: 0
     default: false
     prefix: "-z"
+
+  help:
+    file: "optical_elements"
+    summary: "The module lenses simulates a refractive neutron lens or a stack of such lenses with spherical or parabolic surface geometry."
+    markdown: |
+      The first choice is the number of lenses, which is very important because of the very small refractive index of all materials for neutron waves: to obtain an appropriate focal distance of 10 to 20 m a stack of usually 5 to 20 lenses has to be used, and simulating only one lens would require a long pipe with many lens modules, which is very uncomfortable and slows down the simulation, so the lenses of the stack are simply placed as described in the module documentation. Two kinds of lenses are included in the module, a lens with spherical geometry and one with parabolic geometry, and the geometry has to be chosen before the geometry of the lens itself is described.

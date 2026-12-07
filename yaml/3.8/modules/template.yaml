@@ -81,3 +81,9 @@ template:
     default: "NO_AXIS"
     prefix: "-Q"
     required: true
+
+  help:
+    file: "new_module"
+    summary: "The module template is a skeleton module that serves as a starting point for developing a custom VITESS module."
+    markdown: |
+      This tutorial-like module guides you through creating a custom VITESS module, and as an example the source file template.c is provided in the SRC directory; a copy of this template can be made and worked on. There are four important steps to consider when developing a module: writing the module source code in C or C++ and including it in the SRC folder, including the module in the Makefile located in SRC/Makefile and compiling the software to generate the binary, and including the module in the graphical user interface, after which the new binary is located in the MODULES folder and the module appears in the GUI. To make use of all the functionalities offered by VITESS, such as the live mode and the visualisation, and to document what the module does, a few more optional steps are encouraged: adding a YAML file describing the module, adding the ability to visualise the module, and adding the help file relative to the new module.

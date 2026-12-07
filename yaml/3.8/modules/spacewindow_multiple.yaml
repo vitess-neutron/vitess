@@ -96,3 +96,9 @@ spacewindow_multiple:
     column: 0
     prefix: "-T"
     min: 0
+
+  help:
+    file: "spacewindow"
+    summary: "The module spacewindow_multiple simulates the propagation to an ensemble of up to 100 rectangular or circular apertures in any geometry."
+    markdown: |
+      The module simulates free propagation of neutrons from the origin to a multi-aperture collimator of circular slits, or it just characterises a space region of interest, and this collimator represents a window with multiple holes with an ideally absorbing circular plate transmitting the neutrons. The influence of gravity can be included in the calculation or omitted; if gravity is included, neutrons travel from the plane x=0 to the collimator plane on parabolic trajectories, which is very useful for simulating a SANS instrument with pinhole collimation over long distances for the long wavelength range. The radius of the circular plate has to be given by the user, while the radius and centre position of each hole are described in a parameter file that must be created by the user, where the number of lines equals the number of holes and the number of holes for each collimator must be less than 100. As in the other propagation modules, the x-coordinates are reset to 0 after the propagation is finished.

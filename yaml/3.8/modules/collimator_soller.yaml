@@ -67,3 +67,9 @@ collimator_soller:
     column: 2
     prefix: "-a"
     required: false
+
+  help:
+    file: "collimator"
+    summary: "The module collimator_soller simulates a Soller or radial collimator in an approximate way by imposing a triangular divergence transmission function on the neutrons."
+    markdown: |
+      In contrast to the module collimator, this module simulates a collimator by allowing a certain divergence range in the x-y plane described by a triangular distribution characterising the probability that a neutron of a certain divergence passes through the collimator; the maximal possible divergence corresponds to the width w and length l of a Soller channel through tan(delta_phi) = w/l, the FWHM of the probability distribution equals this divergence and the peak is centred at zero divergence. Neither the neutron positions and directions nor the frame of reference are changed, so entrance and exit area should be simulated in addition using the module slit or window to allow for the spatial limitation and to take care of the propagation. A radial collimator can be described as well by giving the direction of the first channel, the number of channels and an additional angular spacing, the collimation centres being placed at higher angles with a gap of twice the divergence plus that spacing between two centres. This method of simulating collimation is a good approximation; since the collimator has no size in this module, fixed sizes are assumed for the visualization.

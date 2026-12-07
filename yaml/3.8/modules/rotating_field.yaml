@@ -338,3 +338,9 @@ rotating_field:
     default: false
     column: 2
     prefix: "-T"
+
+  help:
+    file: "magnetic_field"
+    summary: "The module rotating_field simulates the propagation and spin precession in a magnetic field that is the superposition of a rotating field and a constant field."
+    markdown: |
+      The magnetic field can rotate about any of the axes x, y or z, a permanent magnetic field can be added to the rotating field, which is useful for the simulations of RF flippers and NRSE instruments, and a random magnetic field can also be added. If the bootstrap option is activated, the precession volume is divided into two parts: for the first part the frequency of the rotating field and all permanent components are chosen as input data, while for the second part all these parameters become negative, i.e. are multiplied by -1.0. The spin precessions are treated classically, i.e. this module only rotates the spin vectors belonging to trajectories which pass through the rectangular geometry, and no attenuation is considered during the flight. The calculated amplitude of the rotating field can be found in the VITESS output window and can be used as input for the amplitude of the rotating magnetic field.

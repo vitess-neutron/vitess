@@ -1,7 +1,7 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <link rel="stylesheet" type="text/css" href="default.css">
     <link rel="shortcut icon" type="image/x-icon" href="vitess.ico" />
     <title>Template module</title>
@@ -14,7 +14,7 @@
 <p>
 
   This tutorial will guide you to create a custom Vitess module.<br> There are four important steps to consider when developing a module:
-
+  </p>
   <ul>
     <li><a href="#write">Write the module</a> source code in C or C++ and include it in the SRC folder.</li>
     <li>Include the module in the <a href="#makefile">Makefile</a> located in `SRC/Makefile` and compile the software to generate the binary.</li>
@@ -32,9 +32,10 @@ Therefore, we encourage you to consider and go through a few more optional steps
 </ul>
 
 </p>
-<p>
+
   <h2 id="write"><font size="+1">1. Write your module</font></h2>
 
+  <p>
   As example we provide <code>template.c</code> source file in the <code>SRC</code> directory.
   <br>These templates serve as en example on how to create your own module. You can make a copy of this template and work on that.
   <br>A first consideration, is that modules are defined by a module ID. These are listed in a <code>typdef enum</code> that is in <code>defines.h</code>.\
@@ -58,10 +59,11 @@ Therefore, we encourage you to consider and go through a few more optional steps
     <br>Some function in <code>general.c</code> in <code>init.c</code> facilitate handling structures or files, e.g. <code>CopyVector</code>, <code>InitRotMatrix</code>, <code>LinesInFile</code>, <code>InitNeutron</code>.
     <br>There are some auxiliary functions also to convert between physical properties, like for example <code>ENERGY_FROM_LAMBDA</code> or <code>LAMBDA_FROM_V</code>. These functions can be found in <code>general.c</code> and may be useful for you specific module.
 </p>
-<p>
+
   <h2 id="makefile"><font size="+1">2. Include the module in the Makefile and compilation</font></h2>
 
-  To be able to compile the Vitess software with your newly generated module it is necessary to include it into the `Makefile` which is located in `SRC/Ḿakefile`:
+  <p>
+  To be able to compile the Vitess software with your newly generated module it is necessary to include it into the `Makefile` which is located in `SRC/Makefile`:
 
   `ALL = ascii2bin \ ... \ writeout \ template`.
 
@@ -91,10 +93,10 @@ Therefore, we encourage you to consider and go through a few more optional steps
 
   Now you have your module included in the vitess package and you can already add it to a command line pipeline to start using it!
 </p>
-<p>
 
   <h2 id="gui"><font size="+1">3. Include the module to the Graphical User Interface (GUI)</font></h2>
 
+  <p>
   First you need to modify <code>GUI/vitess.tcl</code>.
   <br>This part is optional if you intend to use the module by means of the GUI (recommended).
   <br>GUI files are inside the <code>GUI</code> folder. It is necessary to modify the <code>vitess.tcl</code> file to include a module by means of including the following lines (follow the other modules as an example).
@@ -125,18 +127,17 @@ Therefore, we encourage you to consider and go through a few more optional steps
   <br>If you intend to add more parameters, just add more containers <code>{}</code> into the <code>set</code>.
   <br>You can grab ideas on how to use these by looking at other modules.
 </p>
-<p>
 
   <h2 id="yaml"><font size="+1">4. Add the YAML file (Optional)</font></h2>
 
+  <p>
   This if for the module compatibility, because a YAML file will be required from version 4.0 onwards. This file should be located in the `YAML` folder of the VITESS directory. For general guidelines on how to create the YAML file, visit  <a href="https://iffgit.fz-juelich.de/vitess/vitess-python/-/wikis/Vitess%20YAML%20file%20format"> YAML files description. </a>
 
   The YAML files are simple to read and you can get the basic ingredients by reading the YAML files of other modules.
 </p>
 
-<p>
   <h2 id="visualise"><font size="+1">5. Add the ability to visualise the module.</font></h2>
-</p>
+
 <ul>
   <li>The following code changes are necessary in <code>defines.h</code>:</li>
   <ul>
@@ -170,8 +171,9 @@ Therefore, we encourage you to consider and go through a few more optional steps
     <li>Add the relative case to the function <code>geom2X3D</code>.</li>
   </ul>
 </ul>
-<p>
+
   <h2 id="help"><font size="+1">6. Add the help file relative to your new module.</font></h2>
+  <p>
   This is easily done by adding a new html file to the <code>WWW</code> directory.
   <br>If you're developing a module, you know the importance of clear, comprehensive documentation. It's not just a nice-to-have; it's essential for the long-term success and maintainability of any project.
   <br>Imagine the next person (or even future you) working with this well-written documentation can make their experience smoother, faster, and much more productive.

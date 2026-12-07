@@ -160,3 +160,9 @@ ma_focus_new:
     default: 0.0
     prefix: "-T"
     required: true
+
+  help:
+    file: "monochromator"
+    summary: "The module ma_focus_new simulates a focusing monochromator or analyser as a matrix of flat crystal elements, using the new monochromator program."
+    markdown: |
+      The simulation of a curved focusing surface works with a matrix of crystal elements, as these monochromators are really constructed, so all positions, orientations and size parameters are needed: the number of crystal elements horizontally, vertically and in layers along the incoming beam, the horizontal and vertical radius of focusing, the angular offset of the bottom row relative to the monochromator centre, the gaps between columns and rows and the horizontal and vertical deviation from the exact crystal orientation. The focusing option selects between no focusing, constant wavelength, spherical, vertical cylinder and double focusing geometry, and the radii have a different meaning in each of them, for example the distance from the sample centre to the bottom row of the matrix for lambda-focusing, the radius of the sphere for a spherical arrangement or the radius of the vertical cylinder; if the number of layers is larger than one, the spacing between two sequential layers and the maximum layer declination are used in addition. As the other variants of the new module it supports the transmission geometry and the creation of a transmitted beam in addition to the one reflected by the crystal lattice, and it normalises the outgoing neutrons properly if the peak reflectivity and realistic, non-zero values for mosaicity and d-spread are given.

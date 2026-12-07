@@ -1,7 +1,7 @@
 <!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <link rel="stylesheet" type="text/css" href="default.css">
   <link rel="shortcut icon" type="image/x-icon" href="vitess.ico" />
   <title>Module Detector</title>
@@ -40,7 +40,7 @@
         <td valign="top">monitor file</td>
         <td valign="top">The monitor output file contains the 2D intensity distribution on the detector</td>
         <td valign="top">   </td>
-        <td valign="top">-O </td>
+        <td valign="top">-O </td></tr>
       <tr>
         <td>geometry<br> [-] </td>
         <td> The geometry parameter specifies the overall geometry of the detector, which can either be <i>flat</i> (i.e. rectangular) or <i>cylindrical</i>. </td>
@@ -80,7 +80,7 @@
       <tr>
         <td> min. angle, max. angle<br> [deg] </td>
         <td> Angular range covered by a cylindrical or banana shaped detector (Not used for the rectangular detector geometry). </td>
-        <td> -180° , 180° </td>
+        <td> -180Â° , 180Â° </td>
         <td> -a, -A </td>
       </tr>
 
@@ -107,10 +107,10 @@
     The <b>detector</b> module simulates a 3D detector array, which may have a rectangular or cylindrical geometry.
     The coordinate system (x,y,z) is defined by the preceding module (the origin being e.g. the centre of a sample) and
     is <u>not</u> altered by the detector module. The centre of the detector
-    is given in spherical coordinates, with &#977 [0;180&deg;]
-    the angle between the position vector and the +x-axis and &#966 [0;360&deg;] the angle between the projection of
-    the position vector to the yz-plane and the +y-axis (&#977&gt;0;&#966=0
-    points along the +y-axis, &#977&gt;0;&#966=90&deg;
+    is given in spherical coordinates, with &#977; [0;180&deg;]
+    the angle between the position vector and the +x-axis and &#966; [0;360&deg;] the angle between the projection of
+    the position vector to the yz-plane and the +y-axis (&#977;&gt;0;&#966;=0
+    points along the +y-axis, &#977;&gt;0;&#966;=90&deg;
     along the +z-axis, a.s.o.). The distance (length of the position vector
     pointing from the origin to the detector surface centre) has also to
     be specified as well as the total height, width and thickness of the detector
@@ -120,13 +120,13 @@
 
   <p>
     <u>Overall detector geometry</u> <br>
-    The centre of a rectangular (<i><u>flat</i></u>) detector can be every
+    The centre of a rectangular (<i><u>flat</u></i>) detector can be every
     point in space and is defined by the <i>distance</i> and the
-    angles <i>&#977</i> and <i>&#966</i>. The surface can be incline w.r.t. the
-    position vector by the angles <i>&#977_n</i> and <i>&#966_n</i> defining the
+    angles <i>&#977;</i> and <i>&#966;</i>. The surface can be incline w.r.t. the
+    position vector by the angles <i>&#977;_n</i> and <i>&#966;_n</i> defining the
     direction of the surface normal in the coordinate system which has the detector
     position as x-axis. The surface is perpendicular to the position
-    vector for &#977=0&deg;. <br>
+    vector for &#977;=0&deg;. <br>
     The <i><u>cylindrical</u></i> detector is restricted to three orientations (the cylinder axis
     will always point along one of the axes of the coordinate system) and the centre (=middle of the cylinder arch) of this detector type always
     lies in the 0-plane perpendicular to the cylinder axis (i.e. z=0 for a cylinder
@@ -134,12 +134,12 @@
     above and the cylinder centre itself is always
     fixed at the origin position (==&gt; inner cylinder radius = <i>distance</i> to
     detector arch centre).
-    Due to these restrictions, the following constraints apply to &#966 and &#977
+    Due to these restrictions, the following constraints apply to &#966; and &#977;
     for a cylinder axis along the  <br />
-    - z-axis: &#966=0&deg; or 180&deg; defines +y or -y direction <br />
-    - y-axis: &#966=0&deg; or 180&deg; defines +z or -z direction <br />
-    - x-axis: &#977=90&deg; (will be set to 90&deg; if other input is given), only
-    &#966 defines the arch position  <br />
+    - z-axis: &#966;=0&deg; or 180&deg; defines +y or -y direction <br />
+    - y-axis: &#966;=0&deg; or 180&deg; defines +z or -z direction <br />
+    - x-axis: &#977;=90&deg; (will be set to 90&deg; if other input is given), only
+    &#966; defines the arch position  <br />
     The extension of the detector in direction of the cylinder axis is given by the
     input variable <i>height</i> for all cylinder orientations, and the covered
     angular range is calculated from the <i>width</i> and the <i>distance</i>
@@ -174,24 +174,24 @@
     output accordingly. The position of interaction along the flight path of
     the neutron in the detector will be given by a Monte Carlo choice and the
     neutron's probability weight is multiplied by the interaction probability
-    calculated from the total scattering cross-section &#963, the particle density
+    calculated from the total scattering cross-section &#963;, the particle density
     N and the length until scattering l as <br>
-    N&#963 &#8901 exp(-N&#963 &#8901l) &#8901 L/N<sub>rep</sub> &#8901
-    &#949<sub>mod</sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1). <br>
+    N&#963; &#8901; exp(-N&#963; &#8901;l) &#8901; L/N<sub>rep</sub> &#8901;
+    &#949;<sub>mod</sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1). <br>
     The total length in the detector L divided by the number of <i>repetitions</i> N<sub>rep</sub>
     is used as normalization and represents the distance over which the probability is assumed to be constant. <br>
-    &#949<sub>mod</sub> is an optional modifyer that can be used to take
-    losses due to e.g. secondary particle production into account, since &#963
+    &#949;<sub>mod</sub> is an optional modifyer that can be used to take
+    losses due to e.g. secondary particle production into account, since &#963;
     contains only the interaction of neutrons with the absorber/converter
     material. The wavelength dependence of this interaction is calculated by a
     linear approximation from the tables at NNDC
-    (http://www.nndc.bnl.gov/sigma/index.jsp?as=10&lib=endfb7.1&nsub=10). Currently
+    (http://www.nndc.bnl.gov/sigma/index.jsp?as=10&amp;lib=endfb7.1&amp;nsub=10). Currently
     implemented are <sup>3</sup>He, <sup>10</sup>B
     and <sup>6</sup>Li. The particle density N is calculated from either gas
     pressure and temperature in case of <sup>3</sup>He and BF<sub>3</sub>, or
-    directly given as input variable <i>atom density</i> for solid materials. The latter case assumes two converter layers per detector layer, i.e. the absolute converter thickness is 2 &#8901 <i>number of layers</i> &#8901 <i>solid lauer thickness</i>.<br>
+    directly given as input variable <i>atom density</i> for solid materials. The latter case assumes two converter layers per detector layer, i.e. the absolute converter thickness is 2 &#8901; <i>number of layers</i> &#8901; <i>solid lauer thickness</i>.<br>
     If <i>other</i> is chosen as absorber/converter material, a wavelength
-    independent interaction probability is calculated from &#949<sub>mod</sub>,
+    independent interaction probability is calculated from &#949;<sub>mod</sub>,
     which then serves not as a modifyer but gives the overall efficiency. <br>
     Alternatively, the wavelength-dependent detection efficiency can be given via
     an input file. In this case, the choice of active detector material will be
@@ -275,7 +275,7 @@
   </p>
 
   <p>
-    Note: Visualization of a cylindrical detector is only possible for width < 2 &pi; distance (round down amply)
+    Note: Visualization of a cylindrical detector is only possible for width &lt; 2 &pi; distance (round down amply)
   </p>
 
   <br />
@@ -314,7 +314,7 @@
           A tube detector is only possible in combination with an overall flat detector geometry.
         </td>
         <td>"tubes", "area/volume"</td>
-        <td> -a </td>
+        <td> -a </td></tr>
       <tr>
         <td>usage<br> [-] </td>
         <td>
@@ -376,7 +376,7 @@
           between the projection of the position vector to the yz-plane and the +y-axis.
           For cylindrical geometry and a cylinder axis along the z or y axis, phi must be 0&deg; oder 180&deg;!
         </td>
-        <td> 0° &le; &theta; &le; 360° </td>
+        <td> 0Â° &le; &theta; &le; 360Â° </td>
         <td> -P </td>
       </tr>
       <tr>
@@ -387,7 +387,7 @@
           geometry and a cylinder axis along the x axis, theta is set to 90&deg;
           (i.e. the position of the cylinder arch is solely defined by phi).
         </td>
-        <td> 0° &le; &theta; &le; 180° </td>
+        <td> 0Â° &le; &theta; &le; 180Â° </td>
         <td> -T </td>
       </tr>
       <tr>
@@ -399,7 +399,7 @@
       <tr>
         <td>height, width, thickness <br> [cm] </td>
         <td>
-          Height, width and thickness give the dimensions of the detector in vertical direction, horizontal directíon and along the beam  direction. </br>
+          Height, width and thickness give the dimensions of the detector in vertical direction, horizontal direction and along the beam  direction. <br>
           In the case of a cylindrical detector, the width is the length of the cylinder arch.
         </td>
         <td> e.g. cylinder: 50, 200, 2 </td>
@@ -409,7 +409,7 @@
       <tr>
         <td>number of rows</td>
         <td>
-          Number of rows partitioning the detector height. </br>
+          Number of rows partitioning the detector height. <br>
           They can be horizontal tubes or digitalization channels.
         </td>
         <td> &ge; 1 </td>
@@ -418,7 +418,7 @@
       <tr>
         <td>number of columns</td>
         <td>
-          Number of columns partitioning the detector width. </br>
+          Number of columns partitioning the detector width. <br>
           They can be vertical tubes or digitalization channels.
         </td>
         <td> &ge; 1 </td>
@@ -427,7 +427,7 @@
       <tr>
         <td>number of layers</td>
         <td>
-          Number of layers partitioning the detector thickness. </br>
+          Number of layers partitioning the detector thickness. <br>
           They can be physical layers or digitalization channels in a volume detector).
           If it is a tube detector, thickness/layers must be equal to either height/rows or width/columns.
         </td>
@@ -524,7 +524,7 @@
           obtained from the original coordinate system by rotating the x-axis onto the detector position vector.
           Phi_n is then the angle between projection of surface normal onto (y',z') plane and +y' axis, where y' and z' are y and z after rotation of x onto the position vector.
         </td>
-        <td> 0° &le; &theta; &le; 360° </td>
+        <td> 0Â° &le; &theta; &le; 360Â° </td>
         <td> -V </td>
       </tr>
       <tr>
@@ -537,7 +537,7 @@
           Theta_n is the angle between the surface normal and the new +x axis (i.e. between surface normal and position vector).
           Hence the surface is perpendicular to the position vector for theta_n=0&deg; (default).
         </td>
-        <td> 0° &le; &theta; &le; 180° </td>
+        <td> 0Â° &le; &theta; &le; 180Â° </td>
         <td> -W </td>
       </tr>
 
@@ -556,19 +556,19 @@
         <td>
           Tick this box if the pixel size in the cylinder height dimension is not
           uniformely thickness/N<sub>Rows</sub>, but variable such that a constant
-          angular width &#948&#966 defines the pixel size.
+          angular width &#948;&#966; defines the pixel size.</td>
         <td> ON, OFF </td>
         <td> -z </td>
       </tr>
 
-      <tr><b> Detector output </tr>
+      <tr><b> Detector output </b></tr>
       <tr>
         <td>Output filename</td>
         <td>
           Name of file to which detector output is written. Ignored for first or
           intermediate parts of an detector array, for which the last sub-detector
           writes the combined detector output. In event mode (default and currently
-          only), the 3D position, time, probability weight and colour of each detected neutron are written.
+          only), the 3D position, time, probability weight and colour of each detected neutron are written.</td>
         <td> &gt; 0 </td>
         <td> -O </td>
       </tr>

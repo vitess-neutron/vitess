@@ -76,3 +76,9 @@ monitorpol_1d:
   - *monitor_Title_Opt
   - *monitor_bProbWeight
   - *monitor_bExcl
+
+  help:
+    file: "monitor"
+    summary: "The deprecated module monitorpol_1d plots the polarization of the neutron beam as a function of one chosen parameter in a one-dimensional diagram."
+    markdown: |
+      The parameter as a function of which the polarization is shown can be chosen among wavelength, time of flight, horizontal and vertical divergence and horizontal and vertical position, and the average neutron spin component parallel to the given analysis direction is evaluated in each channel. Monitor modules do not influence the neutron beam unless the option exclusive counts is activated and write their result as ASCII data into a file that can be visualised by the tool implemented in VITESS or by any graphics tool. Since the generic module monitor1D can plot polarisation as a function of any parameter including the neutron colour, this module is practically obsolete and will not be ported to VITESS 4.

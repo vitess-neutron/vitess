@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <link rel="stylesheet" type="text/css" href="default.css">
   <link rel="shortcut icon" type="image/x-icon" href="vitess.ico" />
   <title>Module Elliptical Mirror</title>
@@ -30,17 +30,17 @@
     <br />
     The reflected fraction of the neutrons is calculated according to the formula
     <br />
-    &emsp;&emsp;&emsp;	p<sub>refl</sub>&emsp;=&emsp;(a<sub>up</sub>*cos(&theta/2)<sup>2</sup>&emsp;+&emsp;(a<sub>down</sub>*sin(&theta/2)<sup>2</sup> <br />
+    &emsp;&emsp;&emsp;	p<sub>refl</sub>&emsp;=&emsp;(a<sub>up</sub>*cos(&theta;/2)<sup>2</sup>&emsp;+&emsp;(a<sub>down</sub>*sin(&theta;/2)<sup>2</sup> <br />
     <br />
-    &theta is the the polar angle relative to the quantization direction.
+    &theta; is the the polar angle relative to the quantization direction.
     a<sub>up</sub> = sqrt(R<sub>up</sub>) is the square root of the reflectivity of spin-up neutrons and
     a<sub>down</sub> = sqrt(R<sub>down</sub>) the square root of the the reflectivity of the spin-down neutrons. <br />
     <br />
     The orientation of the transmitted or reflected beam is given by <br />
     <br />
-    &emsp;&emsp;&emsp;	&theta<sub>out,trans</sub>&emsp;=&emsp;2&ensp;atan&ensp;(&ensp;(1-a<sub>down</sub>)&ensp;/&ensp;(1-a<sub>up</sub>)&ensp;*&ensp;tan(&theta/2)&ensp;) <br />
+    &emsp;&emsp;&emsp;	&theta;<sub>out,trans</sub>&emsp;=&emsp;2&ensp;atan&ensp;(&ensp;(1-a<sub>down</sub>)&ensp;/&ensp;(1-a<sub>up</sub>)&ensp;*&ensp;tan(&theta;/2)&ensp;) <br />
     <br>
-    &emsp;&emsp;&emsp;	&theta<sub>out,refl</sub>&ensp;&emsp;=&emsp;2&ensp;atan&ensp;(&ensp;a<sub>down</sub>&ensp;/&ensp;a<sub>up</sub>&ensp;*&ensp;tan(&theta/2)&ensp;) <br />
+    &emsp;&emsp;&emsp;	&theta;<sub>out,refl</sub>&ensp;&emsp;=&emsp;2&ensp;atan&ensp;(&ensp;a<sub>down</sub>&ensp;/&ensp;a<sub>up</sub>&ensp;*&ensp;tan(&theta;/2)&ensp;) <br />
   </p>
 
   <br>
@@ -323,7 +323,7 @@
     the main (beam) axis and use it as polarizer. Both sides of the supermirror plates reflect.
     <br />
     Shapes and positions of the SM elements have to be given in the file "geometry and reflectivity data".
-    Size and shape of each element are defíned by giving the four corners in a plane perpendicular to the beam.
+    Size and shape of each element are defined by giving the four corners in a plane perpendicular to the beam.
     The center of each mirror is then moved to his final position; then two rotations are executed to get the mirror in the right orientation.
     A triangular shape can also be treated: 3 'corners' have to be co-linear for that.
   </p>
@@ -338,7 +338,7 @@
   <p>
     Visualisation of neutron paths or collision points is available. The module will visualize only the first 10000 trajectories or points. <br>
   </p>
-  
+
   <h4> Parameters for module 'sm_ensemble' </h4>
 
   <table border="1" cols="3" width="84%">
@@ -429,7 +429,7 @@
       </tr>
     </tbody>
   </table>
-  </p>
+
 
   <p>
     <img src="DefineGeomSME.gif" height="759" width="498">
@@ -440,7 +440,7 @@
   <h4> Parameter file describing the mirrors in module 'sm_ensemble' </h4>
   <h5> Old format </h5>
 
-  <p>
+  <p></p>
     <table border="1" cols="3" width="84%">
       <tbody>
         <tr>
@@ -479,31 +479,31 @@
         </tr>
 
         <tr>
-          <td>H/° V/°<br>[deg]</td>
+          <td>H/Â° V/Â°<br>[deg]</td>
           <td>
             Rotation angles which define the final normal vector of the mirror. <br>
             It is first rotated (in a horizontal plane) about the z-axis by an angle 'H'.  <br>
-            Then it is rotated (in a vertikal plane) about the new y-axis by an angle 'V'. <br>
-          <td>-180° to 180°</td>
+            Then it is rotated (in a vertical plane) about the new y-axis by an angle 'V'. <br></td>
+          <td>-180Â° to 180Â°</td>
         </tr>
 
         <tr>
-          <td>h/° v/°<br>[deg]</td>
+          <td>h/Â° v/Â°<br>[deg]</td>
           <td>
             is the full width of a rectangular distribution expected for the variations in the plane orientation. <br>
-            For each trajectory a deviation from the average orientation in the given range is determined by a Monte Carlo choice. <br>
-          <td>theoretically<br>-180° to 180°</td>
+            For each trajectory a deviation from the average orientation in the given range is determined by a Monte Carlo choice. <br></td>
+          <td>theoretically<br>-180Â° to 180Â°</td>
         </tr>
 
         <tr>
           <td>thetaC<br>[rad]</td>
-          <td>angle up to which 1 Å neutrons are totally reflected, corresponding to m=1</td>
+          <td>angle up to which 1 Ã… neutrons are totally reflected, corresponding to m=1</td>
           <td>typically: 0.00173</td>
         </tr>
 
         <tr>
           <td>theta_csm<br>[rad]</td>
-          <td>angle up to which 1 Å neutrons are reflected, corresponding to the m-value</td>
+          <td>angle up to which 1 Ã… neutrons are reflected, corresponding to the m-value</td>
           <td>m*0.00173</td>
         </tr>
 
@@ -511,19 +511,19 @@
           <td>R_csm</td>
           <td>
             reflectivity for theta_csm:<br>
-            theta_c < theta < theta_csm R decreases linearly from 1 to R_csm<br>
-            theta < theta_c  : R = 1.0 <br>
+            theta_c &lt; theta &lt; theta_csm R decreases linearly from 1 to R_csm<br>
+            theta &lt; theta_c  : R = 1.0 <br>
             theta > theta_csm: R = 0.0
           </td>
           <td>0 ... 1</td>
         </tr>
 
         <tr>
-          <td>µ*d</td>
+          <td>Âµ*d</td>
           <td>
-            wavelength <b>dependent</b> part of the attenuation (in case óf transmission)<br>
+            wavelength <b>dependent</b> part of the attenuation (in case of transmission)<br>
             d is the thickness of the mirror in cm<br />
-            µ is the macroscopic attenuation (in 1/cm) for 1 Å neutrons
+            Âµ is the macroscopic attenuation (in 1/cm) for 1 Ã… neutrons
           </td>
           <td>
             > 0.0<br />
@@ -532,11 +532,11 @@
         </tr>
 
         <tr>
-          <td>µ_incoh*d</td>
+          <td>Âµ_incoh*d</td>
           <td>
-            wavelength <b>independent</b> part of the attenuation (in case óf transmission)<br>
+            wavelength <b>independent</b> part of the attenuation (in case of transmission)<br>
             d is the thickness of the mirror in cm<br />
-            µ_incoh is the macroscopic attenuation (in 1/cm)
+            Âµ_incoh is the macroscopic attenuation (in 1/cm)
           </td>
           <td>
             > 0.0<br />
@@ -552,7 +552,7 @@
 
       </tbody>
     </table>
-  </p>
+
   <br />
   <br />
 
@@ -563,7 +563,7 @@
   for spin-up and spin-down neutrons has to be given. This format can only be used if sapphire or silicon is chosen as
   mirror subtrate!
 
-  <p>
+  <p></p>
     <table border="1" cols="3" width="84%">
       <tbody>
         <tr>
@@ -602,20 +602,20 @@
         </tr>
 
         <tr>
-          <td>H/° V/°<br>[deg]</td>
+          <td>H/Â° V/Â°<br>[deg]</td>
           <td>
             Rotation angles which define the final normal vector of the mirror. <br>
             It is first rotated (in a horizontal plane) about the z-axis by an angle 'H'.  <br>
-            Then it is rotated (in a vertikal plane) about the new y-axis by an angle 'V'. <br>
-          <td>-180° to 180°</td>
+            Then it is rotated (in a vertikal plane) about the new y-axis by an angle 'V'. <br></td>
+          <td>-180Â° to 180Â°</td>
         </tr>
 
         <tr>
-          <td>h/° v/°<br>[deg]</td>
+          <td>h/Â° v/Â°<br>[deg]</td>
           <td>
             is the full width of a rectangular distribution expected for the variations in the plane orientation. <br>
-            For each trajectory a deviation from the average orientation in the given range is determined by a Monte Carlo choice. <br>
-          <td>theoretically<br>-180° to 180°</td>
+            For each trajectory a deviation from the average orientation in the given range is determined by a Monte Carlo choice. <br></td>
+          <td>theoretically<br>-180Â° to 180Â°</td>
         </tr>
 
         <tr>
@@ -637,7 +637,7 @@
         </tr>
       </tbody>
     </table>
-  </p>
+
 
 
   <br>
@@ -665,7 +665,7 @@
   1      20.0  1.5     -20.0  1.5     -20.0  -1.5      20.0  -1.5      20.0   0.4992   0.0    90.000    0.0   0.0   0.0     0.00173   0.00173   0.99   100.00    100.00         0.00173    0.00173    0.99  100.00     100.00     ----- right side   -----
   1      20.0  0.9984  -20.0  0.9984  -20.0  -0.9984   20.0  -0.9984   20.0   0.0000   1.5    90.000  -90.0   0.0   0.0     0.00173   0.00519   0.88   100.00    100.00         0.00173    0.00519    0.88  100.00     100.00     ----- up           -----
   1      20.0  0.9984  -20.0  0.9984  -20.0  -0.9984   20.0  -0.9984   20.0   0.0000  -1.5    90.000   90.0   0.0   0.0     0.00173   0.00519   0.88   100.00    100.00         0.00173    0.00519    0.88  100.00     100.00     ----- down         -----
-  on/off  y1   z1        y2   z2        y3    z3        y4    z4         X      Y       Z      H/°      V/°   h/°   v/° Up: theta_c  theta_csm  R_csm   µ*d      µ_incoh*d  Down: theta_c theta_csm  R_csm     µ*d    µ_incoh*d         wall
+  on/off  y1   z1        y2   z2        y3    z3        y4    z4         X      Y       Z      H/Â°      V/Â°   h/Â°   v/Â° Up: theta_c  theta_csm  R_csm   Âµ*d      Âµ_incoh*d  Down: theta_c theta_csm  R_csm     Âµ*d    Âµ_incoh*d         wall
   </pre>
   <br />
 
@@ -677,14 +677,14 @@
   2      20.0  1.5     -20.0  1.5     -20.0  -1.5      20.0  -1.5      20.0   0.4992   0.0    90.000    0.0   0.0   0.0     0.03	1	1	 ----- right side   -----
   2      20.0  0.9984  -20.0  0.9984  -20.0  -0.9984   20.0  -0.9984   20.0   0.0000   1.5    90.000  -90.0   0.0   0.0     0.03	3	3	 ----- up           -----
   2      20.0  0.9984  -20.0  0.9984  -20.0  -0.9984   20.0  -0.9984   20.0   0.0000  -1.5    90.000   90.0   0.0   0.0     0.03	3	3	 ----- down         -----
-  on/off  y1   z1        y2   z2        y3    z3        y4    z4         X      Y       Z      H/°      V/°   h/°   v/°     d	m up	m down	   wall
+  on/off  y1   z1        y2   z2        y3    z3        y4    z4         X      Y       Z      H/Â°      V/Â°   h/Â°   v/Â°     d	m up	m down	   wall
   </pre>
   <br />
 
   <h4>Example 2: Extraction System</h4>
   <p>
     The following example shows the realization of a bi-spectral extraction system consisting of 3 vertical m=3 supermirrors and 2 horizontal m=2 supermirrors.
-    The vertical mirrors are 0.77° and 0.19° inclined (relative to the beamline) in the direction shown in the figure. <br />
+    The vertical mirrors are 0.77Â° and 0.19Â° inclined (relative to the beamline) in the direction shown in the figure. <br />
     5 numbers have to be given to define the reflectivity curve (s. Table below), both for up- and down-neutrons. Note that apart from
     the second mirror, all others do not transmit neutrons.
   </p>
@@ -698,22 +698,22 @@
 
   <h5> Old format </h5>
   <pre>
-  1     323.5     5.0  -323.5     5.0  -323.5     -5.0   323.5    -5.0    323.5    -7.347  0.00   90.77    0.00    0.00  0.00     0.00173   0.00519   0.88   200.0     200.0            0.00173  0.00519  0.88   200.0   200.0       --left--- 
-  1     323.5     5.0  -323.5     5.0  -323.5     -5.0   323.5    -5.0    323.5    -1.347  0.00   90.77    0.00    0.00  0.00     0.00173   0.00519   0.88     0.00024   0.00150        0.00173  0.00519  0.88   0.00024    0.00150   --center--- 
-  1     252.5     5.0  -252.5     5.0  -252.5     -5.0   252.5    -5.0    394.5     2.163  0.00   90.19    0.00    0.00  0.00     0.00173   0.00519   0.88   200.0     200.0            0.00173  0.00519  0.88   200.0   200.0       --right--- 
-  1       3.0   323.5    -3.0   323.5   -11.74  -323.5    +0.87  -323.5   323.5     0.0    5.0    00.00  -90.00    0.00  0.00     0.00173   0.00346   0.95   200.0     200.0            0.00173  0.00346  0.95   200.0   200.0       --top--- 
-  1       3.0   323.5    -3.0   323.5   -11.74  -323.5    +0.87  -323.5   323.5     0.0   -5.0    00.00  -90.00    0.00  0.00     0.00173   0.00346   0.95   200.0     200.0            0.00173  0.00346  0.95   200.0   200.0       --bot--- 
-  on/off  y1      z1      y2      z2      y3       z3      y4      z4        X       Y      Z       H/°      V/°    h/°   v/° Up: theta_c  theta_csm  R_csm   µ*d      µ_incoh*d  Down: theta_c theta_csm R_csm   µ*d    µ_incoh*d     wall
+  1     323.5     5.0  -323.5     5.0  -323.5     -5.0   323.5    -5.0    323.5    -7.347  0.00   90.77    0.00    0.00  0.00     0.00173   0.00519   0.88   200.0     200.0            0.00173  0.00519  0.88   200.0   200.0       --left---
+  1     323.5     5.0  -323.5     5.0  -323.5     -5.0   323.5    -5.0    323.5    -1.347  0.00   90.77    0.00    0.00  0.00     0.00173   0.00519   0.88     0.00024   0.00150        0.00173  0.00519  0.88   0.00024    0.00150   --center---
+  1     252.5     5.0  -252.5     5.0  -252.5     -5.0   252.5    -5.0    394.5     2.163  0.00   90.19    0.00    0.00  0.00     0.00173   0.00519   0.88   200.0     200.0            0.00173  0.00519  0.88   200.0   200.0       --right---
+  1       3.0   323.5    -3.0   323.5   -11.74  -323.5    +0.87  -323.5   323.5     0.0    5.0    00.00  -90.00    0.00  0.00     0.00173   0.00346   0.95   200.0     200.0            0.00173  0.00346  0.95   200.0   200.0       --top---
+  1       3.0   323.5    -3.0   323.5   -11.74  -323.5    +0.87  -323.5   323.5     0.0   -5.0    00.00  -90.00    0.00  0.00     0.00173   0.00346   0.95   200.0     200.0            0.00173  0.00346  0.95   200.0   200.0       --bot---
+  on/off  y1      z1      y2      z2      y3       z3      y4      z4        X       Y      Z       H/Â°      V/Â°    h/Â°   v/Â° Up: theta_c  theta_csm  R_csm   Âµ*d      Âµ_incoh*d  Down: theta_c theta_csm R_csm   Âµ*d    Âµ_incoh*d     wall
   </pre>
 
   <h5> New format </h5>
   <pre>
-  2     323.5     5.0  -323.5     5.0  -323.5     -5.0   323.5    -5.0    323.5    -7.347  0.00   90.77    0.00    0.00  0.00     0.05	5	5       --left--- 
-  1     323.5     5.0  -323.5     5.0  -323.5     -5.0   323.5    -5.0    323.5    -1.347  0.00   90.77    0.00    0.00  0.00     0.05	3	3      --center--- 
-  2     252.5     5.0  -252.5     5.0  -252.5     -5.0   252.5    -5.0    394.5     2.163  0.00   90.19    0.00    0.00  0.00     0.05	3	3       --right--- 
-  2       3.0   323.5    -3.0   323.5   -11.74  -323.5    +0.87  -323.5   323.5     0.0    5.0    00.00  -90.00    0.00  0.00     0.05   	3  	3        --top--- 
-  2       3.0   323.5    -3.0   323.5   -11.74  -323.5    +0.87  -323.5   323.5     0.0   -5.0    00.00  -90.00    0.00  0.00     0.05	2	2        --bot--- 
-  on/off  y1      z1      y2      z2      y3       z3      y4      z4        X       Y      Z       H/°      V/°    h/°   v/° Thickness	m up	m down     wall
+  2     323.5     5.0  -323.5     5.0  -323.5     -5.0   323.5    -5.0    323.5    -7.347  0.00   90.77    0.00    0.00  0.00     0.05	5	5       --left---
+  1     323.5     5.0  -323.5     5.0  -323.5     -5.0   323.5    -5.0    323.5    -1.347  0.00   90.77    0.00    0.00  0.00     0.05	3	3      --center---
+  2     252.5     5.0  -252.5     5.0  -252.5     -5.0   252.5    -5.0    394.5     2.163  0.00   90.19    0.00    0.00  0.00     0.05	3	3       --right---
+  2       3.0   323.5    -3.0   323.5   -11.74  -323.5    +0.87  -323.5   323.5     0.0    5.0    00.00  -90.00    0.00  0.00     0.05   	3  	3        --top---
+  2       3.0   323.5    -3.0   323.5   -11.74  -323.5    +0.87  -323.5   323.5     0.0   -5.0    00.00  -90.00    0.00  0.00     0.05	2	2        --bot---
+  on/off  y1      z1      y2      z2      y3       z3      y4      z4        X       Y      Z       H/Â°      V/Â°    h/Â°   v/Â° Thickness	m up	m down     wall
   </pre>
 
 

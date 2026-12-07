@@ -187,3 +187,9 @@ pol_mirror:
     default: 0
     column: 1
     prefix: "-v"
+
+  help:
+    file: "mirror"
+    summary: "The module pol_mirror simulates a single plane mirror, which may have different reflectivity curves for spin-up and spin-down neutrons."
+    markdown: |
+      The transmitted or the reflected beam can be regarded and the coordinate system of the following module has to be set accordingly; the size, position and orientation of the mirror as well as the reflectivity curves for spin-up and spin-down neutrons and the spin quantization direction have to be given. The orientation of the mirror can only be set in two ways, either as a rotation about the y-axis starting from a horizontal orientation in the x-y plane or as a rotation about the z-axis starting from a vertical orientation in the x-z plane, and absorption is not considered; if absorption inside a mirror has to be taken into account or an orientation is needed that is not accessible in this way, the more advanced module sm_ensemble has to be used. The reflected fraction of the neutrons is calculated from the reflectivities of the two spin states and the polar angle of the spin relative to the quantization direction, and the outgoing direction of the transmitted and of the reflected beam follows from the same amplitudes, so that a polarizing mirror also rotates the beam.

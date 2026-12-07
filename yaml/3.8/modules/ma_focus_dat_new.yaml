@@ -36,3 +36,9 @@ ma_focus_dat_new:
   - *mono_Title_Focusing
   - <<: *mono_focus_file
     tooltip: "External focus geometry file to be read"
+
+  help:
+    file: "monochromator"
+    summary: "The module ma_focus_dat_new simulates a focusing monochromator or analyser whose crystal element geometry is taken from an external focus file, using the new monochromator program."
+    markdown: |
+      The new monochromator module simulates a neutron monochromator or analyser as a flat rectangular crystal or as a matrix of flat crystal elements forming a focusing geometry, and for focusing geometries additional parameters have to be specified to determine the curved shape of the crystal elements; here that geometry is read from an external focus file, in which for convenience the deviations relative to the corresponding main values given in the parameter file are defined. As the other variants of the new module it adds the transmission geometry and the handling of neutrons that are not reflected by the crystal lattice, and the additional simulation run to determine the correct normalisation has become obsolete, since the normalisation is handled properly if the peak reflectivity known from dedicated measurements is given.

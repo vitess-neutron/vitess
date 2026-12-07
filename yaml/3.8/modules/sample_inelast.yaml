@@ -73,14 +73,14 @@ sample_inelast:
     column: 2
     default: 0.0
     prefix: "-z"
-  - name: "scc"
-    type: "float"
-    label: "coherent scattering cross section"
-    unit: "barn"
-    tooltip: "Macroscopic total scattering cross section of the sample"
-    column: 0
-    default: 7.7456
-    prefix: "-s"
+  # - name: "scc"
+  #   type: "float"
+  #   label: "coherent scattering cross section"
+  #   unit: "barn"
+  #   tooltip: "Macroscopic total scattering cross section of the sample"
+  #   column: 0
+  #   default: 7.7456
+  #   prefix: "-s"
   - name: "sci"
     type: "float"
     label: "incoherent scattering cross section"
@@ -89,14 +89,14 @@ sample_inelast:
     column: 0
     default: 160.5200
     prefix: "-Q"
-  - name: "asc"
-    type: "float"
-    label: "absorption cross section"
-    unit: "barn"
-    tooltip: "Macroscopic absorption scattering cross section of the sample"
-    column: 0
-    default: 0.6652
-    prefix: "-m"
+  # - name: "asc"
+  #   type: "float"
+  #   label: "absorption cross section"
+  #   unit: "barn"
+  #   tooltip: "Macroscopic absorption scattering cross section of the sample"
+  #   column: 0
+  #   default: 0.6652
+  #   prefix: "-m"
   - name: "mas"
     type: "float"
     label: "Molar mass of the compound"
@@ -147,43 +147,43 @@ sample_inelast:
     column: 0
     default: 6.0
     prefix: "-L"
-  - name: "ScatHor"
-    type: "float"
-    label: "angle horiz final"
-    unit: "deg"
-    tooltip: "Horizontal rotation Theta defining the mean scattering direction"
-    column: 1
-    default: 0.0
-    prefix: "-E"
-  - name: "ScatVert"
-    type: "float"
-    label: "angle vert final"
-    unit: "deg"
-    tooltip: "Vertical rotation Phi defining the mean scattering direction"
-    column: 2
-    default: 0.0
-    prefix: "-F"
-
   - name: "DelLambda"
     type: "float"
     label: "delta lambda final"
     unit: "Ang"
     tooltip: "Range around the mean wavelength, i.e. the final wavelength will be in the range [Lambda-DelLambda], Lambda+DelLambda]."
-    column: 0
+    column: 1
     prefix: "-l"
-  - name: "DelScatHor"
+
+  - name: "Theta"
+    type: "float"
+    label: "angle horiz final"
+    unit: "deg"
+    tooltip: "Horizontal rotation Theta defining the mean scattering direction"
+    column: 0
+    default: 0.0
+    prefix: "-E"
+  - name: "dTheta"
     type: "float"
     label: "delta angle horiz"
     unit: "deg"
     tooltip: "Horizontal range DelTheta around the mean scattering direction, i.e. the outgoing angle will be in range [Theta-DelTheta, Theta+DelTheta]."
     column: 1
     prefix: "-e"
-  - name: "DelScatVert"
+  - name: "Phi"
+    type: "float"
+    label: "angle vert final"
+    unit: "deg"
+    tooltip: "Vertical rotation Phi defining the mean scattering direction"
+    column: 0
+    default: 0.0
+    prefix: "-F"
+  - name: "dPhi"
     type: "float"
     label: "delta angle vert"
     unit: "deg"
     tooltip: "Vertical range DelPhi around the mean scattering dirction, i.e. the outgoing angle will be in range [Phi-DelPhi, Phi+DelPhi]."
-    column: 2
+    column: 1
     default: 0.0
     prefix: "-f"
 
@@ -362,3 +362,9 @@ sample_inelast:
     column: 1
     default: 0.0
     prefix: "-U"
+
+  help:
+    file: "sample"
+    summary: "The module sample_inelast simulates a cylindrical, spherical or cuboid sample that scatters inelastically according to a given scattering function."
+    markdown: |
+      The module makes it possible to consider both coherent and incoherent cross sections and determines spin-flip scattering events for two thirds of the incoherent scattering events; the scattering function is weighted on the cross sections, and both the coherent and the incoherent part are normalised to 1 within the energy transfer range. The coherent part allows computing inelastic energy transfers along a linear dispersion curve or a plane dispersion surface within a finite momentum transfer range, a form that can also be used for a local approach of non-linear energy dispersion relations, and the attenuation due to absorption, i.e. the self-shielding, is taken into account as well. The probability weight provided by the former module is multiplied by exp(-mu*t), by the ratio of final to initial wave vector, by the scattering function, by the solid angle divided by 4 pi and by itself, where mu is the total attenuation due to scattering and absorption and t is the path length of the neutron within the sample until scattering. The geometrical parameters of the sample are its position, the horizontal and vertical offset angles with reference to the final coordinate system of the antecedent module, and its size; in the output frame all neutron coordinates refer to the moment when the neutrons are just crossing the sample walls after the scattering, multiple scattering is not yet included, and the effect of sample size and geometry on the scattered intensity can be calculated by calibration taking into account that the intensity is proportional to the illuminated sample volume.

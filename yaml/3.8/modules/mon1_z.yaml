@@ -47,3 +47,9 @@ mon1_z:
   - *monitor_FilterMaxTime
   - *monitor_FilterMinY
   - *monitor_FilterMaxY
+
+  help:
+    file: "monitor"
+    summary: "The module mon1_z monitors the intensity of the neutron beam as a function of the vertical position at the position where it is placed."
+    markdown: |
+      This module plots the intensity (n/s) of the neutron beam as a function of the vertical position in a one-dimensional diagram. Monitor modules are needed to obtain information about the wavelength, time, divergence or position dependent intensity or polarization distribution of the neutron beam at the position where they are placed; they write the intensity as ASCII data into the monitor file, so that the data can be visualised by the tool implemented in VITESS or by any graphics tool, and they do not influence the neutron beam unless the option exclusive counts is activated, in which case only the trajectories meeting the monitor conditions are written. The intensity is distributed into the given number of channels between the minimum and maximum value of the vertical position, the trajectories can be restricted to a given colour and to a given range of wavelength, time of flight and vertical position, and the intensities can be written unchanged, normalised to the channel width or divided by the values read from a reference file. Modules of this family exist for time, wavelength, energy, horizontal and vertical position, horizontal and vertical divergence and radial divergence; since practically all monitor functions are available with the generic modules monitor1D or monitor2D, which can also plot polarisation and use the neutron colour as parameter, these fixed monitors are practically obsolete, but the ones many users like to go on using will be kept in the future.

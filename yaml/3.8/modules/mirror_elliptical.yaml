@@ -277,3 +277,9 @@ mirror_elliptical:
     column: 1
     default: false
     prefix: "-z"
+
+  help:
+    file: "mirror"
+    summary: "The module mirror_elliptical simulates the neutron flight path through a mirror of ellipsoidal shape, calculating the intensity loss for each reflection."
+    markdown: |
+      Three semi-axes describe the ellipsoid and, in addition, its centre position has to be given and the ellipsoid can be rotated about one of the coordinate axes. By choosing x, y and z limits the ellipsoid is cut by the six planes at Xmin, Xmax, Ymin, Ymax, Zmin and Zmax, so it is possible to create one or two mirrors or even an elliptical guide, and the position of the origin for the next module has to be given as well. The intensity loss is calculated for each reflection in dependence of the neutron wavelength and the incident angle, and spin-up and spin-down neutrons can have different reflectivity curves so that polarisation can be treated too. Attenuation of the neutron beam in air of a certain humidity and surface waviness can be taken into account, and a visualization of the trajectories is available.

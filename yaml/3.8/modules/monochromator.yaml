@@ -101,7 +101,7 @@ monochromator:
     column: 2
     min: 0.000001
     max: 1.0
-    default: 0.7
+    default: 1.0
     prefix: "-R"
     required: true
 
@@ -177,7 +177,7 @@ monochromator:
     label: "number of areas"
     tooltip: "For PST only: number of identical areas, where the monochromator is mounted on the chopper"
     column: 0
-    default: 1
+    default: 0
     prefix: "-n"
     required: false
   - name: "AreaWidthPST"
@@ -507,6 +507,12 @@ monochromator:
     default: 0.0
     prefix: "-U"
     required: false
+
+  help:
+    file: "monochromator"
+    summary: "The module monochromator simulates a neutron monochromator or analyser as a flat rectangular crystal or as a matrix of flat crystal elements forming a focusing geometry."
+    markdown: |
+      A monochromator element is characterized by its geometric and crystallographic properties, which are set either on the main window or in the parameter file: position, horizontal and vertical offset angles conforming to Eulerian rotation, horizontal and vertical Bragg angles with reference to the final coordinate system of the previous module, and the size of the crystal element, while the crystal structure is characterized by d-spacing, d-spread in its Lorentzian and Gaussian parts, mosaicity and reflectivity. Flat crystals and focusing geometries can be handled and, in addition, an array of monochromators or analysers can be set up; for a flat crystal simulation it is enough to use a single crystal element, whereas the simulation of a curved focusing surface works with a matrix of crystal elements for which additional parameters determine the curved shape. Two features are new with respect to the older module, which is only kept for backward compatibility: the geometry choice transmission, where the Bragg angles are rotated with respect to the crystal surface, and the option transmission treated, which creates a transmitted beam in addition to the reflected one so that usually two outgoing trajectories are generated for each incoming trajectory hitting a crystal element. The additional simulation run to determine the correct normalisation has become obsolete, because the outgoing neutrons are normalised properly if the peak reflectivity known from dedicated measurements is given; this requires realistic, non-zero values for mosaicity and d-spread, and if an ideal crystal has to be simulated the reflectivity normalisation can be set below 1, while setting both d-spread and mosaicity to 0 lets the crystal transmit only the peak wavelength and results in a complete loss of intensity.
 
   views:
     eMonoArrange:

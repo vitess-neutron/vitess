@@ -54,3 +54,9 @@ spin_reset:
     default: 0
     prefix: "-c"
     required: false
+
+  help:
+    file: "trajectories"
+    summary: "The module spin_reset resets the spin quantization direction and, optionally, the colour of the neutron trajectories at any point of the instrument."
+    markdown: |
+      The quantization direction is set in the source module, and if the beamline is bent this direction is no longer the same relative to the beamline: if the quantization direction is set to the beam direction in the source and a curved guide of 5 degrees is used, these directions will deviate by 5 degrees after the curved guide, while some modules require certain quantization directions relative to their surface. If the module spin_reset is used after the curved guide, the quantization direction can be set along the beamline again, i.e. into the new x-direction. A second option resets the colour marking certain trajectories, a property that is used in many modules to distinguish trajectories later on: the source marks the moderator a trajectory comes from, the chopper marks the window it passes, the guide counts the number of reflections and the sample and sample environment distinguish between different scattering events. Since one might investigate more than one of these effects in an instrument, it is necessary to reset the colour: if one is given as the number of colours, all trajectories are set to colour 1, whereas if N colours are given, trajectory i gets colour i mod N, i.e. the first gets colour 1, the second colour 2 and the N+1th again colour 1.

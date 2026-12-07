@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <link rel="stylesheet" type="text/css" href="default.css">
   <link rel="shortcut icon" type="image/x-icon" href="vitess.ico" />
   <title>Module Collimator</title>
@@ -16,14 +16,14 @@
     <b>Space</b> propagates the neutrons over a certain distance and takes into account attenuation (in air).
     <b>Slit</b> propagates the neutrons over a certain distance to a rectangular window centered around the beam axis.
     <b>Spacewindow</b> propagates the neutrons over a certain distance to a rectangular or circular window whose center might be out of the center of the beamline.
-    It can consider attenuation inside the window and non-perfect absorption outside the window and can also be used as a beamstóp.
+    It can consider attenuation inside the window and non-perfect absorption outside the window and can also be used as a beamstop.
     Additionally, it has some filter options.<br>
     <b>Spacewindow_multiple</b> works like Spacewindow, but can treat up to 100 rectangular or circular windows in any geometry.
     It is described in <a href="spacewindow_multiple.html">spacewindow_multiple.html</a><br>
     Their x-coordinates are reset to 0 (as in most others modules) after finishing the propagation.
     <b>grid</b>simulates a regular set of N x M apertures of equal size. A series of such ensembles of apertures which can be used for collimation in SANS instruments.
   </p>
-  <img SRC="windows1.gif" height=259 width=575></pre>
+  <img SRC="windows1.gif" height=259 width=575>
 
 
   <br><br>
@@ -58,7 +58,7 @@
       <tr>
         <td valign="top">absorption<br>[1/cm]</td>
         <td valign="top">
-          macroscopic absorption cross-section for 1.798 Ãƒ<br />
+          macroscopic absorption cross-section for 1.798 Ã…<br />
           The absorption cross-section for the wavelength under consideration is calculated in the module from this value.
         </td>
         <td valign="top">&gt;= 0 </td>
@@ -129,10 +129,10 @@
     If the file is given, the treatment of transmission is activated, otherwise the ideal transmission/absorption is assumed.
     For the window frame, there is also the option to choose from a number of absorbing materials.
     <br>
-    The file format describing the transmission is: <br />
+    The file format describing the transmission is: <br /></p>
     <pre>
-    First column : wavelength  [&Aring;] 
-    Second column: attenuation [1/cm] 
+    First column : wavelength  [&Aring;]
+    Second column: attenuation [1/cm]
   </pre>
 
     For the outer materials, the following options exist
@@ -148,7 +148,7 @@
     For materials 1 - 4, the maximal wavelength range is 0.3 ... 28 &Aring;.
     For silicon, the maximal wavelength range is 1 .. 20 &Aring;    (Data from Thomas Krist, HZB, Berlin)<br />
     Note that the wavelength values must appear in the table in ascending order from shortest to longest wavelength
-  </p>
+
 
 
   <h4>Parameters for module 'Spacewindow'</h4>
@@ -162,7 +162,7 @@
       </tr>
 
       <tr>
-        <td valign="top">distance orig. <-> win<br>[cm]</td>
+        <td valign="top">distance orig. &lt;-> win<br>[cm]</td>
         <td valign="top">
           the distance from the origin (usually the exit of the previous component) to the center of the window.
           It is the projection of the vector from the origin to center of the window on the x-axis
@@ -266,11 +266,11 @@
         <td valign="top">
           filter: minimal and maximal flight direction phi <br>
           phi is the projection of the flight direction to the y-z-plane <br>
-          0° negative z-axis, 90° negative y-axis, 180° positive z-axis, 270° positive y-axis, <br>
+          0Â° negative z-axis, 90Â° negative y-axis, 180Â° positive z-axis, 270Â° positive y-axis, <br>
           A negative value for minimum or maximum means that the whole range is allowed.  <br />
           This option will be removed in VITESS 4. Please, use module <b>filter</b> instead in the future.
         </td>
-        <td valign="top">[0°,360°] </td>
+        <td valign="top">[0Â°,360Â°] </td>
         <td valign="top">-p, -P    </td>
       </tr>
 
@@ -319,9 +319,9 @@
       </tr>
     </tbody>
   </table>
-  
+
   <p>
-    <img SRC="ThickWnd.png" width=575></pre>
+    <img SRC="ThickWnd.png" width=575>
   </p>
 
   <br><br>
@@ -441,7 +441,7 @@
         <td valign="top">-I  </td>
       </tr>
       <tr>
-        <td valign="top">distance orig. <-> win<br>[cm]</td>
+        <td valign="top">distance orig. &lt;-> win<br>[cm]</td>
         <td valign="top">
           the distance from the origin (usually the exit of the previous component) to the center of the window.
           It is the projection of the vector from the origin to center of the window on the x-axis
@@ -536,16 +536,16 @@
   <p>
     <b>Example:</b>
     <br>
-    4 quadratic holes of 1 x 1 cm<sup>2</sup> in a distance of 1.2 cm (horizontally and vertically) would look like that: <br />
+    4 quadratic holes of 1 x 1 cm<sup>2</sup> in a distance of 1.2 cm (horizontally and vertically) would look like that: <br /></p>
 <pre>
 #   y     z   width
 #----------------------
-  -0.6  -0.6   1.0  
+  -0.6  -0.6   1.0
    0.6  -0.6   1.0
-  -0.6   0.6   1.0 
+  -0.6   0.6   1.0
    0.6   0.6   1.0
 </pre>
-  </p>
+
 
   <h4>Parameters for module 'grid'</h4>
   <table cellpadding="2" cellspacing="2" border="1" width="100%">
@@ -603,7 +603,7 @@
         <td valign="top">size of the grid disk<br>[cm]</td>
         <td valign="top">
           for circular outer shape   : radius of the disk <br />
-          for rectangular outer shape: width  of the dísk
+          for rectangular outer shape: width  of the disk
         </td>
         <td valign="top">&gt;0</td>
         <td valign="top">-a</td>

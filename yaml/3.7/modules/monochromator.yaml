@@ -101,7 +101,7 @@ monochromator:
     column: 2
     min: 0.000001
     max: 1.0
-    default: 0.7
+    default: 1.0
     prefix: "-R"
     required: true
 
@@ -177,7 +177,7 @@ monochromator:
     label: "number of areas"
     tooltip: "For PST only: number of identical areas, where the monochromator is mounted on the chopper"
     column: 0
-    default: 1
+    default: 0
     prefix: "-n"
     required: false
   - name: "AreaWidthPST"

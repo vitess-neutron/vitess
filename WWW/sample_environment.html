@@ -1,7 +1,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <link rel="stylesheet" type="text/css" href="default.css">
   <link rel="shortcut icon" type="image/x-icon" href="vitess.ico" />
   <title>Module Sample-Environment</title>
@@ -10,7 +10,7 @@
   <h1>VITESS Module Sample Environment</h1>
   <p>
     The module <b>sample_environ</b> simulates coherent and incoherent elastic scattering in material around the sample.
-    This sample environment is supposed to have the form of a hollow cylinder centered around the sample. 
+    This sample environment is supposed to have the form of a hollow cylinder centered around the sample.
     As the beam has to pass through it twice, it also has to be added twice to the list of components in the instrument.
     For more than one sample environment, all have to appear twice in the order in which the neutrons pass through them.
     In each case, a parameter has to be set defining if it is before or after the sample.
@@ -40,16 +40,16 @@
     Additional note: The trajecory describing a transmitted neutron keeps its ID, the others get new ones. For direction 'in', the first letter is changed, for direction 'out', the second letter.
   </p>
   <p>
-    In VITESS 3.n, the parameter input is separated between direct input parameters that are given on the main window ('Parameters for module sample_environment') 
-    and others that are stored in a file ('File input parameters'). 
+    In VITESS 3.n, the parameter input is separated between direct input parameters that are given on the main window ('Parameters for module sample_environment')
+    and others that are stored in a file ('File input parameters').
     In VITESS 4.n, all parameters can be given as direct input parameters, but using the file is still possible.
     If a parameter is given in both ways, the direct input parameter will be used.
   </p>
 
   <br />
-  <p>
+  <p></p>
   <h3>Parameters for module 'sample_environment'</h3>
-  <p>
+  <p></p>
   <table cellpadding="2" cellspacing="2" border="1" width="100%">
    <tbody>
      <tr>
@@ -70,7 +70,7 @@
      <tr>
        <td valign="top">x y z <br/>[cm]</td>
        <td valign="top">x-, y and z-position of the centre of the sample environment (usually the sample position) in the frame of the previous module<br />
-                        typical: (30, 0, 0) for direction 'in'  (center of the sample environnment 30 cm after the last device)<br /> 
+                        typical: (30, 0, 0) for direction 'in'  (center of the sample environnment 30 cm after the last device)<br />
                         and    : ( 0, 0, 0) for direction 'out' (center identical to sample center)</td>
        <td valign="top"> any </td>
        <td valign="top">-x -y -z</td>
@@ -90,13 +90,13 @@
        <td valign="top">&gt;=0  </td>
        <td valign="top">-c      </td>
      </tr>
-    </tbody> 
+    </tbody>
   </table>
 
   <br />
-  <p>
+  <p></p>
   <h3>File Input Parameters</h3>
-  <p>
+  <p></p>
   <table cellpadding="2" cellspacing="2" border="1" width="100%">
    <tbody>
      <tr>
@@ -111,7 +111,7 @@
        <td valign="top">
          The structure factor file contains information to determine the scattering probability for each reflection.
          It can be given as a .dat, .laz and .lau format. The columns (where to find the data) are set by the program. <br />
-         In VITESS format (.str), each line contains: <i>d</i> and <i>M |F<sub>d</sub>|² f<sub>dw</sub></i> (see FILES folder).
+         In VITESS format (.str), each line contains: <i>d</i> and <i>M |F<sub>d</sub>|Â² f<sub>dw</sub></i> (see FILES folder).
        </td>
        <td valign="top"> -  </td>
        <td valign="top">-s  </td>
@@ -158,7 +158,7 @@
      <tr>
        <td valign="top">absorption<br />[1/cm]</td>
        <td valign="top">User defined macroscopic absorption cross-section of the sample environment material (with respect to a wavelength of 1.798 A)<br />
-                        This parameter only affects the attenuation in the sample environment. 
+                        This parameter only affects the attenuation in the sample environment.
                         Absorption is assumed to increase linearly with the neutron wavelength. </td>
        <td valign="top">&gt;=0 </td>
        <td valign="top">-m     </td>
@@ -171,12 +171,12 @@
        <td valign="top">&gt; 0 </td>
        <td valign="top">-U        </td>
      </tr>
-   
-  </tbody> 
+
+  </tbody>
 </table>
 <p>
 <hr><a href="vitess.html">Back to VITESS overview</a><br>
- <a href="mailto:vitess@fz-juelich.de">vitess@fz-juelich.de</a> 
+ <a href="mailto:vitess@fz-juelich.de">vitess@fz-juelich.de</a></p>
 <p><font size="-1"> <!-- hhmts start --> Last modified: Tue May  8 17:08:06
 MET DST 2001 <!-- hhmts end --></font> </p>
 <br>

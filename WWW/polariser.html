@@ -1,7 +1,7 @@
 <!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <link rel="shortcut icon" type="image/x-icon" href="vitess.ico" />
   <link rel="stylesheet" type="text/css" href="default.css">
   <title>Module Polarizer Supermirror</title>
@@ -15,7 +15,7 @@
     <b>polariser_he3</b> simulates a helium-3 polarizer. <br />
     <b>polariser_sm</b> simulates a (vertical) stack of nearly horizontal, rectangular, parallel plane mirrors with different reflectivity curves for up- and and down-neutrons.
     It assumes an odd number of channels, absorption on the left and right side of the stack, a polarizing B field along the x-axis and identical reflectivities for all mirrors.
-    A stack of vertical mirrors can be realized using the <b>frame</b> module before and after this component. 
+    A stack of vertical mirrors can be realized using the <b>frame</b> module before and after this component.
     For any other situation, the module <b>sm_ensemble</b> has to be used. <br />
     If the polarizer consists of only 1 mirror, it is easiest to use the module <b>pol_mirror</b>, which allows horizontal and vertical mirror orientation.
   </p>
@@ -67,7 +67,7 @@
 
     <br />
     <h4>Parameters for Module 'polarizer_sm'</h4>
-  <p>
+  <p></p>
     <table border="1" width="95%">
       <tbody>
         <tr>
@@ -123,11 +123,11 @@
         </tr>
       </tbody>
     </table>
-  </p>
+
 
   <br />
   <h4>File Input Parameters</h4>
-  <p>
+  <p></p>
     <table border="1" width="95%">
       <tbody>
         <tr>
@@ -171,7 +171,7 @@
   <p>
 
 
-  <br /><br />
+  <br /><br /></p>
   <h2><font size="+1"> VITESS Module Polarizer He-3</font></h2>
   <p>
     This module simulates a He-3 gas polarizer/filter. Inside the cylindrical
@@ -187,8 +187,8 @@
   <pre>
     { CartesianToSpherical(SpinVector, &amp;theta, &amp;phi);
       pDown = sqrt(1.0 - polardata[datanumber]);
-      theta = 2.0 * asin(pDown * sin(theta/2.0)) ; 
-      SphericalToCartesian(SpinVector, &amp;theta, &amp;phi); 
+      theta = 2.0 * asin(pDown * sin(theta/2.0)) ;
+      SphericalToCartesian(SpinVector, &amp;theta, &amp;phi);
     }
   </pre>
   <p>
@@ -213,15 +213,15 @@
   </center>
 
   <p>
-    where <i>n</i> and <i>l</i> are the He-3 particle density [cm<sup>-3</sup>] and the polarizer length [cm] resp. 
+    where <i>n</i> and <i>l</i> are the He-3 particle density [cm<sup>-3</sup>] and the polarizer length [cm] resp.
     and <i>P<sub>He</sub></i> is the He-3 polarization.<br />
     &nbsp;<img src="img00009.gif" height="25" width="161" align="middle"> is the cross-section [barn], with <i>E<sub>n</sub></i> given in eV.
-    Alternatively, &sigma;(&lambda;) = 2945 barn * &lambda;/&Aring;
+    Alternatively, &sigma;(&lambda;) = 2945 barn * &lambda;/&Aring;</p>
 <p>
 
-  <br />
+  <br /></p>
   <h4>Parameters for Module 'polarizer_he3'</h4>
-  <p>
+  <p></p>
     <table border="1" width="95%">
       <tbody>
         <tr>
@@ -237,7 +237,7 @@
             If 'wavelength dependence'='analytical' is chosen' the polarization and transmission file are generated from the He-3 polarization, its density and the tube length of the polarizer<br />
             If 'wavelength dependence'='numerical' is chosen, the files containing polarization and transmission as a function of wavelenth are used.
             They have to be supplied by the user and must be in the form described below.  <br />
-            Note that He-3 polarization, He-3 particle density and length of the polarizer are ignored in this case. 
+            Note that He-3 polarization, He-3 particle density and length of the polarizer are ignored in this case.
           </td>
           <td>'numerical'<br />'analytical'</td>
           <td>-a</td>

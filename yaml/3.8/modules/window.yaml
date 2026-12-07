@@ -165,6 +165,12 @@ window:
     prefix: "-m"
     required: false
 
+  help:
+    file: "spacewindow"
+    summary: "The module window simulates free propagation to an aperture or window of circular or rectangular shape, with attenuation inside and non-ideal absorption outside."
+    markdown: |
+      The module simulates free propagation of neutrons from the origin to a rectangular or circular window whose centre may lie outside the beamline, and the rectangular window can be rotated about its axis; there is the possibility to let only neutrons of a certain range in flight direction and of a certain colour pass. The window may have a thickness and an inner and/or an outer material: in case of ideal transmission inside and ideal absorption outside, only those neutrons hitting the window are considered further on, otherwise attenuation is calculated for neutrons passing inside the inner material or outside it in the outer material, the thickness zero meaning ideal transmission or absorption. Two kinds of material can be chosen, the outer material of the window frame absorbing neutrons outside the window and the inner material of the window pane through which the neutrons have to pass, each with its own thickness and, if a file is given, a tabulated attenuation as a function of wavelength; for the frame a number of absorbing materials such as gadolinium, cadmium, boron-10, europium or silicon can be selected instead of a file. A beamstop is simulated by defining a negative window, where neutrons pass outside and are absorbed inside, and the option to use the previous frame keeps the origin in the centre of the sample instead of shifting it to the centre of the window, which is necessary between sample and detector for a proper working of the detector module.
+
   views:
     eShape:
       VT_SQUARE:

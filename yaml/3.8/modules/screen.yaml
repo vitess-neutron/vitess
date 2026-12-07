@@ -107,3 +107,9 @@ screen:
     default: 1
     prefix: "-y"
     required: true
+
+  help:
+    file: "detector"
+    summary: "The module screen monitors the spatial distribution of neutrons arriving on an infinitely thin flat or banana shaped detector surface."
+    markdown: |
+      The module monitors the neutrons arriving on a flat or banana shaped detector surface considering only the binning of the detector cells, and it does so for two simple geometries: a rectangular shaped detector centred around the beam direction, and a banana shaped or cylindrical detector with vertical symmetry axis, vertically centred around the beam axis. In contrast to the module detector, the screen propagates the neutrons to the defined area first before monitoring the distribution, while all monitors take all neutron parameters as they are obtained by the previous module. The screen gives directly an output file of the intensity distribution over the detector, i.e. a monitor function is included, whereas the detector module needs to be followed by a monitor module for that but enables writing event files.

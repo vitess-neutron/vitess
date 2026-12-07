@@ -34,7 +34,7 @@ sample_elasticisotr:
   - name: "Title_scattering"
     type: "title"
     label: "Scattering parameters"
-  - name: "ScatHor"
+  - name: "Theta"
     type: "float"
     label: "angle horiz final"
     unit: "deg"
@@ -44,26 +44,26 @@ sample_elasticisotr:
     max: 180.0
     default: 0.0
     prefix: "-E"
-  - name: "ScatVert"
-    type: "float"
-    label: "angle vert final"
-    unit: "deg"
-    tooltip: "Vertical rotation Phi defining the main scattering direction"
-    column: 1
-    min: -180.0
-    max: 180.0
-    default: 0.0
-    prefix: "-F"
-  - name: "DelScatHor"
+  - name: "dTheta"
     type: "float"
     label: "delta angle horiz"
     unit: "deg"
     tooltip: "Horizontal range DelTheta around the mean scattering dirction determining the horizontal scattering range [Theta-DelTheta, Theta+DelTheta]."
-    column: 0
+    column: 1
     min: 0.0
     max: 180.0
     prefix: "-e"
-  - name: "DelScatVert"
+  - name: "Phi"
+    type: "float"
+    label: "angle vert final"
+    unit: "deg"
+    tooltip: "Vertical rotation Phi defining the main scattering direction"
+    column: 0
+    min: -180.0
+    max: 180.0
+    default: 0.0
+    prefix: "-F"
+  - name: "dPhi"
     type: "float"
     label: "delta angle vert"
     unit: "deg"
@@ -215,3 +215,9 @@ sample_elasticisotr:
     column: 1
     default: 0.0
     prefix: "-U"
+
+  help:
+    file: "sample"
+    summary: "The module sample_elasticisotr simulates a sample that scatters isotropically and elastically, in the shape of a cuboid, sphere, cylinder or hollow cylinder."
+    markdown: |
+      This module simulates a sample scattering isotropically and elastically, conforming to a delta function at energy 0. The probability weight provided by the former module is multiplied by the factor (1 - exp(-mu_s*d)) times the attenuation times the solid angle divided by 4 pi, where mu_s is the macroscopic scattering coefficient obtained from the scattering cross section and the density, d is the path length of the neutron within the sample until scattering, and the attenuation accounts for the absorption along the way in and out of the sample. While neutron transport is treated classically in VITESS, the scattering process itself is treated using quantum mechanics, and the parameters of both the sample, that is its position, size and orientation, and of the scattering have to be given, partly in files.

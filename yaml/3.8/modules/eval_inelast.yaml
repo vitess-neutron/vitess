@@ -176,3 +176,9 @@ eval_inelast:
     default: -1
     prefix: "-f"
     required: false
+
+  help:
+    file: "evaluation"
+    summary: "The module eval_inelast evaluates simulated inelastic scattering data for the general instrument prototypes monochromator plus analyser, monochromator plus TOF, and TOF plus analyser."
+    markdown: |
+      In the case of monochromated and crystal-analysed neutrons both the average initial and final wavevectors are fixed in the experiment, so the momentum and energy transfers and the corresponding scattering angle can be calculated, and by integrating all detected neutron probabilities the value of S(q,w) at that point is obtained; this integral is written to the log file and shown in the Xcontrol window as the integral intensity. For the simulation of triple axis spectroscopy or monochromator-analyser backscattering instruments the incident and scattered neutron wavevectors have to be scanned and the integral intensity collected for each single point (q,w) as in real experiments; in that case no names for the TOF and energy spectrum files should be given so that they are not created, and all other input values except the angle and the angle range are not considered, so they may be dummy values. The remaining two cases comprise direct and inverted geometry instruments in which either the initial or the final average wavelength is selected by a crystal, chopper or other selector system and has to be given as the reference wavelength; here the module generates six output files, one for each possible neutron spin state after scattering.

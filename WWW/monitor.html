@@ -1,7 +1,7 @@
 <!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
   <link rel="stylesheet" type="text/css" href="default.css"/>
   <link rel="shortcut icon" type="image/x-icon" href="vitess.ico" />
   <title>Module Monitor</title>
@@ -34,7 +34,7 @@
     The variable parameter can be: time, wavelength, y- or z-position, diy-y, div-z or div_rad (=div-y-z) or energy. <br />
     <br />
     - Additionally, the intensity distribution on a banana shaped (or rectangular) detector can be shown by the module <b>screen</b>, which is described in the detector help file.
-    In contrast to the monitors, it propagates the neutrons to the defined area first before monitoring the distribution, 
+    In contrast to the monitors, it propagates the neutrons to the defined area first before monitoring the distribution,
     while all monitors take all neutron parameters as they are obtained by the previous module.
     <br />
   </p>
@@ -59,21 +59,21 @@
 
   <h4>Monitor parameters for modules 'monitor1D' and 'monitor2D'</h4>
   <pre>
-  pos_x     [cm]     x component of the position 
+  pos_x     [cm]     x component of the position
   pos_y     [cm]     y component of the position
   pos_z     [cm]     z component of the position
   div_y     [deg]    horizontal deviation of the flight direction from the beamline
   div_z     [deg]    vertical deviation of the flight direction from the beamline
   lambda    [Ang]    neutron wavelength
-  energy    [µeV]    neutron energy
+  energy    [ÂµeV]    neutron energy
   time      [ms]     time of flight
   k_y       [1/Ang]  y component of the k-vector (k_y = 2 pi div_y / lambda)
   k_z       [1/Ang]  z component of the k-vector (k_z = 2 pi div_z / lambda)
   pos_r     [cm]     radius of the projection of the position vector on the y-z plane (in a cylindrical coordinate system)
-  pos_phi   [deg]    orientation of pos_r in the y-z plane                (0° in y-direction)
-  pos_theta [deg]    orientation of pos_r in the x-y plane                (= horizontal component of the scattering angle, -180° - 180°) 
-  dir_phi   [deg]    orientation of the flight direction in the y-z plane (0° in y-direction)
-  dir_theta [deg]    deviation of the flight direction from beamline      (= scattering angle, 0° - 180°) 
+  pos_phi   [deg]    orientation of pos_r in the y-z plane                (0Â° in y-direction)
+  pos_theta [deg]    orientation of pos_r in the x-y plane                (= horizontal component of the scattering angle, -180Â° - 180Â°)
+  dir_phi   [deg]    orientation of the flight direction in the y-z plane (0Â° in y-direction)
+  dir_theta [deg]    deviation of the flight direction from beamline      (= scattering angle, 0Â° - 180Â°)
   col_vert  []       color of the trajectory by reflections in the vertical plane (i.e. on top or bottom plane)
   col_hor   []       color of the trajectory by reflections in the horizontal plane (i.e. on left or right plane)
   color     []       color of the trajectory (=col_hor+col_vert)
@@ -104,7 +104,7 @@
         <td valign="top">-X</td>
       </tr>
       <tr>
-        <td>minimal, maximal x-value</b> </td>
+        <td>minimal, maximal x-value </td>
         <td>values defining the parameter range to be monitored on the 1st x-axis.</td>
         <td>  </td>
         <td>-w, -W</td>
@@ -173,7 +173,7 @@
         <td>-e</td>
       </tr>
       <tr>
-        <td>analysis direction</br> X, Y, Z</td>
+        <td>analysis direction<br> X, Y, Z</td>
         <td>
           only for monitoring polarization: <br />
           the quantization direction is represented by a vector in cartesian coordinates
@@ -210,13 +210,13 @@
         <td valign="top">-X, -Y</td>
       </tr>
       <tr>
-        <td>minimal, maximal x-value</b> </td>
+        <td>minimal, maximal x-value </td>
         <td> values defining the parameter range to be monitored on the horizontal axis.</td>
         <td>  </td>
         <td>-w, -W</td>
       </tr>
       <tr>
-        <td>minimal, maximal y-value</b> </td>
+        <td>minimal, maximal y-value </td>
         <td> values defining the parameter range to be monitored on the vertical axis.</td>
         <td>  </td>
         <td>-h, -H</td>
@@ -296,7 +296,7 @@
         <td>-e</td>
       </tr>
       <tr>
-        <td>analysis direction</br> X, Y, Z</td>
+        <td>analysis direction<br> X, Y, Z</td>
         <td>
           only for monitoring polarization: <br />
           the quantization direction is represented by a vector in cartesian coordinates
@@ -351,13 +351,13 @@
       </tr>
 
       <tr>
-        <td>minimal value<br>maximal value</b> </td>
+        <td>minimal value<br>maximal value </td>
         <td> the values defining the parameter range to be monitored.</td>
         <td>&ge;0 </td>
         <td>-m, -M</td>
       </tr>
       <tr>
-        <td>time interval<br>begin, end</b> </td>
+        <td>time interval<br>begin, end </td>
         <td>
           minimal and maximal TOF to be taken into account<br>
           only neutrons arriving in that time interval are considered in the evaluation
@@ -380,7 +380,7 @@
         <td>all files</td>
         if "yes" the intensity of all trajectories is displayed in the given monitor file and additionally files containing intensities of colour 0, 1, 2, ... 'colour' are written.
         <br>
-        if "no", only one file containing trajectories of the given colour is generated    </td>
+        if "no", only one file containing trajectories of the given colour is generated
         <td>'no' (default), 'yes'</td>
         <td>-c</td>
       </tr>
@@ -458,13 +458,13 @@
         <td valign="top">-n      </td>
       </tr>
       <tr>
-        <td>minimal value<br>maximal value</b> </td>
+        <td>minimal value<br>maximal value </td>
         <td> the values defining the parameter range to be monitored.</td>
         <td>&ge;0 </td>
         <td>-m, -M</td>
       </tr>
       <tr>
-        <td>time interval<br>begin, end</b> </td>
+        <td>time interval<br>begin, end </td>
         <td>
           minimal and maximal TOF to be taken into account<br>
           only neutrons arriving in that time interval are considered in the evaluation
@@ -489,7 +489,7 @@
       </tr>
 
       <tr>
-        <td>analysis direction</br> X, Y, Z</td>
+        <td>analysis direction<br> X, Y, Z</td>
         <td> the quantization direction is represented by a vector in cartesian coordinates </td>
         <td>default: (1, 0, 0)</td>
         <td>-a, -b, -c</td>
@@ -529,13 +529,13 @@
         <td valign="top">-y, -z      </td>
       </tr>
       <tr>
-        <td>minimal, maximal y-value</b> </td>
+        <td>minimal, maximal y-value </td>
         <td> values defining the parameter range to be monitored on the horizontal axis.</td>
         <td>  </td>
         <td>-w, -W</td>
       </tr>
       <tr>
-        <td>minimal, maximal z-value</b> </td>
+        <td>minimal, maximal z-value </td>
         <td> values defining the parameter range to be monitored on the vertical axis.</td>
         <td>  </td>
         <td>-h, -H</td>
@@ -608,7 +608,7 @@
     If the time averaged brilliance shall be calculated for pulsed sources, they have to be left blank as well.
     Otherwise, the brilliance is calculated as the brilliance in the given time range and needs to be normalized by the frequency.
     <br />
-    Depending on the existence of a reference file, the monitor file contains either the brilliance [n/(cm<sup>2</sup> s sterad &Aring]
+    Depending on the existence of a reference file, the monitor file contains either the brilliance [n/(cm<sup>2</sup> s sterad &Aring;]
     or the brilliance transfer, i.e. the fraction of the brilliance that is transferred from source (or another reference point)
     to the position of the actual brilliance monitor. To get correct result, the brilliance monitors should be identical.
     <br />

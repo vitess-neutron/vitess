@@ -170,3 +170,9 @@ flipper_coil:
     default: 0
     prefix: "-s"
     required: true
+
+  help:
+    file: "flipper"
+    summary: "The module flipper_coil simulates a rectangular coil or Mezei spin flipper with homogeneous field inside and a field ramp in the walls."
+    markdown: |
+      Inside the coil the field component is homogeneous and in the walls it increases or decreases from 0 Gauss to the value of the coil field component given as input, and the guide field is added to the total field. The module only rotates the spin vectors belonging to those trajectories which pass through the rectangular geometry, and no attenuation is considered in the walls.

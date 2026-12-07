@@ -68,3 +68,9 @@ sesans_field:
     default: 0
     column: 2
     prefix: "-s"
+
+  help:
+    file: "magnetic_field"
+    summary: "The module sesans_field simulates the propagation and spin precession in a constant magnetic field of prismatic shape."
+    markdown: |
+      The module simulates a magnetic field of constant field intensity in the shape of a quadrangular or triangular prism, and outside this range a zero magnetic field is assumed; if the edges of the prism lying on planes each are not parallel, it can be treated as well. The three components of the magnetic field and the origin of the new coordinate system have to be given, and the positions of the eight points marking the vertices of the prism have to be given in a file, where for a triangular prism the fourth points have to be set identical to the third ones and everything behind a hash symbol is treated as a comment. The spin precessions are treated classically, i.e. the module only rotates the spin vectors belonging to trajectories which pass through the geometry, and no attenuation is considered during the flight; the field is intended for the simulation of NRSE and SESANS instruments.

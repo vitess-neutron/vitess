@@ -105,3 +105,9 @@ frame:
     default: false
     prefix: "-k"
     required: false
+
+  help:
+    file: "frame"
+    summary: "The module frame transforms the coordinate system provided by the previous module by rotation, translation and/or mirroring."
+    markdown: |
+      There are two common applications: one is to get a kink in the beamline by using a rotation, the other one is to simulate instruments with geometrical arrangements that are not foreseen by the provided standard modules, in which case the co-ordinate system is changed before this module and changed back after it. One sequence, for example rotation then translation then mirroring, covers all options for a transformation. Please note that the direction of the gravity effect remains unchanged.

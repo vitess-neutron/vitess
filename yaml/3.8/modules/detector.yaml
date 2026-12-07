@@ -369,6 +369,12 @@ detector:
     prefix: "-O"
     required: false
 
+  help:
+    file: "detector"
+    summary: "The module detector simulates a three-dimensional detector array of rectangular or cylindrical geometry including detection efficiency and resolution effects."
+    markdown: |
+      The coordinate system is defined by the preceding module, the origin being for example the centre of a sample, and is not altered by the detector module. The centre of the detector is given in spherical coordinates, with the angle theta between the position vector and the x-axis and the angle phi between the projection of the position vector onto the y-z plane and the y-axis; the distance from the origin to the detector surface centre, the total height, width and thickness of the detector and the rows, columns and layers have also to be specified, since they define the size and number of the position sensitive areas. The centre of a rectangular detector can be any point in space and its surface can be inclined with respect to the position vector by two further angles defining the direction of the surface normal, whereas the cylindrical detector is restricted to three orientations with its axis along one of the coordinate axes and with its arch centre in the plane perpendicular to that axis, the cylinder centre being fixed at the origin so that the inner radius equals the distance to the arch centre. In contrast to the module screen, which writes the spatial distribution itself, the detector module needs to be followed by a monitor module for that, but it enables writing event files.
+
   views:
     eDetGeom:
       VT_DET_FLAT:

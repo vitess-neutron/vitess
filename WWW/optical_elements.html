@@ -1,7 +1,7 @@
 <!DOCTYPE doctype PUBLIC "-//w3c//dtd html 4.0 transitional//en">
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <link rel="stylesheet" type="text/css" href="default.css">
   <link rel="shortcut icon" type="image/x-icon" href="vitess.ico" />
   <title>Module Neutron Refraction Lense</title>
@@ -20,7 +20,7 @@
     <a href="#prism"><b>prism</b></a> can be used to simulate prisms and arrays of identiccal prisms.<br />
   </p>
   <p>
-  <br />
+  <br /></p>
   <h2 id="lense"> <font size="+1">VITESS Neutron Refraction Lense</font></h2>
     <p>
       The module <b>lense</b> simulates an refractive neutron lense or a stack of such lenses.
@@ -47,7 +47,7 @@
     <p>
       <img src="ParabolicLens.jpg" name="Grafik" border="0" height="272" width="433" align="bottom">
     </p>
-    <p> 
+    <p>
        Figure 1b: parabolic lense
     </p>
       The next step is to choose the position of the lense.  The paramters in 'Position main' and 'Output frame' have to be given.
@@ -55,13 +55,13 @@
       The section 'Output frame' contains as well three parameters and describes where the output plane and its center are situated.
       All neutrons leave the stack via the final output frame (after the last lense).
       This is the origin for the following module.
-    </p>
+
     <p>
       Please note that the parameters 'Position center Y', 'Position center Z', 'Output frame Y' and 'Output frame Z' usually have to be set to zero.
       Otherwise the lense center and/or the center point in the output plane will be shifted along axis OY and OZ.
       If the 'Position center Y', 'Position center Z' are not zero, (only) the lense will be shifted along axis OY and/or OZ.
       If the 'Output frame Y' and 'Output frame Z' are not zero, a coordinate transformation will take place and all components in the instrument after the lense will be shifted.
-      (as with module frame).
+      (as with module frame).</p>
     <p>
       <img src="LensPositioning.jpg" name="Grafik" border="0" height="272" width="433" align="bottom">
     </p>
@@ -85,9 +85,9 @@
       <img src="DiaphragmaAfterLens.jpg" name="Grafik" border="0" height="272" width="433" align="bottom">
     </p>
       Figure 3: diaphragma after lense
-    <p>
+    <p></p>
       <h4>Parameters for module 'lense'</h4>
-    <p>
+    <p></p>
     <table cellpadding="2" cellspacing="2" border="1" width="100%">
       <tbody>
         <tr>
@@ -328,22 +328,22 @@
     </table>
     <p>
 
-      <div class="back-to-top"><a href="#top">Back to Top</a></div>
+      </p><div class="back-to-top"><a href="#top">Back to Top</a></div>
       <p>
-        <br />
+        <br /></p>
         <h2 id="prism"> <font size="+1">VITESS Neutron Refraction Prism Array</font></h2>
           <p>
             The module <b>prism</b> simulates a refractive neutron prism or a stack of such prisms.
           </p>
           <p>
-            The prism dimensions should be given as input: the base width and its height and the prism height. The orientation of the prism is such that the base is on the x-z plane. 
+            The prism dimensions should be given as input: the base width and its height and the prism height. The orientation of the prism is such that the base is on the x-z plane.
             The critical angle of the prism is therefore fixed by its height and base dimensions.
             In order to define a stack of prisms, the user should give as input the number of columns and rows forming the stack. This option is very important due to the very small refractive index of all materials for neutron waves.
-            
+
             The prism can optionally attenuate neutron trajectories by setting the property 'Layer can absorb' to 'yes'. The simulation will then take into account the attenuation due to absoription cross section.
-            
+
             A depiction of reflection and refraction at a material surface is provided in the figure taken from EPJ Web of Conferences 236, 04001 (2020).
-            As described in figure, the refraction index of neutrons through materials follows the law:
+            As described in figure, the refraction index of neutrons through materials follows the law:</p>
             <p>
               n = 1 - (&lambda; <sup>2</sup> / 2 &pi;) &rho;
             </p>
@@ -352,7 +352,7 @@
 
             As an example, an array of 16 columns of prisms, whose base is 0.35 x 0.25 mm (W x H) with a typical value of 10<sup>-6</sup> [1/&Aring;<sup>2</sup>] is able to correct gravity effect for free-falling neutrons of nearly 20 &Aring; at an appropriate focal distance of nearly 10 m.
 
-          </p>
+
           <p>
             <img src="gravitational_corrector_sketch.png" name="Grafik" border="0" height="272" width="433" align="bottom" title="Description of the prism array">
           </p>
@@ -369,7 +369,7 @@
                 <td valign="top"><b>Range or Values<br>  </b></td>
                 <td valign="top"><b>Command Option<br>   </b></td>
               </tr>
-      
+
               <tr>
                 <td valign="top">Prism Base Width<br>[cm]</td>
                 <td valign="top">Dimension of each prism along the neutron beam direction x</td>
@@ -388,7 +388,7 @@
                 <td valign="top">&gt;0</td>
                 <td valign="top">-z</td>
               </tr>
-      
+
               <tr>
                 <td valign="top">Number of columns<br>[#]</td>
                 <td valign="top">Number of prisms columns along the neutron beam direction x</td>
@@ -407,7 +407,7 @@
                 <td valign="top">'yes'<br />'no'</td>
                 <td valign="top">-y</td>
               </tr>
-      
+
               <tr>
                 <td valign="top">Scattering Length Density<br>[10 <sup>-6</sup> &Aring;<sup>-2</sup>]</td>
                 <td valign="top">Scattering length density of the material. Typical values in the range 10<sup>-6</sup>[&Aring;<sup>-2</sup>]</td>
@@ -430,7 +430,7 @@
                 <td valign="top">&ge;0</td>
                 <td valign="top">-s</td>
               </tr>
-      
+
               <tr>
                 <td valign="top">Density<br>[g/cm<sup>3</sup>]</td>
                 <td valign="top">

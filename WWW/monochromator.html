@@ -2,7 +2,7 @@
 <html>
 <head>
 
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="Author" content="Daniil Nekrassov">
   <title>VITESS New Monochromator-Analyser Module</title>
 </head>
@@ -67,9 +67,9 @@
     </b>
   </p>
   <p>
-    The latest version of the new monochromator module also allows different movements of the monochromator/analyzer: 
-    an oscillation of the monochromator on a Doppler drive following a sinus function, 
-    a rotation on a chopper rotating about a horizontal axis to realize a phase space transformer (PST), 
+    The latest version of the new monochromator module also allows different movements of the monochromator/analyzer:
+    an oscillation of the monochromator on a Doppler drive following a sinus function,
+    a rotation on a chopper rotating about a horizontal axis to realize a phase space transformer (PST),
     and a rotation about the vertical axis.
   </p>
 
@@ -101,7 +101,7 @@
 
     <!-- -------------------------  -->
     <!-- TABLE 1: Geometry Options  -->
-    <!-- -------------------------  -->
+    <!-- -------------------------  --></p>
     <table border="1" cellpadding="5" width="809">
       <tbody>
         <tr>
@@ -132,7 +132,7 @@
 
       </tbody>
     </table>
-  </p>
+
 
   <p>
     Option 2 takes advantage of an internal code of the module, which automatically
@@ -163,7 +163,7 @@
 
     <!-- -------------------------  -->
     <!-- TABLE 2a: Parameter File   -->
-    <!-- -------------------------  -->
+    <!-- -------------------------  --></p>
     <table border="1" cellpadding="5" width="809">
       <tbody>
         <tr>
@@ -183,13 +183,13 @@
 
       </tbody>
     </table>
-  </p>
+
 
   <!-- -------------------------  -->
   <!-- TABLE 2b: Main Parameters  -->
   <!-- -------------------------  -->
   <p>
-    <font face="Symbol">- </font>MAIN PARAMETERS <br>
+    <font face="Symbol">- </font>MAIN PARAMETERS <br></p>
     <table border="1" cellpadding="5" width="809">
       <tbody>
         <tr>
@@ -246,7 +246,7 @@
             If you don't want that, choose the 'user defined frame' and set horizontal and vertical angle to zero to get the output frame aligned to the transmitted beam.
           </td>
           <td valign="top" width="28%">0 or 1</td>
-          <td>-o</td>
+          <td>-B</td>
         </tr>
 
         <tr>
@@ -267,7 +267,7 @@
             no : the time of arrival at the monochromator is given by (the starting time at the source and) the time-of-flight to the monochromator. <br>
             yes: the time of arrival at the monochromator is defined by a random choice  within the time interval [-T/2,T/2] (<i>T</i>: period of the monochromator rotation or oscillation), i.e. the real TOF is ignored.
           </td>
-          <td>yes / no <br>default: yes </td>
+          <td>yes / no <br>default: no </td>
           <td> -K </td>
         </tr>
         <tr>
@@ -281,7 +281,7 @@
           <td valign="top" width="54%">
             <i>&zeta;<sub>0</sub></i>  <br>
             Zero time phase of the rotating or oscillating monochromator <br />
-            The phase at time t is calculated as &zeta;= 2 &pi; f t + &zeta<sub>0</sub>; <br />
+            The phase at time t is calculated as &zeta;= 2 &pi; f t + &zeta;<sub>0</sub>; <br />
             For &zeta;=0, the orientation of surface and reflecting planes are given by &theta; and &psi; (see Table 'File Input Parameters')
           </td>
           <td valign="top" width="28%">Default: 0.0</td>
@@ -354,13 +354,13 @@
         </tr>
       </tbody>
     </table>
-  </p>
+
 
   <!-- ------------------------------  -->
   <!-- TABLE 3: File Input Parameters  -->
   <!-- ------------------------------  -->
   <p>
-    <font face="Symbol">- </font>FILE INPUT PARAMETERS <br>  &nbsp;
+    <font face="Symbol">- </font>FILE INPUT PARAMETERS <br>  &nbsp;</p>
     <table border="1" cellpadding="5" width="809">
       <tbody>
         <tr>
@@ -472,7 +472,7 @@
 
       </tbody>
     </table>
-  </p>
+
 
   <p>
     <font face="Symbol">-</font> <b>
@@ -491,7 +491,7 @@
   <!-- TABLE 4: Focus Parameters  -->
   <!-- -------------------------  -->
   <p>
-    <font face="Symbol">-</font>FOCUS PARAMETERS <br>
+    <font face="Symbol">-</font>FOCUS PARAMETERS <br></p>
     <table border="1" cellpadding="5" width="809">
       <tbody>
         <tr>
@@ -518,7 +518,7 @@
           <td valign="top" width="18%">number of CE<br>horizontal, vertical, layers <br>[-] </td>
           <td valign="top" width="54%">
             The number of columns and rows (n<sub>H</sub>, n<sub>V</sub>) of the created CE-matrix. <br>
-            Number of layers > 1 means that crystals (or matrices of crystal elements) are put behind each other so that the transmitted beam is reflected again <br />  
+            Number of layers > 1 means that crystals (or matrices of crystal elements) are put behind each other so that the transmitted beam is reflected again <br />
             n<sub>H</sub> is not used for the option 'vert. cylinder', where only 1 element per row is assumed
           </td>
           <td valign="top" width="28%">1 50 1   for vert. foc. cylinder </td>
@@ -570,10 +570,10 @@
           <td valign="top" width="18%">max. layer\ndeclination<br>[deg]</td>
           <td valign="top" width="54%">
             For number of layers > 1 only:  <br>
-            max. hor. deviation &Delta;&zeta; of the CE from the mean orientation &zeta;. 
+            max. hor. deviation &Delta;&zeta; of the CE from the mean orientation &zeta;.
             Values are set in equidistant steps from &zeta;-&Delta;&zeta; to &zeta;+&Delta;&zeta;.
           </td>
-          <td valign="top" width="28%">default 0, range [-90°,90°]</td>
+          <td valign="top" width="28%">default 0, range [-90Â°,90Â°]</td>
           <td>-J</td>
         </tr>
 
@@ -599,13 +599,13 @@
         </tr>
       </tbody>
     </table>
-  </p>
+
 
   <!-- ------------------------- -->
   <!-- TABLE 5: Focus File       -->
   <!-- ------------------------- -->
   <p>
-    <font face="Symbol">-</font>    Description of the focus file (filename must be given as input): <br>
+    <font face="Symbol">-</font>    Description of the focus file (filename must be given as input): <br></p>
     <table border="1" cellpadding="5" width="809">
       <tbody>
         <tr>
@@ -629,7 +629,7 @@
         </tr>
       </tbody>
     </table>
-  </p>
+
 
   <p><b>Option Crystal_focus_dat</b> </p>
 

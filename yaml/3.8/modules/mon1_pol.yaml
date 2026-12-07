@@ -71,3 +71,9 @@ mon1_pol:
   - *monitor_Title_Opt
   - *monitor_bProbWeight
   - *monitor_bExcl
+
+  help:
+    file: "monitor"
+    summary: "The module mon1_pol monitors the average polarization of the neutron beam as a function of one parameter, by default the wavelength."
+    markdown: |
+      This module plots the polarization as a function of the chosen parameter in a one-dimensional diagram, where the average neutron spin component parallel to the given analysis direction is evaluated in each channel. Monitor modules are needed to obtain information about the wavelength, time, divergence or position dependent intensity or polarization distribution of the neutron beam at the position where they are placed; they write the result as ASCII data into the monitor file, so that it can be visualised by the tool implemented in VITESS or by any graphics tool, and they do not influence the neutron beam unless the option exclusive counts is activated. Modules of the family monpol_a exist for time, wavelength, horizontal and vertical position and horizontal and vertical divergence; since the generic module monitor1D can plot polarisation as a function of any parameter including the neutron colour, they are practically obsolete, but they are kept for the users who prefer them.

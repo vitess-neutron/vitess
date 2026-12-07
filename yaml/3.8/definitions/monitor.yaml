@@ -163,7 +163,7 @@ monitor_FilterMinLambda: &monitor_FilterMinLambda
 monitor_FilterMaxLambda: &monitor_FilterMaxLambda
   name: "FilterMaxLambda"
   type: "float"
-  label: "filter lambda min"
+  label: "filter lambda max"
   unit: "Ang"
   tooltip: "maximal wavelength to be taken into account"
   column: 1

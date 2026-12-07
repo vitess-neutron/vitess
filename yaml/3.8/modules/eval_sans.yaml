@@ -180,3 +180,9 @@ eval_sans:
     default: -1
     prefix: "-C"
     required: false
+
+  help:
+    file: "evaluation"
+    summary: "The module eval_sans delivers the function S(Q) or F(Q) of a SANS simulation by normalising the sample intensity with a reference run on an isotropic scatterer."
+    markdown: |
+      The evaluation has to be done in two steps: in a first run an isotropic scatterer is used and then the simulation with the sample is started, the isotropic scatterer being necessary to eliminate influences of the intensity distribution from moderator and instrument. This reference file can be generated as an S(Q) file by eval_sans using a normalisation factor of 1.0, or by eval_elast using the evaluation parameter momentum transfer, and it needs the same binning as the S(Q) file and must not be changed by the simulation with the sample, which is achieved by copying and renaming it or by using two instruments. eval_sans then calculates I(Q) of the sample and delivers S(Q) as the ratio of sample and reference intensity multiplied by the normalisation factor, so all three file names have to be given for this calculation; if they are not, only the intensity file is generated, which is updated after each bunch whereas the S(Q) file is only calculated at the end of the simulation. The normalisation factor accounts for the different scattering probabilities of the SANS sample and of the isotropic scatterer into forward direction, where the form factor and the product of contrast, volume fraction and particle volume of the isotropic scatterer are set to 1, and it is of the order of magnitude 1e-4 to 1e-3.

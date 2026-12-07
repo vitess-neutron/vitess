@@ -2,7 +2,7 @@
 <html>
 
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <link rel="stylesheet" type="text/css" href="default.css">
   <link rel="shortcut icon" type="image/x-icon" href="vitess.ico" />
   <title>Virtual Instrumentation (VITESS) for pulsed and continuous sources</title>
@@ -40,10 +40,10 @@
       given input.
       A simulation comprises one or more modules co-working sequentially in a so called 'pipe': <ul>
         <li>Each module passes its neutron data to the following one, without storing
-          the intermediate results to a file.
-        <li>The first module should be a neutron source module, or read an old output file.
+          the intermediate results to a file.</li>
+        <li>The first module should be a neutron source module, or read an old output file.</li>
         <li>The last module should be initialised to generate an output file,
-          if simulation results are not shown otherwise.
+          if simulation results are not shown otherwise.</li>
       </ul>
 
       If you are interested in intermediate results without disturbing the pipe
@@ -70,14 +70,14 @@
       <h2>Pipe Execution</h2>
       <p>
         The pipe command looks as follows (the experienced user might tune this
-        directly without using the GUI):
+        directly without using the GUI):</p>
       <pre>
       <code>
       module1 --f&lt;inputfilename&gt; -a&lt;value&gt; ... | module2 -a&lt;value&gt; ... | moduleN -a&lt;value&gt; ... --F&lt;outputfilename&gt;
       </code>
       </pre>
       The pipe ('|') command is part of the command shell and is common in Unix and Windows systems.
-      </p>
+
       <p>
         In effect the above example couples the standard output stream 'stdout' of module1
         with the standard input stream 'stdin' of module2. The same is true for subsequent modules.
@@ -93,7 +93,7 @@
         To distinguish parameters for specific modules from general parameters, only
         general parameters begin with --.
       </p>
-      <p>
+      <p></p>
       <table witdh="100%">
         <tr>
           <th width=40%" align=left><strong>parameter</strong></th>
@@ -452,7 +452,7 @@
         <tr>
           <th width=25%" align=center><strong>Neutron transport</strong></th>
           <th width="20%" align=center><strong>Polarisation</strong></th>
-          <th width=20%" align=center><strong>Samples</strong></th>
+          <th width=20%" align=center><strong>Samples</strong>
           <th width="20%" align=center><strong>Detection</strong></th>
           <th wdith="15%" align=center><strong>Miscellaneous</strong></th>
         </tr>
@@ -599,6 +599,7 @@
     <a href="mailto:vitess@fz-juelich.de">Email vitess@fz-juelich.de</a>
 
     <br>
+  </section>
   </div>
   <footer>
     <p id="last-modified">Last modified: </p>

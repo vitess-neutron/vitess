@@ -34,3 +34,9 @@ slit:
     default: 3.0
     prefix: "-H"
     required: true
+
+  help:
+    file: "spacewindow"
+    summary: "The module slit simulates the propagation to a rectangular slit centred around the beam axis, keeping only the neutrons that hit it."
+    markdown: |
+      The module simulates the propagation to a rectangular window in a certain distance, which is centred around the beam axis and has its normal vector along the x-axis, and only those neutrons hitting the window are considered further. This common case can be easily handled using this simple module; in all other cases the module window has to be used.

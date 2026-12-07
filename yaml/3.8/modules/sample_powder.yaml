@@ -49,7 +49,7 @@ sample_powder:
     column: 1
     prefix: "-a"
 
-  - name: "ScatHor"
+  - name: "Theta"
     type: "float"
     label: "angle horiz final"
     unit: "deg"
@@ -57,31 +57,32 @@ sample_powder:
     column: 0
     default: 90.0
     prefix: "-D"
-  - name: "ScatVert"
-    type: "float"
-    label: "angle vert final"
-    unit: "deg"
-    tooltip: "vertical rotation defining the (vertical) center of the scattering range (usually the center of the detector)"
-    column: 1
-    default: 180.0
-    prefix: "-P"
-  - name: "DelScatHor"
+  - name: "dTheta"
     type: "float"
     label: "delta angle horiz"
     unit: "deg"
     tooltip: "variation DeltaTheta determining the hor. scattering range [Theta-DeltaTheta, Theta+DeltaTheta]  0 deg: left, 180 deg: right"
-    column: 0
-    default: 70.0
+    column: 1
+    default: 90.0
     prefix: "-d"
-  - name: "DelScatVert"
+  - name: "Phi"
+    type: "float"
+    label: "angle vert final"
+    unit: "deg"
+    tooltip: "vertical rotation defining the (vertical) center of the scattering range (usually the center of the detector)"
+    column: 0
+    default: 180.0
+    prefix: "-P"
+  - name: "dPhi"
     type: "float"
     label: "delta angle vert"
     unit: "deg"
     tooltip: "variation DeltaPhi determining the vert. scatering range [Phi-DeltaPhi, Phi+DeltaPhi]."
     column: 1
-    default: 10.0
+    default: 180.0
     prefix: "-p"
 
+  # these are set in the file, not directly in the GUI
   - name: "Title_Sample"
     type: "title"
     label: "Sample"
@@ -91,7 +92,7 @@ sample_powder:
     unit: "cm"
     tooltip: "Center position X of the powder sample"
     column: 0
-    default: 30.0
+    #default: 30.0
     prefix: "-x"
   - name: "PosSmplY"
     type: "float"
@@ -99,7 +100,7 @@ sample_powder:
     unit: "cm"
     tooltip: "Center position Y of the powder sample"
     column: 1
-    default: 0.0
+    #default: 0.0
     prefix: "-y"
   - name: "PosSmplZ"
     type: "float"
@@ -107,7 +108,7 @@ sample_powder:
     unit: "cm"
     tooltip: "center position Z of the powder sample"
     column: 2
-    default: 0.0
+    #default: 0.0
     prefix: "-z"
 
   - name: "eSmplGeom"
@@ -116,7 +117,7 @@ sample_powder:
     tooltip: "Shape of the sample: cylinder, sphere or cuboid (=rectangular)"
     column: 0
     options: ["VT_CYL", "VT_SPHERE", "VT_CUBE"]
-    default: "VT_CYL"
+    #default: "VT_CYL"
     prefix: "-G"
 
   - name: "Diameter"
@@ -126,7 +127,7 @@ sample_powder:
     tooltip: "Thickness of a cubic sample, or diameter of sphere of cylinder."
     column: 0
     min: 0.0001
-    default: 0.5
+    #default: 0.5
     prefix: "-t"
   - name: "Height"
     type: "float"
@@ -135,7 +136,7 @@ sample_powder:
     tooltip: Height of the powder sample (not needed for spherical shape)"
     column: 1
     min: 0.0
-    default: 2.0
+    #default: 2.0
     prefix: "-h"
   - name: "Width"
     type: "float"
@@ -144,7 +145,7 @@ sample_powder:
     tooltip: "Width of a cubic powder sample"
     column: 2
     min: 0.0
-    default: 0.0
+    #default: 0.0
     prefix: "-w"
   - name: "DirSmplX"
     type: "float"
@@ -152,7 +153,7 @@ sample_powder:
     unit: "cm"
     tooltip: "x-component of the sample orientation"
     column: 0
-    default: 0.0
+    #default: 0.0
     prefix: "-X"
   - name: "DirSmplY"
     type: "float"
@@ -160,7 +161,7 @@ sample_powder:
     unit: "cm"
     tooltip: "y-component of the sample orientation"
     column: 1
-    default: 0.0
+    #default: 0.0
     prefix: "-Y"
   - name: "DirSmplZ"
     type: "float"
@@ -168,7 +169,7 @@ sample_powder:
     unit: "cm"
     tooltip: "z-component of the sample orientation"
     column: 2
-    default: 0.0
+    #default: 0.0
     prefix: "-Z"
 
   - name: "Title_Scattering"
@@ -181,7 +182,7 @@ sample_powder:
     tooltip: "Macroscopic incoherent scattering cross section of the powder sample material. Needed if 'Incoherent scattering' is chosen."
     column: 0
     min: 0.0
-    default: 0.0
+    #default: 0.0
     prefix: "-i"
   - name: "MuScatTotal"
     type: "float"
@@ -189,7 +190,7 @@ sample_powder:
     unit: "1/cm"
     tooltip: "Macroscopic total scattering cross section of the powder sample material (used for attenuation)"
     column: 1
-    default: 0.5
+    #default: 0.5
     min: 0.0
     prefix: "-T"
   - name: "MuAbsorb"
@@ -199,7 +200,7 @@ sample_powder:
     tooltip: "Macroscopic absorption cross section of the powder sample material for 1.798 Ang (used for attenuation)"
     column: 2
     min: 0.1
-    default: 20.0
+    #default: 20.0
     prefix: "-m"
   - name: "UCV"
     type: "float"
@@ -208,7 +209,7 @@ sample_powder:
     tooltip: "Unit cell volume of the powder sample material"
     column: 0
     min: 0.0001
-    default: 20.0
+    #default: 20.0
     prefix: "-U"
 
   - name: "Title_Structure"
@@ -220,7 +221,7 @@ sample_powder:
     tooltip: "column of the structure factor file, where the d-spacing is See also HelpFile 'sample.html'"
     column: 0
     min: 0
-    default: 0
+    #default: 0
     prefix: "-C"
   - name: "ColumnStructFact"
     type: "int"
@@ -228,7 +229,7 @@ sample_powder:
     tooltip: "column of the structure factor file, where the structure factor F is See also HelpFile 'sample.html'"
     column: 1
     min: 0
-    default: 0
+    #default: 0
     prefix: "-F"
   - name: "ColumnStructFactSq"
     type: "int"
@@ -236,7 +237,7 @@ sample_powder:
     tooltip: "column of the structure factor file, where the square of the structure factor F² is See also HelpFile 'sample.html'"
     column: 2
     min: 0
-    default: 0
+    #default: 0
     prefix: "-Q"
   - name: "ColumnMult"
     type: "int"
@@ -244,7 +245,7 @@ sample_powder:
     tooltip: "column of the structure factor file, where the muliplicity M is See also HelpFile 'sample.html'"
     column: 0
     min: 0
-    default: 0
+    #default: 0
     prefix: "-M"
   - name: "ColumnDW"
     type: "int"
@@ -252,7 +253,7 @@ sample_powder:
     tooltip: "column of the structure factor file, where the Debye-Waller factor is See also HelpFile 'sample.html'"
     column: 1
     min: 0
-    default: 0
+    #default: 0
     prefix: "-W"
   - name: "ScaleFact"
     type: "float"
@@ -261,5 +262,11 @@ sample_powder:
     tooltip: "Normalization factor for the structure factor See also HelpFile 'sample.html'"
     column: 2
     min: 0.000001
-    default: 1.0
+    #default: 1.0
     prefix: "-f"
+
+  help:
+    file: "sample"
+    summary: "The module sample_powder describes the coherent and incoherent elastic scattering of a polycrystalline powder sample, taking all parameter data from a file."
+    markdown: |
+      The coordinate system of an incoming neutron is defined by the preceding module, the direction of the beamline defining the x-axis, the y-axis being the horizontal axis to the left and the z-axis the vertical one upwards, and the module uses the polar angle theta with respect to the x-axis and the azimuthal angle phi in the y-z plane. A neutron is written to the output by this module if the neutron arrives at the sample surface after scattering; the coordinate system still has the same orientation, but the origin has moved to the centre of the sample, and, as all sample modules do, it considers the divergence of each neutron without any approximation to obtain the true direction of the flight path after the scattering process. First of all it is determined whether the neutron intersects the sample, and if it does not, the neutron is discarded; otherwise the neutron is scattered along its path through the sample at a distance from its entrance determined by a Monte Carlo choice. The probability of the scattering process results from summing up the single contributions of all d-spacings which satisfy the Bragg equation for the wavelength of the neutron, each contribution being weighted by the squared structure factor and by the illuminated sample volume.

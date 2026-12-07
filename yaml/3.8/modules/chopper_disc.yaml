@@ -110,3 +110,9 @@ chopper_disc:
     default: 0.0
     column: 2
     prefix: "-Y"
+
+  help:
+    file: "chopper"
+    summary: "The module chopper_disc simulates the chopping of the neutron beam by one or more rotating chopper discs."
+    markdown: |
+      The orientation and the y and z coordinates of the origin defined by the previous module are maintained, while a shift along the x-axis is introduced according to the distance between the chopper and the device or window described by the previous module; x is set to 0 by the chopper module, i.e. a transmitted neutron is written to the output file at the chopper position. The co-ordinate system in which the orientation of the chopper disc is given is a fixed system defined by the co-ordinate system of the beamline at the chopper position: its centre is shifted but the orientation of the y and z axes is the same, so that a mark on the edge of the disc pointing into the +z direction defines the phase 0 deg and a positive phase is achieved by a counter-clockwise rotation seen in the direction of the flying neutrons. The windows of the disc and their opening are described in a chopper file, and neutrons passing a window are marked by a colour so that they can be distinguished later on.

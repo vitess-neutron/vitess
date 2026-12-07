@@ -126,3 +126,9 @@ velselect:
     column: 0
     prefix: "-p"
     required: false
+
+  help:
+    file: "velselect"
+    summary: "The module velselect simulates a mechanical velocity selector, the device usually used for SANS instruments and reflectometers."
+    markdown: |
+      The front of the velocity selector is parallel to the y-z plane with zero distance from the origin provided by the former module, and after a neutron has crossed the velocity selector the orientation and the y and z coordinates of the origin are maintained while x is set to 0, i.e. the old origin is shifted along the x-axis by the length of the velocity selector. The device will only work properly if the beam is inside the active area between inner and outer radius, so the inner and outer radius, the window size and the position of the axle need to be set accordingly; the selector can now be put at any place relative to the beam, and the old parameter giving the vertical distance between axle and origin, which assumes the axle below the beam centre, is still supported for compatibility but should be replaced by the horizontal and vertical axle position, noting that a selector centred below the beamline requires a negative value of the vertical axle position while the old parameter is positive for the same situation. Neutrons not hitting the entrance or exit window are removed from the simulation, and so are neutrons hitting inside the inner radius, while depending on the option chosen, neutrons entering or exiting outside the outer radius are either removed or a warning is given. Gravity is currently not treated inside the velocity selector.
