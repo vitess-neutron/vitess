@@ -15,3 +15,4 @@ BraceWrapping:
   AfterNamespace: true
   SplitEmptyRecord: false
   SplitEmptyFunction: false
+SkipMacroDefinitionBody: true
