@@ -165,7 +165,7 @@ bender_inter_data.obj \
 sswread.obj \
 statistics.obj
 !ifndef NOG2
-COMMON = $(COMMON) cpgplot.obj
+COMMON = $(COMMON) cpgplot_loader.obj cpgplot_lib.obj
 !endif
 
 DEPS = $(GSLPATH)\libgsl.lib

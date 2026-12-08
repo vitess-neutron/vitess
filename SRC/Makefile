@@ -24,37 +24,48 @@ LDFLAGS = -L. -L"$(GSLPATH)"
 LDLIBS = -lvitess -lgslran -lm
 AR = ar
 ARFLAGS = rsv
-INSTALL = install -s
+INSTALL = install
 RM = rm -f
 RMDIR = rm -rf
 LN = ln -s
 CMAKEFLAGS = -DCMAKE_C_COMPILER=$(CC) -DCMAKE_CXX_COMPILER=$(CXX)
 
+ifndef NOG2
+CPPFLAGS += -DVT_GRAPH
+endif
+
 DARWIN_UNIVERSAL ?= 0
 ifeq ($(SYS),Darwin)
 NOGD ?= 1
+LDFLAGS += -Wl,-rpath,@executable_path
 ifeq ($(ARCH),arm64)
 ARCHFLAGS = -arch x86_64 -arch arm64
 CMAKEFLAGS += "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64"
 endif
 else
 NOGD ?= 0
+LDFLAGS += '-Wl,-rpath,$$ORIGIN'
+LDLIBS += -ldl
 endif
 
-ifndef NOG2
-CPPFLAGS += -I"$(G2PATH)/include" -DDO_PNG -DDO_X11 -DVT_GRAPH
-LDFLAGS += -L"$(G2PATH)"
-LDLIBS += -lg2 -lpng -lz -lfreetype -lXpm -lX11
-ifeq ($(NOGD), 0)
-CPPFLAGS += -DDO_GD
-LDLIBS += -lgd
-endif
+# Compiler option for g2/cpgplot libraries
 G2OPTS =
-ifeq ($(SYS),Darwin)
-G2OPTS += --with-x --x-includes=/opt/X11/include --x-libraries=/opt/X11/lib --disable-shared
-CPPFLAGS += -I/opt/X11/include
-LDFLAGS += -L/opt/X11/lib
+CPGCFLAGS = $(CFLAGS)
+CPGCXXFLAGS = $(CXXFLAGS)
+CPGCPPFLAGS = $(CPPFLAGS) -I"$(G2PATH)/include" -DDO_PNG -DDO_X11
+CPGLDFLAGS = $(LDFLAGS) -L"$(G2PATH)"
+CPGLDLIBS += -lg2 -lpng -lz -lfreetype -lXpm -lX11
+ifeq ($(NOGD),0)
+CPGCPPFLAGS += -DDO_GD
+CPGLDLIBS += -lgd
 endif
+ifeq ($(SYS),Darwin)
+CPGLIB = libcpgplot.dylib
+G2OPTS += --with-x --x-includes=/opt/X11/include --x-libraries=/opt/X11/lib --disable-shared
+CPGCPPFLAGS += -I/opt/X11/include
+CPGLDFLAGS += -L/opt/X11/lib
+else
+CPGLIB = libcpgplot.so
 endif
 
 DEBUG ?= 0
@@ -82,9 +93,8 @@ ifdef AVX
 CCFLAGS += -mavx
 endif
 
-
 # Vitess modules to build
-ALL = ascii2bin \
+MODULES = ascii2bin \
 beamstop \
 bender \
 capture_flux \
@@ -181,14 +191,22 @@ window \
 writeout
 
 ifdef LIBTORCHPATH
-ALL += source_ai
+MODULES += source_ai
 endif
 ifndef NOG2
-ALL += visual dist_time
+MODULES += visual dist_time
 endif
 ifndef NONCRYSTAL
-ALL += sample_ncrystal
+MODULES += sample_ncrystal
 endif
+
+# Other executables to install
+EXTRAS =
+ifndef NOG2
+EXTRAS += $(CPGLIB)
+endif
+
+ALL = $(MODULES) $(EXTRAS)
 
 # objects used by multiple modules
 COMMON = init.o \
@@ -207,10 +225,8 @@ mon2_header.o \
 trace.o \
 threadHelper.o \
 sswread.o \
-statistics.o
-ifndef NOG2
-COMMON += cpgplot.o
-endif
+statistics.o \
+cpgplot_loader.o
 
 # general make targets
 .PHONY: all
@@ -230,21 +246,27 @@ distclean: clean
 .PHONY: install
 ifeq ($(DARWIN_UNIVERSAL),1)
 install: $(ALL)
-	for F in $(ALL); do \
-		$(INSTALL) $${F} $(MODULES_DIR)/$${F}_$(SYS)_arm64; \
+	for F in $(MODULES); do \
+		$(INSTALL) -s $${F} $(MODULES_DIR)/$${F}_$(SYS)_arm64; \
 		$(LN) $${F}_$(SYS)_arm64 $(MODULES_DIR)/$${F}_$(SYS)_x86_64 || true; \
+	done
+	for F in $(EXTRAS); do \
+		$(INSTALL) $${F} $(MODULES_DIR)/$${F}; \
 	done
 else
 install: $(ALL)
-	for F in $(ALL); do \
-		$(INSTALL) $${F} $(MODULES_DIR)/$${F}_$(SYS)_$(ARCH); \
+	for F in $(MODULES); do \
+		$(INSTALL) -s $${F} $(MODULES_DIR)/$${F}_$(SYS)_$(ARCH); \
+	done
+	for F in $(EXTRAS); do \
+		$(INSTALL) $${F} $(MODULES_DIR)/$${F}; \
 	done
 endif
 
 
 # build libraries
 $(G2PATH)/libg2.a:
-	cd $(G2PATH); ./configure $(G2OPTS) --disable-shared CC=$(CC) CXX=$(CXX) CFLAGS="-std=gnu99 $(ARCHFLAGS)" CXXFLAGS="$(ARCHFLAGS)"
+	cd $(G2PATH); ./configure $(G2OPTS) --disable-shared CC=$(CC) CXX=$(CXX) CFLAGS="-std=gnu99 $(ARCHFLAGS) -fpic" CXXFLAGS="$(ARCHFLAGS) -fpic"
 	$(MAKE) -C "$(G2PATH)" all
 
 $(GSLPATH)/libgslran.a:
@@ -263,15 +285,14 @@ $(NCRYSTALPATH)/install/lib/libNCrystal.a:
 libvitess.a: $(COMMON)
 	$(AR) $(ARFLAGS) $@ $^
 
-ifndef NOG2
-cpgplot.o: $(G2PATH)/libg2.a
-endif
+$(CPGLIB): cpgplot_lib.c | $(G2PATH)/libg2.a
+	$(CC) -shared -fpic $(CPGCPPFLAGS) $(CPGCFLAGS) $(CPGLDFLAGS) -o $@ $(filter-out %.a,$^) $(CPGLDLIBS)
 
 ifndef NONCRYSTAL
 sample_ncrystal: $(NCRYSTALPATH)/install/lib/libNCrystal.a
 endif
 
-$(ALL): libvitess.a $(GSLPATH)/libgslran.a
+$(MODULES): libvitess.a $(GSLPATH)/libgslran.a
 
 
 # additional dependencies

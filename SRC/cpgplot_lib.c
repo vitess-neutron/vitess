@@ -27,12 +27,18 @@
 # include <g2_win32.h>
 #endif
 
+extern int *gselec_p;
+#ifdef WIN32
+int *gselec_p = &gselec; /* windows: linking normally */
+#else
+int *gselec_p = NULL; /* unix: set by lazy loader */
+#endif
+
 #define WINX 775
 #define WINY 575
 #define M 20
 
 static int dev,gdev;
-int gselec = 3;
 
 #define MAXDEVICES 8
 static int stored_dev[MAXDEVICES],stored_gdev[MAXDEVICES], stored_set[MAXDEVICES];
@@ -50,11 +56,11 @@ static int stored_dev[MAXDEVICES],stored_gdev[MAXDEVICES], stored_set[MAXDEVICES
 #define OD4(f,a,b,c,d)
 
 #if defined(DO_GD) || defined(DO_PS)
-# define G0(c) {if (gselec & 1) c(dev); if (gselec & 2) c(gdev);}
-# define G1(c,a) {if (gselec & 1) c(dev,a); if (gselec & 2) c(gdev,a);}
-# define G2(c,a,b) {if (gselec & 1) c(dev,a,b); if (gselec & 2) c(gdev,a,b);}
-# define G3(c,a,b,e) {if (gselec & 1) c(dev,a,b,e); if (gselec & 2) c(gdev,a,b,e);}
-# define G4(c,a,b,e,f) {if (gselec & 1) c(dev,a,b,e,f); if (gselec & 2) c(gdev,a,b,e,f);}
+# define G0(c) {if (*gselec_p & 1) c(dev); if (*gselec_p & 2) c(gdev);}
+# define G1(c,a) {if (*gselec_p & 1) c(dev,a); if (*gselec_p & 2) c(gdev,a);}
+# define G2(c,a,b) {if (*gselec_p & 1) c(dev,a,b); if (*gselec_p & 2) c(gdev,a,b);}
+# define G3(c,a,b,e) {if (*gselec_p & 1) c(dev,a,b,e); if (*gselec_p & 2) c(gdev,a,b,e);}
+# define G4(c,a,b,e,f) {if (*gselec_p & 1) c(dev,a,b,e,f); if (*gselec_p & 2) c(gdev,a,b,e,f);}
 #else
 # define G0(c) c(dev)
 # define G1(c,a) c(dev,a)
