@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 568 219" width="568" height="219"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">VITESS logo</title>
+  <desc id="desc">Logo of the VITESS project: a Monte Carlo simulation suite for neutron scattering instruments.</desc>
+
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+      <rdf:Description>
+        <dc:identifier xmlns:dc="http://purl.org/dc/elements/1.1/">VITESS</dc:identifier>
+        <dc:title xmlns:dc="http://purl.org/dc/elements/1.1/">VITESS logo</dc:title>
+        <dc:description xmlns:dc="http://purl.org/dc/elements/1.1/">Monte Carlo simulation suite for neutron scattering instruments</dc:description>
+        <dc:subject xmlns:dc="http://purl.org/dc/elements/1.1/">neutron scattering, Monte Carlo simulation, scientific software</dc:subject>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+
+  <g id="vitess-text" fill="#6967CA" stroke="#6967CA" stroke-width="2">
+    <polygon id="letter-v" points="4,24 54,24 124.5,151.75 195,24 245,24 136,215 116,215" fill="#6967CA" />
+    <rect id="letter-i" x="247.5" y="61" width="10" height="115"/>
+    <rect id="letter-t-bar" x="272" y="61" width="55.5" height="9.5"/>
+    <rect id="letter-t-stem" x="295" y="61" width="9.5" height="115"/>
+    <rect id="letter-e-stem" x="342" y="61" width="9.5" height="115"/>
+    <rect id="letter-e-top" x="342" y="61" width="58" height="9.5"/>
+    <rect id="letter-e-middle" x="342" y="114" width="55" height="9"/>
+    <rect id="letter-e-bottom" x="342" y="166.5" width="58" height="9.5"/>
+    <path id="letter-first-s" d="M 482.5 87.5
+             C 482.5 70.5, 470.5 59.0, 451.5 59.0
+             C 433.5 59.0, 421.5 70.5, 421.5 86.5
+             C 421.5 102.5, 432.5 110.5, 450.5 116.5
+             C 466.5 121.8, 474.5 128.0, 474.5 142.0
+             C 474.5 157.0, 464.5 167.5, 451.5 167.5
+             C 436.5 167.5, 428.5 156.5, 427.5 141.5
+             L 418.5 141.5
+             C 419.5 162.5, 431.5 177.5, 451.5 177.5
+             C 471.5 177.5, 484.0 163.5, 484.0 142.0
+             C 484.0 123.5, 472.5 115.0, 454.5 109.0
+             C 438.5 103.8, 430.5 98.5, 430.5 86.5
+             C 430.5 74.5, 439.5 68.5, 451.5 68.5
+             C 463.8 68.5, 472.5 75.8, 473.5 87.5 Z"/>
+    <path id="letter-second-s" d="M 559.5 87.5
+             C 559.5 70.5, 547.5 59.0, 528.5 59.0
+             C 510.5 59.0, 498.5 70.5, 498.5 86.5
+             C 498.5 102.5, 509.5 110.5, 527.5 116.5
+             C 543.5 121.8, 551.5 128.0, 551.5 142.0
+             C 551.5 157.0, 541.5 167.5, 528.5 167.5
+             C 513.5 167.5, 505.5 156.5, 504.5 141.5
+             L 495.5 141.5
+             C 496.5 162.5, 508.5 177.5, 528.5 177.5
+             C 548.5 177.5, 561.0 163.5, 561.0 142.0
+             C 561.0 123.5, 549.5 115.0, 531.5 109.0
+             C 515.5 103.8, 507.5 98.5, 507.5 86.5
+             C 507.5 74.5, 516.5 68.5, 528.5 68.5
+             C 540.8 68.5, 549.5 75.8, 550.5 87.5 Z"/>
+  </g>
+
+  <g id="v-decoration">
+    <line id="v-highlight" x1="25.85" y1="24.5" x2="127.5" y2="213" stroke="#ECC3FB" stroke-width="6" stroke-linecap="round"/>
+
+    <line id="red-arrow" x1="125.2" y1="213.7" x2="205.5" y2="56" stroke="#F00502" stroke-width="8.5" stroke-linecap="butt"/>
+    <polygon id="red-arrow-head" points="219,29 179,61 202,62 216,78" fill="#F00502"/>
+
+    <circle id="n-circle" cx="164.5" cy="129.5" r="54.5" fill="#6967CA"/>
+    <circle id="n-ring" cx="164.5" cy="129.5" r="54.5" fill="none" stroke="#F00502" stroke-width="8"/>
+
+    <g id="italic-n" transform="translate(164.5 129.5) scale(0.89 1.02) translate(-154.01 -140.37)">
+      <path d="M 136.5 107.5
+               L 155.5 103.5
+               L 150.5 123.5
+               C 157.5 112.5, 166.5 103.5, 177.5 103.5
+               C 186.5 103.5, 191.5 109.5, 191.5 118.5
+               C 191.5 122.5, 190.5 127.5, 188.5 134.5
+               L 182.5 155.5
+               C 181.5 159.0, 181.0 161.2, 181.0 162.5
+               C 181.0 164.2, 182.0 165.0, 183.5 165.0
+               C 185.8 165.0, 188.8 162.2, 193.0 156.5
+               L 196.2 158.8
+               C 189.5 169.5, 181.5 175.0, 173.5 175.0
+               C 167.2 175.0, 163.5 171.2, 163.5 164.8
+               C 163.5 161.2, 164.5 156.2, 166.5 149.2
+               L 172.2 129.5
+               C 173.5 125.0, 174.2 121.8, 174.2 119.5
+               C 174.2 116.2, 172.5 114.5, 169.5 114.5
+               C 164.2 114.5, 158.5 119.8, 152.5 129.5
+               C 148.5 136.0, 145.5 143.5, 143.0 152.5
+               L 137.0 173.5
+               L 120.5 173.5
+               L 134.5 123.5
+               C 136.0 118.0, 136.8 114.5, 136.8 113.0
+               C 136.8 110.8, 135.2 109.8, 131.5 109.8
+               L 128.5 109.8
+               Z" fill="#ECC3FB"/>
+    </g>
+
+    <ellipse id="v-ellipse" cx="123" cy="23.5" rx="98" ry="18.5" fill="none" stroke="#ECC3FB" stroke-width="4.5"/>
+  </g>
+
+</svg>
