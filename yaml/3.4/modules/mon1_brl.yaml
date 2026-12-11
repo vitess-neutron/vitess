@@ -89,7 +89,7 @@ mon1_brl:
   - name: "MinLambda"
     type: "float"
     label: "min. lambda [Ang]"
-    tootip: "minimal wavelength to be taken into account"
+    tooltip: "minimal wavelength to be taken into account"
     min: 0.0
     column: 0
     prefix: "-l"

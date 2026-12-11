@@ -105,7 +105,7 @@ spacewindow:
     column: 0
     default: no
     prefix: "-S"
-    requred: false
+    required: false
   - name: "bOldFrame"
     type: "bool"
     label: "used previous frame"
@@ -113,7 +113,7 @@ spacewindow:
     column: 1
     default: no
     prefix: "-F"
-    requred: false
+    required: false
 
   - name: "Title_Out"
     type: "title"

@@ -11,9 +11,14 @@
 - Set `NO_DIFF=1` to skip the reference diff while iterating on a test.
 - See `tests/README.md` for test structure, failure handling, and test development.
 
+## Change guidelines
+- Reuse existing code instead of duplicating it. When reviewing, flag added logic that duplicates something already present.
+- A module addition or parameter change should be reflected in `WWW/`, `GUI/`, and `yaml/`. When reviewing, check whether the diff touches a module or its parameters and whether those directories were updated accordingly (match parameters by command-line prefix, names can differ).
+- Small changes should match the surrounding code style; big changes and refactors should follow `.editorconfig` and `.clang-format`. When reviewing, judge formatting of large changes against these files rather than local inconsistency.
+
 ## Architecture & Execution
 - A VITESS simulation is a sequential chain of modules: Source -> Component A -> Component B -> Detector.
-- The root `Vitess` script starts the Tcl/Tk GUI (in `GUI/`); it is not the simulation engine.
+- The root `Vitess` script starts the Tcl/Tk GUI (in `GUI/`); it is not the simulation engine. See `GUI/AGENTS.md` for GUI-specific guidance.
 - The actual simulation is performed by individual module binaries located in `MODULES/`.
 - Modules are orchestrated either by the GUI or via shell scripts.
 
@@ -31,15 +36,12 @@
 - `FILES/EXAMPLES/`: example instrument configurations.
 - `WWW/`: web-based documentation and resources.
 
+## Directories to ignore
+- `GUI-Qt/`: Do not read or mention.
+
 ## YAML Module Definitions
 - `yaml/` contains machine-readable definitions of the modules, organized by VITESS version.
-- Use the version directory matching the current VITESS version, defined as `VITESS_VERSION` in `SRC/Makefile`. Older directories (e.g., `3.4`, `3.6`, `3.7`) exist only for backward compatibility and migrations.
-- `yaml/<version>/enums.yaml`: shared enum definitions (module IDs, materials, formats) with command-line values and display labels.
-- `yaml/<version>/modules/`: one file per module describing the executable, category, and each parameter (type, label, unit, default, command-line flag).
-- `yaml/<version>/definitions/`: reusable parameter blocks shared across modules (e.g., `monitor.yaml`, `source.yaml`).
-- `yaml/<version>/migrations/`: rules for upgrading/downgrading parameter names and values between versions.
-- Consumers: the external Python package (main consumer) and the GUI.
-- A YAML file per module is mandatory from VITESS 4.0 onward.
+- See `yaml/AGENTS.md` for YAML-specific guidance.
 
 ## Documentation Style
 - Most markdown files (except `AGENTS.md`) are read by humans, so agents should not overuse formatting (e.g., excessive bolding, headings, or emphasis). Keep markdown plain and readable.

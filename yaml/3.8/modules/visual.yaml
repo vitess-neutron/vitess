@@ -35,7 +35,7 @@ visual:
   - name: "winradius"
     type: "float"
     label: "radius"
-    toltip: "radius of circular window"
+    tooltip: "radius of circular window"
     unit: "cm"
     column: 0
     min: 1.0e-25

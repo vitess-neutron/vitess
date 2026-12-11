@@ -26,8 +26,6 @@ ma_flat:
     editable: true
     tooltip: "This files contains parameters describing a crystal element (CE)"
     prefix: "-P"
-    access: "r"
-    category: "crs"
     required: true
 
   - name: "reprate"

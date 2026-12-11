@@ -93,4 +93,7 @@ if __name__ == "__main__":
         code = 1
         print("Error: the following executables are not referenced in any yaml file:")
         print(missing_yaml)
-    sys.exit(code)
+
+    if "--strict" in sys.argv[1:]:
+        sys.exit(code)
+    sys.exit(0)

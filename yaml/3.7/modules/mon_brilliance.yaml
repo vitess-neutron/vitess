@@ -97,7 +97,7 @@ mon_brilliance:
     type: "float"
     label: "min. lambda"
     unit: "Ang"
-    tootip: "minimal wavelength to be taken into account"
+    tooltip: "minimal wavelength to be taken into account"
     min: 0.0
     column: 0
     prefix: "-l"

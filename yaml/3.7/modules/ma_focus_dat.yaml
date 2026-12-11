@@ -26,7 +26,6 @@ ma_focus_dat:
     editable: false
     tooltip: "This files contains parameters describing a crystal element (CE)"
     prefix: "-P"
-    category: "crs"
     required: true
 
   - name: "reprate"

@@ -279,7 +279,7 @@ test-files:
   script:
     - cp -rf artifacts-Rocky9-x86_64/MODULES .
     - python3 tests/coverage.py || true
-    - python3 tests/test_yaml_format.py -v
+    - python3 tests/test_yaml_format.py -v --strict
     - LARGEFILES="$(find . -type f -size +100M -not -path './.git/*' -print)";
       if [ -n "${LARGEFILES}" ]; then
         echo "The following files exceed the github limit of 100MB:";

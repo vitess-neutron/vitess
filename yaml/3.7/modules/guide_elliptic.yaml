@@ -213,7 +213,6 @@ guide_elliptic:
     plottable: false
     editable: true
     default: "mirr1a.dat"
-    format: "dat"
     column: 0
     prefix: "-i"
 
@@ -226,7 +225,6 @@ guide_elliptic:
     default: "mirr1a.dat"
     column: 0
     prefix: "-I"
-    format: "dat"
 
   - name: "tbrefl_filename"
     type: "file"
@@ -237,7 +235,6 @@ guide_elliptic:
     default: "mirr1a.dat"
     column: 0
     prefix: "-j"
-    format: "dat"
 
   - name: "brefl_filename"
     type: "file"
@@ -248,4 +245,3 @@ guide_elliptic:
     default: "mirr1a.dat"
     column: 0
     prefix: "-J"
-    format: "dat"

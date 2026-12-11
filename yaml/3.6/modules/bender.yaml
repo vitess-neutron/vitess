@@ -316,7 +316,7 @@ bender:
     prefix: "-p"
 
   - name: "spiqua"
-    type: "bool"
+    type: "int"
     label: "neutron spin axis"
     tooltip: "magnetic field direction: 0: axis X, 1: axis Y, 2: axis Z"
     min: 0

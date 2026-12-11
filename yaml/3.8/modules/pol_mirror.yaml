@@ -99,7 +99,8 @@ pol_mirror:
     prefix: "-V"
 
   - name: "pm_ori"
-    type: "bool"
+    # TODO: mapping
+    type: "int"
     label: "rotated about"
     tooltip: "0: mirror is rotated about y-axis (vert. incl.), 1: z-axis (hor. decl.)"
     min: 0

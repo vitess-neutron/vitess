@@ -26,8 +26,6 @@ ma_focus_new:
     editable: true
     tooltip: "This files contains parameters describing a crystal element (CE)"
     prefix: "-P"
-    access: "r"
-    category: "crs_new"
     required: true
 
   - name: "mode"
@@ -209,8 +207,6 @@ ma_focus_new:
     editable: true
     tooltip: "The focus file defines position and size deviation as well as orientation of each crystal element. For details see Help|Modules M|ma_focus_new. It is output in the option 'ma_focus' and input for ma_focus_dat"
     prefix: "-G"
-    access: "w"
-    category: "crs_new"
 
   - name: "fopt"
     label: "focusing option"

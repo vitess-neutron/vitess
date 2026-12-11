@@ -329,9 +329,10 @@ bender:
     prefix: "-p"
 
   - name: "spiqua"
-    type: "bool"
+    # TODO: this should be VtAxis here and in the code
+    type: "int"
     label: "neutron spin axis"
-    tooltip: "axis for spin quantisation: X axis, Y axis, or Z axis"
+    tooltip: "axis for spin quantisation: 0: X-axis, 1: Y-axis, 2: Z-axis"
     min: 0
     max: 2
     default: 0
