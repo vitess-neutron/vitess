@@ -98,7 +98,7 @@ sample_nxs:
     default: 180.0
     prefix: "-p"
 
-  - name: "Title"
+  - name: "Title1"
     type: "title"
     label: "Sample position and geometry"
   - name: "SmplPosX"

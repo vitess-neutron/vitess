@@ -86,7 +86,7 @@ sample_environment:
     default: 20.0
     prefix: "-h"
 
-  - name: "Title"
+  - name: "Title1"
     type: "title"
     label: "Scattering"
   - name: "MuScatIncoh"

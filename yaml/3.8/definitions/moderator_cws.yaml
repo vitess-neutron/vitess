@@ -121,7 +121,7 @@ moderator_cws: &moderator_cws
     tooltip: "File containing the wavelength distribution function"
     prefix: "-W"
 
-  - name: "Title_Charact"
+  - name: "Title_UM"
     type: "title"
     label: "Under-moderated neutrons"
   - name: "AvrgFluxUM"

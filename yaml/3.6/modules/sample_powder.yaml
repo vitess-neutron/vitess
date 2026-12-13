@@ -78,7 +78,7 @@ sample_powder:
     column: 1
     prefix: "-p"
 
-  - name: "Title"
+  - name: "Title1"
     type: "title"
     label: "Sample"
   - name: "PosSmplX"
@@ -158,7 +158,7 @@ sample_powder:
     column: 2
     prefix: "-Z"
 
-  - name: "Title"
+  - name: "Title2"
     type: "title"
     label: "Scattering"
   - name: "MuScatIncoh"
@@ -194,7 +194,7 @@ sample_powder:
     column: 0
     prefix: "-U"
 
-  - name: "Title"
+  - name: "Title3"
     type: "title"
     label: "Structure factor file format"
   - name: "ColumnDspc"

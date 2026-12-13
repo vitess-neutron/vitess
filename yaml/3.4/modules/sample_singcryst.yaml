@@ -33,7 +33,7 @@ sample_singcryst:
     prefix: "-o"
     column: 0
 
-  - name: "Title"
+  - name: "Title1"
     type: "title"
     label: "Reciprocal Unit Cell Vectors"
   - name: "RcpUCVectAX"
@@ -100,7 +100,7 @@ sample_singcryst:
     column: 0
     prefix: "-Z"
 
-  - name: "Title"
+  - name: "Title2"
     type: "title"
     label: "Scattering"
   - name: "NormFact"
@@ -120,7 +120,7 @@ sample_singcryst:
     column: 2
     prefix: "-m"
 
-  - name: "Title"
+  - name: "Title3"
     type: "title"
     label: "Sample position and Geometry"
   - name: "PosSmplX"
@@ -215,7 +215,7 @@ sample_singcryst:
     prefix: "-v"
     column: 1
 
-  - name: "Title"
+  - name: "Title4"
     type: "title"
     label: "Structure factor file format"
   - name: "ColumnH"

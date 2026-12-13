@@ -3,7 +3,7 @@ resonator_drabkin:
   label: "resonator_drabkin"
 
   parameters:
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Geometry description of the flipper"
 
@@ -58,7 +58,7 @@ resonator_drabkin:
     column: 0
     prefix: "-m"
 
-  - name: "Title_param"
+  - name: "Title_param2"
     type: "title"
     label: "Output Frame"
 
@@ -86,7 +86,7 @@ resonator_drabkin:
     column: 0
     prefix: "-s"
 
-  - name: "Title_param"
+  - name: "Title_param3"
     type: "title"
     label: "Number of domains"
 
@@ -117,7 +117,7 @@ resonator_drabkin:
     prefix: "-E"
     min: 1
 
-  - name: "Title_param"
+  - name: "Title_param4"
     type: "title"
     label: "Periodical Magnetic Field"
 
@@ -178,7 +178,7 @@ resonator_drabkin:
     column: 0
     prefix: "-e"
 
-  - name: "Title_param"
+  - name: "Title_param5"
     type: "title"
     label: "Guide Magnetic Field"
 
@@ -215,7 +215,7 @@ resonator_drabkin:
     prefix: "-q"
     min: 0
 
-  - name: "Title_param"
+  - name: "Title_param6"
     type: "title"
     label: "Addition options"
 

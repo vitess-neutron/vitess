@@ -43,7 +43,7 @@ spin_reset:
     prefix: "-Z"
     required: true
 
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Color Reset"
   - name: "sccolor"

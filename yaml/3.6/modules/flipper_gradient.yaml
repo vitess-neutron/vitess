@@ -4,7 +4,7 @@ flipper_gradient:
   category: "flipper"
 
   parameters:
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Geometry description of the common field"
 
@@ -59,7 +59,7 @@ flipper_gradient:
     prefix: "-V"
     min: 1.0e-6
 
-  - name: "Title_param"
+  - name: "Title_param2"
     type: "title"
     label: "Number of domains"
 
@@ -90,7 +90,7 @@ flipper_gradient:
     prefix: "-E"
     min: 1
 
-  - name: "Title_param"
+  - name: "Title_param3"
     type: "title"
     label: "Rotation of Precession Volume"
 
@@ -102,7 +102,7 @@ flipper_gradient:
     column: 0
     prefix: "-i"
 
-  - name: "Title_param"
+  - name: "Title_param4"
     type: "title"
     label: "Output Frame"
 
@@ -130,7 +130,7 @@ flipper_gradient:
     column: 2
     prefix: "-s"
 
-  - name: "Title_param"
+  - name: "Title_param5"
     type: "title"
     label: "Rotating Magnetic Field"
 
@@ -235,7 +235,7 @@ flipper_gradient:
     column: 2
     prefix: "-n"
 
-  - name: "Title_param"
+  - name: "Title_param6"
     type: "title"
     label: "Guide Magnetic Field"
 
@@ -316,7 +316,7 @@ flipper_gradient:
     column: 1
     prefix: "-t"
 
-  - name: "Title_param"
+  - name: "Title_param7"
     type: "title"
     label: "Addition options"
 

@@ -4,7 +4,7 @@ bender:
   category: "guide"
 
   parameters:
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Bender geometry characteristic"
 
@@ -53,7 +53,7 @@ bender:
     prefix: "-R"
     min: 0
 
-  - name: "Title_param"
+  - name: "Title_param2"
     type: "title"
     label: "Reflectivity values for spin up"
 
@@ -81,7 +81,7 @@ bender:
     column: 2
     prefix: "-d"
 
-  - name: "Title_param"
+  - name: "Title_param3"
     type: "title"
     label: "Reflectivity values for spin down"
 
@@ -109,7 +109,7 @@ bender:
     column: 2
     prefix: "-f"
 
-  - name: "Title_param"
+  - name: "Title_param4"
     type: "title"
     label: "Reflectivity files for spin up"
 
@@ -143,7 +143,7 @@ bender:
     column: 0
     prefix: "-k"
 
-  - name: "Title_param"
+  - name: "Title_param5"
     type: "title"
     label: "Reflectivity files for spin down"
 
@@ -177,7 +177,7 @@ bender:
     column: 0
     prefix: "-K"
 
-  - name: "Title_param"
+  - name: "Title_param6"
     type: "title"
     label: "Geometrical description of bender"
 
@@ -201,7 +201,7 @@ bender:
     column: 0
     prefix: "-A"
 
-  - name: "Title_param"
+  - name: "Title_param7"
     type: "title"
     label: "Special option"
 

@@ -41,7 +41,7 @@ template:
     column: 0
     prefix: "-a"
 
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Dimension"
 

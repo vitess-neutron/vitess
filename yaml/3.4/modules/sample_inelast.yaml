@@ -11,7 +11,7 @@ sample_inelast:
     tooltip: "File containing parameters of the sample These parameters are only used if they are not given as direct input parameters."
     prefix: "-P"
 
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "S(q,w): main (P) and dispersion (D) parameters"
   - name: "P1"

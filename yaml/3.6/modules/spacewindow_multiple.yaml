@@ -40,7 +40,7 @@ spacewindow_multiple:
     column: 0
     prefix: "-S"
 
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Outer Material"
 
@@ -71,7 +71,7 @@ spacewindow_multiple:
     column: 0
     prefix: "-c"
 
-  - name: "Title_param"
+  - name: "Title_param2"
     type: "title"
     label: "Inner Material"
 

@@ -4,7 +4,7 @@ lenses:
   category: "optical_elements"
 
   parameters:
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Geometry description of the lense system"
 
@@ -59,7 +59,7 @@ lenses:
     column: 0
     prefix: "-K"
 
-  - name: "Title_param"
+  - name: "Title_param2"
     type: "title"
     label: "Material"
 
@@ -126,7 +126,7 @@ lenses:
     column: 0
     prefix: "-H"
 
-  - name: "Title_param"
+  - name: "Title_param3"
     type: "title"
     label: "Position Main"
 
@@ -154,7 +154,7 @@ lenses:
     column: 2
     prefix: "-k"
 
-  - name: "Title_param"
+  - name: "Title_param4"
     type: "title"
     label: "Diaphragm after lenses"
 
@@ -176,7 +176,7 @@ lenses:
     prefix: "-M"
     min: 0
 
-  - name: "Title_param"
+  - name: "Title_param5"
     type: "title"
     label: "Output Frame"
 
@@ -204,7 +204,7 @@ lenses:
     column: 2
     prefix: "-w"
 
-  - name: "Title_param"
+  - name: "Title_param6"
     type: "title"
     label: "Focal distance calculation and flight"
 
@@ -233,7 +233,7 @@ lenses:
     column: 1
     prefix: "-Y"
 
-  - name: "Title_param"
+  - name: "Title_param7"
     type: "title"
     label: "Visualisation"
 
@@ -262,7 +262,7 @@ lenses:
     column: 1
     prefix: "-l"
 
-  - name: "Title_param"
+  - name: "Title_param8"
     type: "title"
     label: "Ray-tracing after lenses"
 
@@ -292,7 +292,7 @@ lenses:
     column: 0
     prefix: "-W"
 
-  - name: "Title_param"
+  - name: "Title_param9"
     type: "title"
     label: "Output in the file"
 

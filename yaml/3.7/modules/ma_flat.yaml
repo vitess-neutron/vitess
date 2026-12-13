@@ -14,7 +14,7 @@ ma_flat:
     default: 1
     prefix: "-O"
 
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Monochromator Analyser"
 

@@ -43,7 +43,7 @@ detector:
     prefix: "-U"
     required: true
 
-  - name: "Title_flt"
+  - name: "Title_filter"
     type: "title"
     label: "Filter"
   - name: "iMinColor"
@@ -310,7 +310,7 @@ detector:
     prefix: "-s"
     required: false
 
-  - name: "Title_flt"
+  - name: "Title_flat"
     type: "title"
     label: "Geometry details: Flat detector"
   - name: "PhiDetSurf"

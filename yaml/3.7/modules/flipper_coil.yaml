@@ -4,7 +4,7 @@ flipper_coil:
   category: "flipper"
 
   parameters:
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Rectangular coil flipper"
 

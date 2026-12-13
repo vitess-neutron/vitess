@@ -4,7 +4,7 @@ precessionfield:
   category: "magnetic_field"
 
   parameters:
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Field options"
 
@@ -28,7 +28,7 @@ precessionfield:
     column: 0
     prefix: "-O"
 
-  - name: "Title_param"
+  - name: "Title_param2"
     type: "title"
     label: "Homogeneous field case"
 
@@ -80,7 +80,7 @@ precessionfield:
     column: 2
     prefix: "-H"
 
-  - name: "Title_param"
+  - name: "Title_param3"
     type: "title"
     label: "Geometry"
 
@@ -124,7 +124,7 @@ precessionfield:
     column: 1
     prefix: "-j"
 
-  - name: "Title_param"
+  - name: "Title_param4"
     type: "title"
     label: "Output frame"
 

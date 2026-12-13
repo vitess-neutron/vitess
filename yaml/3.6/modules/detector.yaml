@@ -40,7 +40,7 @@ detector:
     column: 2
     prefix: "-U"
 
-  - name: "Title_flt"
+  - name: "Title_filter"
     type: "title"
     label: "Filter"
   - name: "iMinColor"
@@ -267,7 +267,7 @@ detector:
     column: 1
     prefix: "-s"
 
-  - name: "Title_flt"
+  - name: "Title_flat"
     type: "title"
     label: "Geometry details: Flat detector"
   - name: "PhiDetSurf"

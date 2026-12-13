@@ -318,7 +318,7 @@ flipper_gradient:
     default: 0
     prefix: "-t"
 
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Addition options"
   - name: "bfp"

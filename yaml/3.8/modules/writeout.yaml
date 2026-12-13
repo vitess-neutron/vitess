@@ -155,7 +155,7 @@ writeout:
     column: 0
     prefix: "-z"
     required: false
-  - name: "FilterYMax"
+  - name: "FilterZMax"
     type: "float"
     label: "z-pos max"
     unit: "cm"

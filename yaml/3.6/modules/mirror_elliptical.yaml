@@ -4,7 +4,7 @@ mirror_elliptical:
   category: "mirror"
 
   parameters:
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Geometry description of the elliptic mirror"
 
@@ -77,7 +77,7 @@ mirror_elliptical:
     column: 0
     prefix: "-g"
 
-  - name: "Title_param"
+  - name: "Title_param2"
     type: "title"
     label: "X, Y and Z Limits for the elliptic mirror"
 
@@ -129,7 +129,7 @@ mirror_elliptical:
     column: 2
     prefix: "-K"
 
-  - name: "Title_param"
+  - name: "Title_param3"
     type: "title"
     label: "Output Plane"
 
@@ -157,7 +157,7 @@ mirror_elliptical:
     column: 2
     prefix: "-w"
 
-  - name: "Title_param"
+  - name: "Title_param4"
     type: "title"
     label: "Visualisation"
 
@@ -197,7 +197,7 @@ mirror_elliptical:
     column: 0
     prefix: "-l"
 
-  - name: "Title_param"
+  - name: "Title_param5"
     type: "title"
     label: "Reflectivity for the elliptic mirror"
 
@@ -264,7 +264,7 @@ mirror_elliptical:
     column: 0
     prefix: "-V"
 
-  - name: "Title_param"
+  - name: "Title_param6"
     type: "title"
     label: "Air Attenuation Tair=293K"
 

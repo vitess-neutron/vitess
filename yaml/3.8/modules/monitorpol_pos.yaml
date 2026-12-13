@@ -76,7 +76,7 @@ monitorpol_pos:
   - *monitor_FilterMinLambda
   - *monitor_FilterMaxLambda
 
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Analysis direction"
 

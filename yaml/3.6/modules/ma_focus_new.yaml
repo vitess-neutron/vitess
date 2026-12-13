@@ -14,7 +14,7 @@ ma_focus_new:
     default: 2
     prefix: "-O"
 
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Monochromator Analyser"
 
@@ -54,7 +54,7 @@ ma_focus_new:
     column: 2
     prefix: "-d"
 
-  - name: "Title_param"
+  - name: "Title_param2"
     type: "title"
     label: "Crystal parameters"
 
@@ -94,7 +94,7 @@ ma_focus_new:
     prefix: "-R"
     min: 1.0e-6
 
-  - name: "Title_param"
+  - name: "Title_param3"
     type: "title"
     label: "Rotation and Oscillation"
 
@@ -163,7 +163,7 @@ ma_focus_new:
     column: 2
     prefix: "-w"
 
-  - name: "Title_param"
+  - name: "Title_param4"
     type: "title"
     label: "Attenuation and repetition"
 
@@ -195,7 +195,7 @@ ma_focus_new:
     min: 1
     max: 1000
 
-  - name: "Title_param"
+  - name: "Title_param5"
     type: "title"
     label: "Focusing"
 

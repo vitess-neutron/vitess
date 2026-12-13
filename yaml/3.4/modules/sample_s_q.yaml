@@ -69,7 +69,7 @@ sample_s_q:
     column: 1
     prefix: "-a"
 
-  - name: "Title"
+  - name: "Title1"
     type: "title"
     label: "Modulation of the sample response"
   - name: "ModulFreq"
@@ -87,7 +87,7 @@ sample_s_q:
     prefix: "-o"
     column: 1
 
-  - name: "Title"
+  - name: "Title2"
     type: "title"
     label: "Sample position and geometry"
   - name: "PosSmplX"
@@ -167,7 +167,7 @@ sample_s_q:
     prefix: "-Z"
     column: 2
 
-  - name: "Title"
+  - name: "Title3"
     type: "title"
     label: "Scattering"
   - name: "sStructFile"

@@ -14,7 +14,7 @@ ma_focus:
     default: 2
     prefix: "-O"
 
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Monochromator Analyser"
 

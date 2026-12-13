@@ -4,7 +4,7 @@ sesans_field:
   category: "magnetic_field"
 
   parameters:
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Field range and strength"
 
@@ -42,7 +42,7 @@ sesans_field:
     column: 2
     prefix: "-H"
 
-  - name: "Title_param"
+  - name: "Title_param2"
     type: "title"
     label: "Output frame"
 

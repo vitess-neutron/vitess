@@ -34,7 +34,7 @@ pol_mirror:
     column: 0
     prefix: "-T"
 
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Mirror size"
 
@@ -58,7 +58,7 @@ pol_mirror:
     prefix: "-W"
     min: 1.0e-6
 
-  - name: "Title_param"
+  - name: "Title_param2"
     type: "title"
     label: "Mirror position and orientation"
 
@@ -108,7 +108,7 @@ pol_mirror:
     column: 0
     prefix: "-O"
 
-  - name: "Title_param"
+  - name: "Title_param3"
     type: "title"
     label: "Analysis direction"
 
@@ -139,7 +139,7 @@ pol_mirror:
     column: 2
     prefix: "-c"
 
-  - name: "Title_param"
+  - name: "Title_param4"
     type: "title"
     label: "Output frame"
 

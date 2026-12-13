@@ -131,7 +131,7 @@ writeout:
     tooltip: "minimal vertical position to be taken into account"
     column: 0
     prefix: "-z"
-  - name: "FilterYMax"
+  - name: "FilterZMax"
     type: "float"
     label: "z-pos max [cm]"
     tooltip: "maximal vertical position to be taken into account"

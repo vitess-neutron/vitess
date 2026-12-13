@@ -107,7 +107,7 @@ monitorpol_pos:
     column: 1
     prefix: "-L"
 
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Analysis direction"
 

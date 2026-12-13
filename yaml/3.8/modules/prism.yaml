@@ -4,7 +4,7 @@ prism:
   category: "optical_elements"
 
   parameters:
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Geometry description of each prism in the matrix"
 
@@ -38,7 +38,7 @@ prism:
     prefix: "-z"
     min: 1.0e-6
 
-  - name: "Title_param"
+  - name: "Title_param2"
     type: "title"
     label: "Description of the prisms matrix"
 
@@ -60,7 +60,7 @@ prism:
     prefix: "-k"
     min: 1
 
-  - name: "Title_param"
+  - name: "Title_param3"
     type: "title"
     label: "Special option"
 
@@ -72,7 +72,7 @@ prism:
     column: 0
     prefix: "-y"
 
-  - name: "Title_param"
+  - name: "Title_param4"
     type: "title"
     label: "Material description"
 

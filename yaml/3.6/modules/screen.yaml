@@ -4,7 +4,7 @@ screen:
   category: "detector"
 
   parameters:
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Basic parameters"
 
@@ -35,7 +35,7 @@ screen:
     prefix: "-F"
     options: ["MATRIX", "XYZ", "MATR_CMPT", "XYZ_CMPT", "MATR_INT"]
 
-  - name: "Title_param"
+  - name: "Title_param2"
     type: "title"
     label: "Screen size"
 
@@ -82,7 +82,7 @@ screen:
     column: 1
     prefix: "-A"
 
-  - name: "Title_param"
+  - name: "Title_param3"
     type: "title"
     label: "Cell sizes"
 

@@ -36,7 +36,7 @@ spin_reset:
     column: 2
     prefix: "-Z"
 
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Colour Reset"
 

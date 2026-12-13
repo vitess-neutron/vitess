@@ -142,11 +142,7 @@ guide_elliptic:
     column: 0
     prefix: "-C"
 
-  - name: "Title_Shape"
-    type: "title"
-    label: "Guide_characteristics"
-
-  - name: "Title_Shape"
+  - name: "Title_RefNum"
     type: "title"
     label: "Reflectivity numbers"
 
@@ -186,7 +182,7 @@ guide_elliptic:
     column: 1
     prefix: "-F"
 
-  - name: "Title_Shape"
+  - name: "Title_RefFile"
     type: "title"
     label: "Reflectivity files"
 

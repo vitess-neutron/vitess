@@ -4,7 +4,7 @@ rotating_field:
   category: "magnetic_field"
 
   parameters:
-  - name: "Title_param"
+  - name: "Title_param1"
     type: "title"
     label: "Geometry Description of the Precession Volume"
 
@@ -59,7 +59,7 @@ rotating_field:
     column: 2
     prefix: "-m"
 
-  - name: "Title_param"
+  - name: "Title_param2"
     type: "title"
     label: "Rotation of Precession Volume"
 
@@ -71,7 +71,7 @@ rotating_field:
     column: 0
     prefix: "-i"
 
-  - name: "Title_param"
+  - name: "Title_param3"
     type: "title"
     label: "Output Plane"
 
@@ -99,7 +99,7 @@ rotating_field:
     column: 2
     prefix: "-s"
 
-  - name: "Title_param"
+  - name: "Title_param4"
     type: "title"
     label: "Number of Domains"
 
@@ -130,7 +130,7 @@ rotating_field:
     prefix: "-E"
     min: 1
 
-  - name: "Title_param"
+  - name: "Title_param5"
     type: "title"
     label: "Rotating Magnetic Field"
 
@@ -225,7 +225,7 @@ rotating_field:
     column: 0
     prefix: "-v"
 
-  - name: "Title_param"
+  - name: "Title_param6"
     type: "title"
     label: "Permanent Magnetic Fields"
 
@@ -262,7 +262,7 @@ rotating_field:
     prefix: "-q"
     min: 0
 
-  - name: "Title_param"
+  - name: "Title_param7"
     type: "title"
     label: "Additional Options"
 
