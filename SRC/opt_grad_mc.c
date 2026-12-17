@@ -145,8 +145,8 @@ short OptGradMC(char* sIniFile)
     nImpr=0;
     bDir1=FALSE;
     for (j=1; j <= nPar; j++)
-    {  if (Q[2*j-1] < Q[0] && Q[0] < Q[2*j] ||      // improvement in one, deterioration in the other direction
-          Q[2*j-1] > Q[0] && Q[0] > Q[2*j])
+    {  if ((Q[2*j-1] < Q[0] && Q[0] < Q[2*j]) ||      // improvement in one, deterioration in the other direction
+          (Q[2*j-1] > Q[0] && Q[0] > Q[2*j]))
       { eDir[j] = 1;
         bDir1   = TRUE;
       }

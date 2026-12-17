@@ -14,10 +14,8 @@ FILE *InputFilePtr;
 FILE *OutputFilePtr;
 char InputFileName[129], OutputFileName[129], yesno[2];
 
-void ReadString(FILE *fpt, char stringvar[STRING_BUFFER]);
 double ReadF(FILE *fpt);
 double ReadE(FILE *fpt);
-int ReadI(FILE *fpt);
 void ReadComment(FILE *fpt);
 double sq(double Value);
 
@@ -25,7 +23,7 @@ long i, imax;
 double xx[1000], yc[1000], xmean, x2mean, IntegralInt, sd, SD;
 
 
-int main(int argc, char **argv)
+int main(void)
 {
 
   printf("Give output filename: \n"); scanf("%s", OutputFileName ) ;
@@ -95,14 +93,6 @@ int main(int argc, char **argv)
 /* some general procedures:: */
 
 
-/*  ReadString(FILE *fpt) reads one string value from parameter file */
-
-void ReadString(FILE *fpt, char stringvar[STRING_BUFFER])
-{
-  fscanf(fpt,"%s", stringvar ) ;
-}
-
-
 /*  ReadF(FILE *fpt) reads one double value from parameter file */
 
 double ReadF(FILE *fpt)
@@ -120,17 +110,6 @@ double ReadE(FILE *fpt)
   double value ;
   value=0. ;
   fscanf(fpt,"%le", &value ) ;
-  return value;
-}
-
-
-/*  ReadI(FILE *fpt) reads one integer value from parameter file */
-
-int ReadI(FILE *fpt)
-{
-  int value ;
-  value=0 ;
-  fscanf(fpt,"%d", &value ) ;
   return value;
 }
 

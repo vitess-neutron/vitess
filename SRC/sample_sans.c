@@ -506,6 +506,7 @@ void  WritePar()
     case VT_PTCL_EPIPED  : fprintf(LogFilePtr, "%s: %8.2f,%8.2f,%8.2f Ang length\n",        sGeomP, SizeA, SizeB, SizeC); break;
     case VT_PTCL_CYL     : fprintf(LogFilePtr, "%s: radii %8.2f,%8.2f, length:%8.2f Ang\n", sGeomP, SizeA, SizeB, SizeC); break;
     case VT_ISOTROPIC    : fprintf(LogFilePtr, "%s \n",                                     sGeomP);                      break;
+    case VT_NO_PTCL      : fprintf(LogFilePtr, "\n"); break;
   }
   fprintf(LogFilePtr, "scat. length density: %13.3e (particle) %10.3e 1/cm^2 (solvent)\n"
                       "vol.fract. of part. : %8.3f\n"

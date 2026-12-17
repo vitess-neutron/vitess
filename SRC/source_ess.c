@@ -44,7 +44,7 @@ typedef struct
 FctTableM;
 
 FctTableM  stFluxHor;                         // data of horizontal flux distribution
-char       sPortID[4];                        // ID of the beamport, e.g. "N2","S11", ...  
+char       sPortID[8];                        // ID of the beamport, e.g. "N2","S11", ...
 double     ModShift=0.0,                      // Position of the border between moderators (as shown in ESS documents)
            kappa1_thml=0.0, kappa2_thml=1.0,  // fraction of thermal and cold spectrum in moderator
            kappa1_cold=1.0, kappa2_cold=0.0;  // spectrum 1 (pos < ModShift) and spectrum 2 (pos > ModShift)
@@ -187,7 +187,7 @@ double EssModFU_Butterfly2015(const double ModHeight, const double Power,    con
 
   // calculation of (McStas) parameters used in the analytical functions
   lambda = pNeutron->Wavelength;
-  dev90  = CalcDev90(PortAngle); 
+  dev90  = CalcDev90(PortAngle);
   x0     = pNeutron->Position[1]; // [cm]
   y0     = pNeutron->Position[2]; // [cm]
   time   = pNeutron->Time/1000.0;
@@ -261,7 +261,7 @@ double EssModFU_Butterfly2016(const double ModTemp,   const double Power,    con
 
   // calculation of (McStas) parameters used in the analytical functions
   lambda = pNeutron->Wavelength;
-  dev90  = CalcDev90(PortAngle); 
+  dev90  = CalcDev90(PortAngle);
   x0     = pNeutron->Position[1]; // [cm]
   y0     = pNeutron->Position[2]; // [cm]
   time   = pNeutron->Time/1000.0; // [s]
@@ -355,12 +355,12 @@ double GetModWidth_ESSbutterfly2016(const double Dev90, const double ModTemp)
          delta = PORT_SEP,   // distance in deg between neighboring beamports
          DTheta,             // distance in deg to j-th standard beamline direction
          width=0.0,
-         frac, kTheta, bin;
-  char   cOrient=' ';          // character defining the guide hall ('S', 'E', 'W', 'N')    
+         bin;
   int    iBL1, iBL2;                  // number of the beamline (= index_of_the_tabulated_value + 1)
 
   // determine beamline and orientation
-  // frac   = modf(bin, &kTheta);
+  // double ktheta;
+  // double frac   = modf(bin, &kTheta);
   // DTheta = Dev90 - delta*kTheta;
   // iBL    = 11 - Round(kTheta);
   bin     = fabs(Dev90) / delta;
@@ -384,7 +384,7 @@ double GetShift_ESSbutterfly2016(void)
   int    iBL = 0;
   char   cOrient=' ';
 
-  sscanf(pBeamline, "%c%hd", &cOrient, &iBL);
+  sscanf(pBeamline, "%c%d", &cOrient, &iBL);
   shift = aShift[iBL-1];
 
   return shift;
@@ -434,14 +434,13 @@ void LoadHorDistrib(const char* sBeamID)
   char   sFileName[20],
          sBuffer[CHAR_BUF_LENGTH]="";
   FILE*  pDisFile=NULL;
-  short  rc=FALSE,
-         iBL=0;
+  short  iBL=0;
   char   cOrient=' ';
 
   // check input
   if (sBeamID==NULL  || strlen(sBeamID) <= 0)
     Error("Beamline ID missing");
-  
+
   sscanf(sBeamID, "%c%hd", &cOrient, &iBL);
 
   // loading file containing horizontal flux distribution
@@ -449,8 +448,8 @@ void LoadHorDistrib(const char* sBeamID)
   {
     // Determine range of cold and thermal moderator
     Dev90=CalcDev90(CalcAlpha(sBeamID));
-    double Width1, Width2,
-           CosDecl= cos(Dev90*M_PI/180.0);
+    double Width1, Width2;
+    // double CosDecl= cos(Dev90*M_PI/180.0);
     ModShift  = GetShift_ESSbutterfly2016();
     if (Dev90 <= 0.00001)
     { Width1 = GetModWidth_ESSbutterfly2016(fabs(Dev90),  50.0);
@@ -572,7 +571,7 @@ void AnalyzeDecl(double Angle)
         Error2("AnalyzeDecl: Given declination corresponds to a different beamport than the given one", pBeamline);
     }
 
-    // subtract the nominal orientation to determine the declination 
+    // subtract the nominal orientation to determine the declination
     alpha = CalcAlpha(pBeamline);
     dev90 = CalcDev90(alpha);
     Declination -= dev90;
@@ -586,7 +585,7 @@ void AnalyzeDecl(double Angle)
 void CalcPortAngle()
 {
   double alpha=0.0;  // standard beamport orientation (according to ESS definition 0 ... 360 deg)
-         
+
   if (pBeamline==NULL)
   { Error("CalcPortAngle: Beamline ID missing");
   }
@@ -613,14 +612,14 @@ void GenerPortFromAlpha(const double Alpha)
     Error("Beamport orientation out of range 0 - 360 deg");
 
   dev90 = CalcDev90(Alpha);
-  iPort = 11 - (int) Round(fabs(dev90) / delta); 
+  iPort = 11 - (int) Round(fabs(dev90) / delta);
 
   if      (alpha >= 270.0) sOrient='W';
   else if (alpha >= 180.0) sOrient='N';
   else if (alpha >=  90.0) sOrient='E';
   else                     sOrient='S';
 
-  sprintf(sPortID, "%c%d", sOrient, iPort);
+  snprintf(sPortID, sizeof(sPortID), "%c%d", sOrient, iPort);
 
   return;
 }
@@ -629,12 +628,12 @@ void GenerPortFromDev90(const double Dev90)
 {
   char   sOrient=' ';
   short  iPort  =0;         // number of the beamport 1 .. 11
-  double delta  =PORT_SEP; // distance between neighboring beamports       
+  double delta  =PORT_SEP; // distance between neighboring beamports
 
   if (Dev90 > 60.0 || Dev90 < -60.0)
     Error("GenerPortFromDev90: Beamport orientation out of range -60 - +60 deg");
 
-  iPort = 11 - (int) Round(fabs(Dev90) / delta); 
+  iPort = 11 - (int) Round(fabs(Dev90) / delta);
 
   if (Dev90 > 0.0) sOrient='E';
   else             sOrient='S';
@@ -997,7 +996,7 @@ static double HorFlux(const double y, short kMod)
 /**************************************************************/
 static double NeutrYieldNorm(const double PowerAvrg, const double Voltage)
 {
-  double NormFact=1.0;  // 1.0 for 5 MW, 2.5 GV, 4% duty cycle  
+  double NormFact=1.0;  // 1.0 for 5 MW, 2.5 GV, 4% duty cycle
 
   if (stSrc.CurrAvrg > 0.0 && Voltage > 0.0)
   { NormFact  = stSrc.CurrAvrg * Voltage / (0.002 * 2.5e9); // standard: 2 mA, 2.5 GV  (corresp. to 5 MW)

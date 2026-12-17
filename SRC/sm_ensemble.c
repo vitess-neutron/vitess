@@ -831,7 +831,7 @@ void DetermineAndLogMirrorShape(int i)
   int secondLargestVectorIndex = -1;
   double largestVector = 0.;
   double width = 0.;
-  int widthIndex = -1;
+  // int widthIndex = -1;
   double height = 0.;
   int heightIndex = -1;
   int j,
@@ -892,13 +892,13 @@ void DetermineAndLogMirrorShape(int i)
     }*/
   }
   width = height;
-  widthIndex = heightIndex;
+  // widthIndex = heightIndex;
   for (j = 0; j < 6; j++)
   {
     if (LengthVector(v[j]) < LengthVector(v[secondLargestVectorIndex]) && LengthVector(v[j]) > width)
     {
       width = LengthVector(v[j]);
-      widthIndex = j;
+      // widthIndex = j;
     }
   }
 

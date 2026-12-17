@@ -39,7 +39,6 @@ Plane  Endpoint;          //      [cm]   /* plane vertical to x-axis through end
 /******************************/
 int main(int argc, char *argv[])
 {
-  double VelocityReal=0.0;        // speed of the neutron  [km/s]
   long  i=0;
 
   double TimeOF=0.0,  AveTimeOF=0.0;
@@ -83,8 +82,6 @@ int main(int argc, char *argv[])
 
         if (fabs(Length) > 0.0)
         {
-          VelocityReal = V_FROM_LAMBDA(InputNeutrons[i].Wavelength);
-
           if (keygrav == 1)
           {
             TimeOF = NeutronPlaneIntersectionGrav(&InputNeutrons[i], Endpoint);

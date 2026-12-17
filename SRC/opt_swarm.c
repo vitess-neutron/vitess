@@ -280,6 +280,8 @@ static void UpdatePosition(int NBees, const double w0_min, const double w0_max, 
            *pWrite       : output level (1: default, 2: write parameter development, 3: debug)  */
 /************************************************************************************************/
 static short ReadIniFile(int *pNbees, int *pNparameters, int *pNsteps, int *pNfinish, double *pW0min, double *pW0max, double *pW1min, double *pW1max, double *pW2min, double *pW2max, short *pWrite, const char *sIniFile){
+  (void)pNparameters;
+
   short rc=TRUE,
         rp=TRUE;
   FILE* pIniFile;

@@ -263,6 +263,10 @@ int main(int argc, char *argv[])
               }
             }
             break;
+
+          case VT_NO_EVAL: /* no evaluation */
+            bCounted = TRUE;
+            break;
         }
 
         /* Writing out the neutrons that comply with the requirements and are within evaluation range,
@@ -439,6 +443,8 @@ void OwnInit(int argc, char *argv[])
   /* checks */
   if (bLogBinning && MinX==0.0)
     Error("lower bound value must not be zero for logarithmic binning");
+  if (eKind == VT_NO_EVAL)
+    fprintf(LogFilePtr, "no evaluation chosen\n");
 }
 
 

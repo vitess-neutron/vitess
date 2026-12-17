@@ -77,8 +77,7 @@ int main(int argc, char **argv)
              TOF =0.0,
              TOF1=1.0E99,  // flight time to entrance into the field
              TOF2=1.0E99,  // flight time within the field
-             TOF3=0.0,     // flight time from exit of the field to exit of the component
-             lambda=0.0;
+             TOF3=0.0;     // flight time from exit of the field to exit of the component
   Neutron    InNeutron,
              Out1Neutron,   // neutron parameters at entrance into the field
              Out2Neutron,   // neutron parameters at exit of the field and then of the component area
@@ -121,8 +120,6 @@ int main(int argc, char **argv)
         CopyNeutron(&InputNeutrons[i], &InNeutron  );
         CopyNeutron(&InputNeutrons[i], &Out1Neutron);
         CopyNeutron(&InputNeutrons[i], &Out2Neutron);
-
-        lambda = InNeutron.Wavelength ;
 
         /* translatation into the frame of the main field and rotates coordinates
         SubVector(InNeutron.Position, PosMain);

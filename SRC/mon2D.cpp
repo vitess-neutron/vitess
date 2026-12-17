@@ -285,7 +285,7 @@ int Mon2D::FillMonitor(Neutron* pNeutr)
       return FALSE;
   }
   else // OR
-  { if (!(bPar1==TRUE || bPar2==TRUE || bPar1==UNUSED && bPar2==UNUSED))
+  { if (bPar1!=TRUE && bPar2!=TRUE && (bPar1!=UNUSED || bPar2!=UNUSED))
       return FALSE;
   }
 
@@ -523,6 +523,7 @@ void Mon2D::ParId2Text(char* sParName, const VtMonPar ePar)
     case TIME     : strcat(sParName, " [ms]");    break;
     case K_Y      :
     case K_Z      : strcat(sParName, " [1/Ang]"); break;
+    default: break;
   }
 }
 

@@ -269,8 +269,11 @@ GetLine(FILE* pFile, char* const pLine)
 {
   int rc;
 
-  if ((rc = ReadLine(pFile, sBuffer, BUFLEN)))
-    strcpy(pLine, sBuffer);
+  if ((rc = ReadLine(pFile, sBuffer, BUFLEN))) {
+    if (pLine != sBuffer) {
+      strcpy(pLine, sBuffer);
+    }
+  }
   return rc;
 }
 

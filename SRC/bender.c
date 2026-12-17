@@ -124,11 +124,11 @@ double Radius=0.0,                //    -R     [cm]  Radius of curvature of the 
        length=0.0,                //    -l     [cm]  Length of the bender
        spacer=0.0;                //    -s     [cm]  Thickness of the material dividing the bender into channels
 
-double mNumber[2][3];             // -b -B -d   [-]  m value of the left, right, top/bottom wall for spin-up 
+double mNumber[2][3];             // -b -B -d   [-]  m value of the left, right, top/bottom wall for spin-up
                                   // -e -E -f   [-]    and spin-down neutrons
 VtWndMat eChnlMat=VT_WND_VAC,    //    -c      [-]  enum: material of bender channels     : 0: from file, 5: Silicon, 6: Vacuum
-         eAbsMatL=VT_WND_GD,     //    -z      [-]  enum: absorbing material on left side : 0: from file, 1: gadolinium, 2: cadmium, 3: Bor10, 4: Eu, 6: Vacuum 
-         eAbsMatR=VT_WND_GD;     //    -w      [-]  enum: absorbing material on right side: 0: from file, 1: gadolinium, 2: cadmium, 3: Bor10, 4: Eu, 6: Vacuum 
+         eAbsMatL=VT_WND_GD,     //    -z      [-]  enum: absorbing material on left side : 0: from file, 1: gadolinium, 2: cadmium, 3: Bor10, 4: Eu, 6: Vacuum
+         eAbsMatR=VT_WND_GD;     //    -w      [-]  enum: absorbing material on right side: 0: from file, 1: gadolinium, 2: cadmium, 3: Bor10, 4: Eu, 6: Vacuum
 
 short  bAbsTransCrit=0;           //    -g      [-]  flag: behaviour of not reflected neutrons: 0: absorbed  1: possible passage to neighboring channels
 short  keytest  =0;               //    -t      [-]  flag: test of the bender geometry          0: no  1: yes
@@ -139,14 +139,14 @@ short  qspin    =0;               //    -V      [-]  axis for spin quantisation:
 double disabut=0.0;               //    -a     [cm]  Length of the abutment loss area at the exit of the bender
 double surfacerough=0.0;          //    -r     [deg] Surface waviness: maximal angle 'zeta' of deviation from normal in degree - converted to tan(zeta)
 
-char  *ReflFileNameUpL=NULL;      //    -i      [-]  Name of the reflectivity file for the left plane and spin-up neutrons 
+char  *ReflFileNameUpL=NULL;      //    -i      [-]  Name of the reflectivity file for the left plane and spin-up neutrons
 char  *ReflFileNameUpR=NULL;      //    -m      [-]  Name of the reflectivity file for the right plane and spin-up neutrons
 char  *ReflFileNameUpTB=NULL;     //    -k      [-]  Name of the reflectivity file for top and bottom plane and spin-up neutrons
-char  *ReflFileNameDownL=NULL;      //    -I      [-]  Name of the reflectivity file for the left plane and spin-down neutrons 
+char  *ReflFileNameDownL=NULL;      //    -I      [-]  Name of the reflectivity file for the left plane and spin-down neutrons
 char  *ReflFileNameDownR=NULL;      //    -M      [-]  Name of the reflectivity file for the right plane and spin-down neutrons
 char  *ReflFileNameDownTB=NULL;     //    -K      [-]  Name of the reflectivity file for top and bottom plane and spin-down neutrons
 
-char  *TransFileName0=NULL;       //    -C      [-]  Name of the file characterizing the attenuation as a function of wavelength for the channel material  
+char  *TransFileName0=NULL;       //    -C      [-]  Name of the file characterizing the attenuation as a function of wavelength for the channel material
 char  *TransFileName1=NULL;       //    -T      [-]  Name of the file characterizing the attenuation of the material behind the reflecting surface on the left side of the channel
 char  *TransFileName2=NULL;       //    -O      [-]  Name of the file characterizing the attenuation of the material behind the reflecting surface on the right side of the channel
 
@@ -163,19 +163,19 @@ double BenderEntrWidth=0.0,       // Width of the entrance of the bender
 BenderChannel BenderCh;
 Bender        MyBender;
 
-FILE  *pReflFileUpL =NULL;        // Reflectivity file for the left plane and spin-up neutrons 
+FILE  *pReflFileUpL =NULL;        // Reflectivity file for the left plane and spin-up neutrons
 FILE  *pReflFileUpR =NULL;        // Reflectivity file for the right plane and spin-up neutrons
 FILE  *pReflFileUpTB=NULL;        // Rreflectivity file for top and bottom plane and spin-up neutrons
-FILE  *pReflFileDownL =NULL;      // Reflectivity file for the left plane and spin-down neutrons 
+FILE  *pReflFileDownL =NULL;      // Reflectivity file for the left plane and spin-down neutrons
 FILE  *pReflFileDownR =NULL;      // Reflectivity file for the right plane and spin-down neutrons
 FILE  *pReflFileDownTB=NULL;      // Reflectivity file for top and bottom plane and spin-down neutrons
-                                  
-FILE  *pAttenFileChnl=NULL;       // File characterizing the attenuation of of the bender channel material  
+
+FILE  *pAttenFileChnl=NULL;       // File characterizing the attenuation of of the bender channel material
 FILE  *pAttenFileL=NULL;          // File characterizing the attenuation of the material behind the reflecting surface on the left side of the channel
-FILE  *pAttenFileR=NULL;          // File characterizing the attenuation of the material behind the reflecting surface on the right side of the channel 
-                                  
+FILE  *pAttenFileR=NULL;          // File characterizing the attenuation of the material behind the reflecting surface on the right side of the channel
+
 FILE  *pSurfaceFile=NULL;         // Input file defining the positions of all bender channels at entry and exit and their radii
-FILE  *pInfoFile=NULL;            // Output file containing information about the bender geometry 
+FILE  *pInfoFile=NULL;            // Output file containing information about the bender geometry
 
 // internal visualisation for Windows and generation of file for the picture */
 #ifdef DO_WIN32
@@ -191,7 +191,7 @@ double surfaceradius[N_SURF], entrdiscenter[N_SURF], exitdiscenter[N_SURF];
 long   nSurfaces;
 
 // reflectivity data
-static double aReflUpL  [1000], aReflUpR  [1000], aReflUpTB  [1000];  
+static double aReflUpL  [1000], aReflUpR  [1000], aReflUpTB  [1000];
 static double aReflDownL[1000], aReflDownR[1000], aReflDownTB[1000];
 
 // attenuation data
@@ -232,7 +232,7 @@ int main(int argc, char *argv[])
   /*                                                                                           */
   /* Anything not directly commented is an InputNeutrons or an output routine.                 */
   /********************************************************************************************/
-  long     i=0, j=0, 
+  long     i=0, j=0,
            jChan =0;   // number of the channel, into which the neutron enters
   double   TimeOF1 =0.0;
   double   rightend=0.0, leftend=0.0;
@@ -444,9 +444,9 @@ void  OwnInit(int argc, char *argv[])
   mNumber[1][0] = -1; mNumber[1][1] = -1; mNumber[1][2] = -1;
 
   for (i=0;i<1000; i++)
-  { 
-    aReflUpL[i] =0.0; aReflDownL[i]=0.0; 
-    aReflUpR[i] =0.0; aReflDownR[i]=0.0; 
+  {
+    aReflUpL[i] =0.0; aReflDownL[i]=0.0;
+    aReflUpR[i] =0.0; aReflDownR[i]=0.0;
     aReflUpTB[i]=0.0; aReflDownTB[i]=0.0;
   }
 
@@ -668,7 +668,7 @@ void EvalInput()
   // Guide dimensions
   if (BenderEntrHeight == 0.0)
     Error("You must enter the height of the bender\n");
- 
+
   if (Radius < 0.0)
     Error("Value of radius must not be negative");
 
@@ -725,7 +725,7 @@ void EvalInput()
     if (surfaceradius[i]!=0.0 && keygrav==1)
     {
       keygrav     = 0;
-      keygrav_off = TRUE;    
+      keygrav_off = TRUE;
     }
     k = k + 3;
   }
@@ -772,7 +772,7 @@ void SetGeometry(char* sColor)
   long  i=0;
   double dX, dZ,
          X1, Y1, xr, yr;              // to define the base circle
-  double TMP1, TMP2, TMP3, TMP4;      /* Temporary for surfaces tests variables */
+  // double TMP1, TMP2, TMP3, TMP4;      /* Temporary for surfaces tests variables */
 #ifdef VT_GRAPH
   double temp1=0.0, temp2=0.0;
 #endif
@@ -834,8 +834,8 @@ void SetGeometry(char* sColor)
       fprintf(LogFilePtr,"exip X2= %f  Y2= %f beta= %f \n", X2,Y2,beta);
       fprintf(LogFilePtr,"cent base ci xr= %f yr= %f \n",xr,yr); */
 
-  TMP1 = sqrt((xr-X1)*(xr-X1) + (yr-Y1)*(yr-Y1));
-  TMP2 = sqrt((xr-X2)*(xr-X2) + (yr-Y2)*(yr-Y2));
+  // TMP1 = sqrt((xr-X1)*(xr-X1) + (yr-Y1)*(yr-Y1));
+  // TMP2 = sqrt((xr-X2)*(xr-X2) + (yr-Y2)*(yr-Y2));
   //  fprintf(LogFilePtr,"DISTBC  %f  %f\n",TMP1, TMP2);
 
   /* top and bottom planes, possible converging or diverging */
@@ -922,8 +922,8 @@ void SetGeometry(char* sColor)
       XRL[i] = XTMPL[i]*cos(ALPHAL[i]) - YTMPL[i]*sin(ALPHAL[i]) + XCENL[i];
       YRL[i] = XTMPL[i]*sin(ALPHAL[i]) + YTMPL[i]*cos(ALPHAL[i]) + YCENL[i];
 
-      TMP1 = sqrt((XRL[i]-XENL[i])*(XRL[i]-XENL[i]) + (YRL[i]-YENL[i])*(YRL[i]-YENL[i]));
-      TMP2 = sqrt((XRL[i]-XEXL[i])*(XRL[i]-XEXL[i]) + (YRL[i]-YEXL[i])*(YRL[i]-YEXL[i]));
+      // TMP1 = sqrt((XRL[i]-XENL[i])*(XRL[i]-XENL[i]) + (YRL[i]-YENL[i])*(YRL[i]-YENL[i]));
+      // TMP2 = sqrt((XRL[i]-XEXL[i])*(XRL[i]-XEXL[i]) + (YRL[i]-YEXL[i])*(YRL[i]-YEXL[i]));
 
       MyBender.SurfLeft[i].A = 1.0;
       MyBender.SurfLeft[i].B = -2.0*XRL[i];
@@ -992,8 +992,8 @@ void SetGeometry(char* sColor)
       MyBender.SurfRight[i].Q = 0.0;
       MyBender.SurfRight[i].R = 0.0;
 
-      TMP3 = sqrt((XRR[i]-XENR[i])*(XRR[i]-XENR[i]) + (YRR[i]-YENR[i])*(YRR[i]-YENR[i]));
-      TMP4 = sqrt((XRR[i]-XEXR[i])*(XRR[i]-XEXR[i]) + (YRR[i]-YEXR[i])*(YRR[i]-YEXR[i]));
+      // TMP3 = sqrt((XRR[i]-XENR[i])*(XRR[i]-XENR[i]) + (YRR[i]-YENR[i])*(YRR[i]-YENR[i]));
+      // TMP4 = sqrt((XRR[i]-XEXR[i])*(XRR[i]-XEXR[i]) + (YRR[i]-YEXR[i])*(YRR[i]-YEXR[i]));
 
       CreateVisualisationGeometryCurvedChannels(XENR[i], XEXR[i], YENR[i], YEXR[i], Y2 + YENR[i]*(cos(beta) - 1.), RADR[i], BenderEntrHeight, dZ*2.);
     }
@@ -1014,7 +1014,7 @@ void SetGeometry(char* sColor)
       CreateVisualisationGeometryStraightChannels(XENR[i], XEXR[i], YENR[i],  YEXR[i], BenderEntrHeight, dZ*2.);
     }
 
- 
+
   /*  Exit surface  */
     MyBender.SurfExit[i].A = 0.0;
     MyBender.SurfExit[i].B = cos(beta);
@@ -1033,7 +1033,7 @@ void SetGeometry(char* sColor)
                                        XENR[1], XEXR[1], YENR[1], YEXR[1], Y2 + YENR[1]*(cos(beta) - 1.), RADR[1],
                                        BenderEntrHeight, dZ*2.0, sColor);
 
-  /* Write the bender geometry to the file 'sInfoFileName' 
+  /* Write the bender geometry to the file 'sInfoFileName'
   if (sInfoFileName==NULL)
   {
     long len = strlen(SurfacesFileName);

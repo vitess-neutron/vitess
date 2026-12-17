@@ -29,6 +29,7 @@
 
 #include "general.h"
 #include <math.h>
+#include <stdarg.h>
 
 
 double gsl_ran_gaussian (const gsl_rng * r, const double sigma);
@@ -795,60 +796,64 @@ FILE *fileOpen2(const char *sName, const char *sMode, const char *sContent)
   return fp;
 }
 
-
 void Error(const char *text)
 {
-  const char *fmt = "ERROR: %s!\n";
-#ifndef WIN32
-  if (isatty(fileno(LogFilePtr))) {
-    fmt = "\033[31mERROR: %s!\033[39m\n";
-  }
-#endif
-
-  fprintf(LogFilePtr, fmt, text);
-  fflush(LogFilePtr);
-  exit(-1);
+  vError("%s", text);
 }
 
-void Error2(const char *text1, const char *text2)
+void Error2(const char *text, const char *input)
 {
-  const char *fmt = "ERROR: %s! Input: %s\n";
-#ifndef WIN32
-  if (isatty(fileno(LogFilePtr))) {
-    fmt = "\033[31mERROR: %s! Input: %s\n\033[39m\n";
-  }
-#endif
-
-  fprintf(LogFilePtr, fmt, text1, text2);
-  fflush(LogFilePtr);
-  exit(-1);
+  vError("%s! Input: %s", text, input);
 }
 
 void Error2F(const char *text, const double value)
 {
-  const char *fmt = "ERROR: %s! Input value: %11.4e\n";
+  vError("%s! Input value: %11.4e", text, value);
+}
+
+void vError(char const *format, ...)
+{
+  char const *start = "";
+  char const *end = "";
+  char fullFormat[CHAR_BUF_XS];
 #ifndef WIN32
   if (isatty(fileno(LogFilePtr))) {
-    fmt = "\033[31mERROR: %s! Input: %s\n\033[39m\n";
+    start = "\033[31m:";
+    end = "\033[39m";
   }
 #endif
-
-  fprintf(LogFilePtr, fmt, text, value);
+  snprintf(fullFormat, CHAR_BUF_XS, "%sERROR: %s%s\n", start, format, end);
+  va_list args;
+  va_start(args, format);
+  vfprintf(LogFilePtr, fullFormat, args);
+  va_end(args);
   fflush(LogFilePtr);
-  exit(-1);
+  exit(1);
 }
 
 void Warning(const char *text)
 {
-  const char *fmt = "WARNING: %s!\n";
+  vWarning("%s", text);
+}
+
+void vWarning(char const *format, ...)
+{
+  char const *start = "";
+  char const *end = "";
+  char fullFormat[CHAR_BUF_XS];
 #ifndef WIN32
   if (isatty(fileno(LogFilePtr))) {
-    fmt = "\033[33mWARNING: %s!\033[39m\n";
+    start = "\033[31m:";
+    end = "\033[39m";
   }
 #endif
-
-  fprintf(LogFilePtr, fmt, text);
+  snprintf(fullFormat, CHAR_BUF_XS, "%sWARNING: %s%s\n", start, format, end);
+  va_list args;
+  va_start(args, format);
+  vfprintf(LogFilePtr, fullFormat, args);
+  va_end(args);
 }
+
 
 void Note(const char *text)
 {
@@ -964,13 +969,6 @@ int ReadLine(FILE* pFile, char* pLine, int nStrLen)
   }
   strcpy (pLine, "");
   return FALSE;
-}
-
-
-/*  ReadParString(FILE *fpt) reads one string value from parameter file */
-void ReadParString(FILE *fpt, char *stringvar)
-{
-  fscanf(fpt,"%s", stringvar) ;
 }
 
 

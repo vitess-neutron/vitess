@@ -233,12 +233,13 @@ void cpgclos (void)
 
 void cpgenv(float xmin, float xmax, float ymin, float ymax, int just, int axis)
 {
+  (void)just; (void)axis;
   // set evironment frame (xmin,xmax), (ymin,ymax)
   // just,axis immer 1,0
 
   float ax,ay, bx,by, x,xd,xv, y,yd,yv;
   short i;
-  char  str[20], format[11];
+  char  str[20], format[32];
 
   xf  = (float) 0.8*WINX/(xmax-xmin);
   xx0 = (float)(-xf*xmin + 0.15*WINX);
@@ -358,6 +359,7 @@ void cpgpt1(float x, float y, int symbol)
 void cpgsch(float size)
 {
   // set character height, immer 1.2
+  (void)size;
 }
 
 #define MYCOL(i) ((i<2||i>26) ? 1 : (i<8 ? myC[i-2] : i))

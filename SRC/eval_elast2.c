@@ -268,6 +268,9 @@ int main(int argc, char *argv[])
           case VT_SCA_TOF:  // scattering angle + TOF
             iBinXY = FindIndexXY(&TwoThetaDeg, &time, &iBinX, &iBinY);
             break;
+          case VT_NO_ECOMB: // no combination, do nothing
+            iBinXY = -1;
+            break;
         }
         if (iBinXY >= 0)
         {

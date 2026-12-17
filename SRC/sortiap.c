@@ -1608,6 +1608,7 @@ void writeTrajectories() {
 
 
 int main (int argc, char **argv) {
+  (void)argc;
 
   char *arg, *p, *s;
   static char line[512];

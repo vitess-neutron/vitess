@@ -1092,7 +1092,6 @@ VtMirrMat   MirrMat_Txt2ID(const char* sText)
   else if (strcmp(sText, "B4C"       )==0                                ) eID=VT_MIRR_B4C;
   else if (strcmp(sText, "from file" )==0                                ) eID=VT_MIRR_FILE ;
   else if (strcmp(sText, "from array")==0                                ) eID=VT_MIRR_ARRAY;
-  else
 
   return eID;
 }

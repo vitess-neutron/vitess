@@ -26,8 +26,9 @@ MirrorSecond;
 /** Prototypes               **/
 /******************************/
 /* Propagation of the neutron to the end of the mirror          */
-double PathThroughMirrorGravOrder2(Neutron *ThisNeutron, MirrorSecond MyMirror, double X_MIN, double X_MAX, double Y_MIN, double Y_MAX, double Z_MIN, double Z_MAX, double halfaxis[3], VectorType PosMain,
-                                   double wei_min, double reflectivitylup[1000], double reflectivityldo[1000], double surfacerough, long keygrav, long keypol, long qspin, int vistype, long visall, long keyreflect, int *reflperf, double RotMatrixMirror[3][3], long keyfluxair, double mu1, double mu2);
+double  PathThroughMirrorGravOrder2(Neutron *ThisNeutron, MirrorSecond MyMirror, double X_MIN, double X_MAX, double Y_MIN, double Y_MAX, double Z_MIN, double Z_MAX, double halfaxis[3], VectorType PosMain,
+                                    double WeightMin, double reflectivitylup[1000], double reflectivityldo[1000], double surfacerough, long keyGrav, long keypol, long qspin, int vistype, long visall,
+                                    long keyreflect, int *reflperf, double RotMatrixMirror[3][3], long keyfluxair, double mu1, double mu2);
 
 /* Check if neutron position is within the limits of the mirror */
 double Checklimits  (Neutron *ThisNeutron, int ikey, double Time, double X_MIN, double X_MAX, double Y_MIN, double Y_MAX, double Z_MIN, double Z_MAX);

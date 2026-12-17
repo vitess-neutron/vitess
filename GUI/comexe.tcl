@@ -95,6 +95,58 @@ proc splitPipe {outlist c {d \'}} {
   }
 }
 
+proc moduleExecutable {var sys} {
+  switch $var {
+    chopper_fermi_str {return "chopper_fermi$sys -O1"}
+    chopper_fermi_cur {return "chopper_fermi$sys -O2"}
+    guide       {return "guide$sys"}
+    guide_ideal {return "guide_elliptic$sys"}
+    lense        {return "lenses$sys"}
+    ma_flat       {return "monochr_analyser$sys -O1"}
+    ma_focus      {return "monochr_analyser$sys -O2"}
+    ma_focus_dat  {return "monochr_analyser$sys -O3"}
+    ma_flat_new   {return "monochromator$sys -O1"}
+    ma_focus_new   {return "monochromator$sys -O2"}
+    ma_focus_dat_new   {return "monochromator$sys -O3"}
+    mon1_lambda {return "monitor1$sys -k1"}
+    mon1_time   {return "monitor1$sys -k2"}
+    mon1_divy   {return "monitor1$sys -k3"}
+    mon1_divz   {return "monitor1$sys -k4"}
+    mon1_y      {return "monitor1$sys -k5"}
+    mon1_z      {return "monitor1$sys -k6"}
+    mon1_energy {return "monitor1$sys -k7"}
+    mon1_divyz  {return "monitor1$sys -k8"}
+    mon2_y_divy  {return "mon2_posdiv$sys -q1"}
+    mon2_z_divz  {return "mon2_posdiv$sys -q2"}
+    monpol_lambda {return "mon1_pol$sys -k1"}
+    monpol_time   {return "mon1_pol$sys -k2"}
+    monpol_divy   {return "mon1_pol$sys -k3"}
+    monpol_divz   {return "mon1_pol$sys -k4"}
+    monpol_y      {return "mon1_pol$sys -k5"}
+    monpol_z      {return "mon1_pol$sys -k6"}
+    mon_brilliance {return "mon1_brl$sys"}
+    quadr_field  {return "sesans_field$sys"}
+    sm_ensemble {return "sm_ensemble$sys"}
+    source_ESS_LPTS {return "source$sys -S3"}
+    source_ESS_2012 {return "source$sys -S3"}
+    source_HBS  {return "source$sys -S3"}
+    source_HMI  {return "source$sys -S1"}
+    source_FRM2 {return "source$sys -S1"}
+    source_ILL  {return "source$sys -S1"}
+    source_IPNS {return "source$sys -S2"}
+    source_ISIS {return "source$sys -S2 -NISIS"}
+    source_SNS  {return "source$sys -S2"}
+    source_CSNS {return "source$sys -S2"}
+    source_JPARC {return "source$sys -S2"}
+    source_const_wave  {return "source$sys -S1"}
+    source_short_pulsed {return "source$sys -S2"}
+    source_long_pulsed {return "source$sys -S3"}
+    spacewindow {return "window$sys"}
+    template_module {return "template$sys"}
+    default    {return $var$sys}
+  }
+}
+
 proc generateVitessCommand {mode {serll {}} {sermol {}} {serpal {}}} {
 
   # mode may be: action bat sh tcl pl py grd ser kstate
@@ -105,7 +157,7 @@ proc generateVitessCommand {mode {serll {}} {sermol {}} {serpal {}}} {
 
   set ll [globVal inputESET]
   set wsh 0
-  global Comode Serdefault Plotfile Plottype ProgressFile Disabled\
+  global Comode Serdefault Plotfile Plottype ProgressFile Disabled ExeSuffix\
       maxModule DummyEntry SourceDirectory ExeDirectory PipeLogList buffersize VisState VisLogList
 
   switch [set Comode $mode] {
@@ -115,7 +167,12 @@ proc generateVitessCommand {mode {serll {}} {sermol {}} {serpal {}}} {
       set Plotfile {}; set Plottype {}
     }
   }
-  upvar #0 ExeSuffix sys
+  # use the ExeSuffix placeholder $SUFFIX in unix scripts
+  if {$mode == "sh"} {
+    set sys "\${SUFFIX}"
+  } else {
+    set sys $ExeSuffix
+  }
   if {$mode == "kstate"} {
     set logf l
   } else {
@@ -198,67 +255,21 @@ proc generateVitessCommand {mode {serll {}} {sermol {}} {serpal {}}} {
     set intcom 1
     lookWhosConcerned serrep serpar serno $i $mode $serll sermol serpal
 
-    switch $var {
-      chopper_fermi_str {set com "chopper_fermi$sys -O1"}
-      chopper_fermi_cur {set com "chopper_fermi$sys -O2"}
-      guide       {set com "guide$sys"}
-      guide_ideal {set com "guide_elliptic$sys"}
-      lense        {set com "lenses$sys"}
-      ma_flat       {set com "monochr_analyser$sys -O1"}
-      ma_focus      {set com "monochr_analyser$sys -O2"}
-      ma_focus_dat  {set com "monochr_analyser$sys -O3"}
-      ma_flat_new   {set com "monochromator$sys -O1"}
-      ma_focus_new   {set com "monochromator$sys -O2"}
-      ma_focus_dat_new   {set com "monochromator$sys -O3"}
-      mon1_lambda {set com "monitor1$sys -k1"}
-      mon1_time   {set com "monitor1$sys -k2"}
-      mon1_divy   {set com "monitor1$sys -k3"}
-      mon1_divz   {set com "monitor1$sys -k4"}
-      mon1_y      {set com "monitor1$sys -k5"}
-      mon1_z      {set com "monitor1$sys -k6"}
-      mon1_energy {set com "monitor1$sys -k7"}
-      mon1_divyz  {set com "monitor1$sys -k8"}
-      mon2_y_divy  {set com "mon2_posdiv$sys -q1"}
-      mon2_z_divz  {set com "mon2_posdiv$sys -q2"}
-      monpol_lambda {set com "mon1_pol$sys -k1"}
-      monpol_time   {set com "mon1_pol$sys -k2"}
-      monpol_divy   {set com "mon1_pol$sys -k3"}
-      monpol_divz   {set com "mon1_pol$sys -k4"}
-      monpol_y      {set com "mon1_pol$sys -k5"}
-      monpol_z      {set com "mon1_pol$sys -k6"}
-      mon_brilliance {set com "mon1_brl$sys"}
-      quadr_field  {set com "sesans_field$sys"}
-      sm_ensemble {set com "sm_ensemble$sys"}
-      source_ESS_LPTS {set com "source$sys -S3"}
-      source_ESS_2012 {set com "source$sys -S3"}
-      source_HBS  {set com "source$sys -S3"}
-      source_HMI  {set com "source$sys -S1"}
-      source_FRM2 {set com "source$sys -S1"}
-      source_ILL  {set com "source$sys -S1"}
-      source_IPNS {set com "source$sys -S2"}
-      source_ISIS {set com "source$sys -S2 -NISIS"}
-      source_SNS  {set com "source$sys -S2"}
-      source_CSNS {set com "source$sys -S2"}
-      source_JPARC {set com "source$sys -S2"}
-      source_const_wave  {set com "source$sys -S1"}
-      source_short_pulsed {set com "source$sys -S2"}
-      source_long_pulsed {set com "source$sys -S3"}
-      spacewindow {set com "window$sys"}
-      external_command {
-        set intcom 0
-        set com "[globVal extern_com_$i] [globVal extern_shortopt_$i]"
-        upvar #0 extern_optfile_$i fname
-        forceParamDir fname resfn
-        if {$fname != ""} {
-          if {"0" == [catch {open $resfn r} f]} {
-            while {[gets $f ins] > 0} {
-              append com " $ins"
-            }
-            close $f
+    if {$var == "external_command"} {
+      set intcom 0
+      set com "[globVal extern_com_$i] [globVal extern_shortopt_$i]"
+      upvar #0 extern_optfile_$i fname
+      forceParamDir fname resfn
+      if {$fname != ""} {
+        if {"0" == [catch {open $resfn r} f]} {
+          while {[gets $f ins] > 0} {
+            append com " $ins"
           }
+          close $f
         }
       }
-      default    {set com $var$sys}
+    } else {
+      set com [moduleExecutable $var $sys]
     }
 
     set logopt $logf$i
@@ -348,10 +359,6 @@ proc generateVitessCommand {mode {serll {}} {sermol {}} {serpal {}}} {
       regsub -all "$pdir/" $fc "\$P/" fc
     }
     default {}
-  }
-  # replace hard-coded ExeSuffix with _$SUFFIX
-  if {$mode == "sh"} {
-    regsub -all "$sys" $fc "\${SUFFIX}" fc
   }
 
   # split module commands to allow  editing for modes tcl, pl, and py

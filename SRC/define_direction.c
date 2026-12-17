@@ -48,7 +48,7 @@ double theta, phi, angZ, angY, rotangX, rotangY, rotangZ, dir[3], dLength, MX[3]
 /******************************/
 /** Program                  **/
 /******************************/
-int main(int argc, char **argv)
+int main(void)
 {
 //  _eModule=MCN_TOOL_DEF_DIR;
 newdef:

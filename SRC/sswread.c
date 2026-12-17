@@ -53,6 +53,7 @@
 #define SSWREAD_STDBUFSIZE 1024
 
 void ssw_error(const char * msg) {
+  (void)msg;
   ;//printf("ERROR: %s\n",msg);
   exit(1);
 }
@@ -445,7 +446,7 @@ ssw_file_t ssw_open_and_procrec0( const char * filename )
 
   //printf("ssw_open_file: Opened file \"%s\":\n",bn);
 
-  const char * expected_kods = (f->mcnp_type == SSW_MCNPX?"mcnpx":"mcnp");
+  // const char * expected_kods = (f->mcnp_type == SSW_MCNPX?"mcnpx":"mcnp");
   // if (strcmp(f->kods,expected_kods)!=0) {
   //   printf("ssw_open_file WARNING: Unusual MCNP flavour detected (\"%s\").\n",f->kods);
   // }

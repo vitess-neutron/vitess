@@ -182,7 +182,7 @@ double Width(double dLength)
          A,               /* factor of quadratic term in parabola  */
          eps,             /* correction value =(b*b)/(2a*a)        */
          Phi,
-         Phi_anf,Phi_end; /* phases in ellipse                     */
+         Phi_anf; /* phases in ellipse                     */
 
   switch (eGuideShapeY)
   {
@@ -204,7 +204,7 @@ double Width(double dLength)
       L_end   = AxisY - FocusY;
       LcntrY  = dTotalLength - L_end;
       Phi_anf = acos(-LcntrY/AxisY);
-      Phi_end = acos(L_end/AxisY);
+      // Phi_end = acos(L_end/AxisY);
       GuideMaxWidth = GuideEntranceWidth/sin(Phi_anf);
       /* second approximation */
       eps     = 0.5 * sq(GuideMaxWidth/AxisY);
@@ -213,7 +213,7 @@ double Width(double dLength)
       L_end   = AxisY/(1.0+eps) - FocusY;
       LcntrY  = dTotalLength - L_end;
       Phi_anf = acos(-LcntrY/AxisY);
-      Phi_end = acos(L_end/AxisY);
+      // Phi_end = acos(L_end/AxisY);
       GuideMaxWidth = GuideEntranceWidth/sin(Phi_anf);
       D_Foc1Y = LcntrY - AxisY/(1.0+eps);
 
@@ -234,7 +234,7 @@ double Height(double dLength)
          A,               /* factor of quadratic term in parabola  */
          eps,             /* correction value =(b*b)/(2a*a)        */
          Phi,
-         Phi_anf,Phi_end; /* phases in ellipse                     */
+         Phi_anf; /* phases in ellipse                     */
 
   switch (eGuideShapeZ)
   {
@@ -257,7 +257,7 @@ double Height(double dLength)
         L_end   = AxisZ - FocusZ;
         LcntrZ  = dTotalLength - L_end;
         Phi_anf = acos(-LcntrZ/AxisZ);
-        Phi_end = acos(L_end/AxisZ);
+        // Phi_end = acos(L_end/AxisZ);
         GuideMaxHeight = GuideEntranceHeight/sin(Phi_anf);
         /* second approximation */
         eps     = 0.5 * sq(GuideMaxHeight/AxisZ);
@@ -266,7 +266,7 @@ double Height(double dLength)
         L_end   = AxisZ/(1.0+eps) - FocusZ;
         LcntrZ  = dTotalLength - L_end;
         Phi_anf = acos(-LcntrZ/AxisZ);
-        Phi_end = acos(L_end/AxisZ);
+        // Phi_end = acos(L_end/AxisZ);
         GuideMaxHeight = GuideEntranceHeight/sin(Phi_anf);
         D_Foc1Z = LcntrZ - AxisZ/(1.0+eps);
 

@@ -54,7 +54,6 @@ int main(int argc, char* argv[])
         sSeriesName  [50]="";
 
   short i=0, nSimulNo=0,
-             nParamNo=0,
         l=0, nFileNo=0,
         m=0, nModuleNo=0;
 
@@ -80,7 +79,7 @@ begin:
   /* case series with 2 files: substituting values of variable parameter by '%i' */
   /*******************************************************************************/
   if (eModus==VT_SER_2F)
-    nParamNo = ChangeParam(-1);
+    ChangeParam(-1);
 
 
   /* Generation of the batch file xxxB.bat or xxxS.bat */
@@ -156,7 +155,7 @@ begin:
       if (strcmp(sExt, "col")==0)
       {  char sParFile[101];
         sscanf(sParList[i], "%s", sParValue);
-        sprintf(sParFile, "%s%c%s_par.col", sDir, cSlash, sSimName[i]);
+        snprintf(sParFile, sizeof(sParFile), "%s%c%s_par.col", sDir, cSlash, sSimName[i]);
         pFilePar=fopen(sParFile, "w");
         if (pFilePar==NULL)
         {  printf("ERROR: File %s could not be opened", sParFile);

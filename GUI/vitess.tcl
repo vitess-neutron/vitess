@@ -134,6 +134,8 @@ set fileDialogSET {
   {"All files" *}
   {"GUI settings" {.gui}}
   {"Batch command files" {.bat}}
+  {"Shell scripts" {.sh}}
+  {"Yaml files" {.yaml .yml}}
   {"Tcl files" {.tcl}}
   {"Series information files" {.inf}}
   {"Grid Command files" {.grd}}

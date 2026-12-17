@@ -261,6 +261,7 @@ int main(int argc, char *argv[])
             case VT_DIV_VERT: iBin = (int)floor(nBins * log(DivZ/MinDivZ)/log(MaxDivZ/MinDivZ)); break;
             case VT_DIV_RAD : iBin = (int)floor(nBins * log(DivR/MinDivR)/log(MaxDivR/MinDivR)); break;
             case VT_ENERGY  : iBin = (int)floor(nBins * log(E   /MinE   )/log(MaxE   /MinE));    break;
+            case VT_NOT_DEF: break; /* unreachable, checked in OwnInit() */
           }
         }
         else
@@ -276,6 +277,7 @@ int main(int argc, char *argv[])
             case VT_DIV_VERT: iBin = (int)floor(nBins * (DivZ - MinDivZ)/(MaxDivZ - MinDivZ)); break;
             case VT_DIV_RAD : iBin = (int)floor(nBins * (DivR - MinDivR)/(MaxDivR - MinDivR)); break;
             case VT_ENERGY  : iBin = (int)floor(nBins * (E    - MinE   )/(MaxE    - MinE));    break;
+            case VT_NOT_DEF: break; /* unreachable, checked in OwnInit() */
           }
         }
 
@@ -635,6 +637,7 @@ void UpdateMon(long iBnch)
         case VT_DIV_VERT: DelDivZ = (PosT[iBin+1] - PosT[iBin]) * M_PI/180.0; break; // deg -> rad
         case VT_DIV_RAD : DelDivR = (PosT[iBin+1] - PosT[iBin]) * M_PI/180.0; break; // deg -> rad
         case VT_ENERGY  : DelLmbd = E2DelLmbd(PosT[iBin+1], PosT[iBin]);      break;
+        case VT_NOT_DEF: break; /* unreachable, checked in OwnInit() */
       }
 
       // center of the bin

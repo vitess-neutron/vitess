@@ -25,7 +25,7 @@ void scalp(long nin, double q, double sig);
 
 double pyshm(long nin, double q, double sig, double ro)
 {
-  double S, sig3, capis, pf, den, usden, ho, hop, sz;
+  double S, sig3, capis, pf, den, usden, ho, hop;
 
   sig3 = pow(sig,3);
   capis= 4.0*M_PI*sig3;
@@ -42,7 +42,7 @@ double pyshm(long nin, double q, double sig, double ro)
     sca  = capis*sca;
     sca0 = capis*sca0;
 
-  sz = 1./(1.-ro*sca0);
+  // sz = 1./(1.-ro*sca0);
     S  = 1./(1.-ro*sca);
 
   return S;
@@ -53,7 +53,7 @@ void pyshmFileGen(char* text, long n, long nin, double q0, double dq, double sig
            FILE* pOut)
 {
   double S[800], a[800],
-         q, sig3, capis, pf, den, usden, ho, hop, sz;
+         q, sig3, capis, pf, den, usden, ho, hop;
   long   i,ij;
 
   sig3 = pow(sig,3);
@@ -73,7 +73,7 @@ void pyshmFileGen(char* text, long n, long nin, double q0, double dq, double sig
         sca  = capis*sca;
         sca0 = capis*sca0;
     // fprintf(pOut,"%12.6e  %12.6e\n", q, sca);
-    sz    = 1./(1.-ro*sca0);
+    // sz    = 1./(1.-ro*sca0);
          S[ij] = 1./(1.-ro*sca);
         a[ij] = q;
   }

@@ -80,7 +80,7 @@ int main(int argc, char* argv[])
          dTdet1,  dTdet2,              //   for the first and the last neutron of this pulse (WB chopper + FO chopper)
          dTMin,   dTMax,               //   for the first and the last neutron of this pulse (only WB chopper)
          dTevMin, dTevMax,             //   for the last neutrons of the preceding and the first of the subsequent pulse
-         dTevDW1, dTevDW2,             //   for the first and last neutrons of the desired wavelength range
+         // dTevDW1, dTevDW2,             //   for the first and last neutrons of the desired wavelength range
          dTevOp1, dTevOp2,             //   dito reduced by the 'half shadow' time
          dLmbdOp1,dLmbdOp2,            //   respective wavelength range
          dVwb=1.0, dVfo,               // Ratio of the distances: source - chopper / source - detector
@@ -176,8 +176,8 @@ int main(int argc, char* argv[])
       dTevMax = dTMax;
     }
     /* time of arrival for desired wavelengths */
-    dTevDW1 = dLDet * dLdMinA*1.0e-10 * M_NEUTRON / H_PLANCK + dTA;
-    dTevDW2 = dLDet * dLdMaxE*1.0e-10 * M_NEUTRON / H_PLANCK + dTE;
+    // dTevDW1 = dLDet * dLdMinA*1.0e-10 * M_NEUTRON / H_PLANCK + dTA;
+    // dTevDW2 = dLDet * dLdMaxE*1.0e-10 * M_NEUTRON / H_PLANCK + dTE;
 
     /* optimal evaluation time (without half-shadow) */
     dTevOp1 = dTevMin + dVwb * dThsWb;  // fmax(dTevDW1,dTevMin) + dVwb * dThsWb;

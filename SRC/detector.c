@@ -1314,6 +1314,8 @@ void CylinderDetSpot(VectorType SP, VectorType DetSpot)
       DetSpot[0]=SpotR*cos(SpotTheta);
       DetSpot[1]=SpotR*sin(SpotTheta);
       break;
+    case NO_AXIS:
+      break;
   }
 
   if (Detector.DG.Cyl.bCnstPhi == 0)

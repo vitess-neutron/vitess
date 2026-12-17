@@ -333,7 +333,7 @@ int Mon1D::FillMonitor(Neutron* pNeutr, int counter)
       return FALSE;
   }
   else // OR
-  { if (!(bPar1==TRUE || bPar2==TRUE || bPar1==UNUSED && bPar2==UNUSED))
+  { if (!bPar1 && !bPar2 && (bPar1!=UNUSED || bPar2!=UNUSED))
       return FALSE;
   }
 

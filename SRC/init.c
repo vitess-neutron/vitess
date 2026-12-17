@@ -133,8 +133,6 @@ struct timespec tStart;
 /**************************************************************/
 /* STATIC VARIABLES                                           */
 /**************************************************************/
-static char       sFilePath[256]="";
-
 static char*      InputDir =NULL;       //  [PATH_LEN]="";
 static char*      OutputDir=NULL;       //  [PATH_LEN]="";
 
@@ -142,8 +140,7 @@ static long       TracePoints=FALSE;     /* creates dot for every written output
 static double     dProbTotal[MAX_COL+2], /* sum of the count rates of all trajectories [n/s]    */
                   dProbQuad;             /* sum of the squares of the count rates of all traj.  */
 
-static int        ParDirLength,
-                  InstallDirLength;
+static int        InstallDirLength;
 
 static int        compressModeR, compressModeW, compressBufLen, compressedRestlen, spinVector;
 static long       byte_read_so_far;
@@ -160,7 +157,6 @@ int               bLogTimes=0;             // print out computation times to the
 /**************************************************************/
 static void  setInstallDirectory(char *arg);
 static char* setDir (char *arg);
-static char* conCat (const char *sFile, const char* sSubDir, VtDirType sel);
 static McCompID GetModId(char* sBuffer);                            // returns ID of the module from a line in 'instrument.inf'
 static void  Transform(VectorType AbsVec, const VectorType vRelVec, const VectorType vBegVec);
 static void  writeCompressed();
@@ -463,6 +459,7 @@ static void setCompressBufLen()
 *************************************************************/
 void Init(int argc, char **argv, const McCompID eModule)
 {
+  (void)argc;
   short l, ii, jj;
   char  *a, *arg, text[99];
   const gsl_rng_type * T;
@@ -1582,7 +1579,7 @@ void WriteInstrData(VectorType Pos)
             "# No ID    module            len [m]    x [m]     y [m]     z [m]     hor. [deg] ver. \n"
             "# ------------------------------------------------------------------------------------\n");
   }
-  else if ((InputFilePtr!=NULL && InputFilePtr!=stdin) || _eModule==MCN_READ_IN || _eModule==MCN_WRITEOUT && strcmp(sInstrInfOut, "instr_out.inf")==0)
+  else if ((InputFilePtr!=NULL && InputFilePtr!=stdin) || _eModule==MCN_READ_IN || (_eModule==MCN_WRITEOUT && strcmp(sInstrInfOut, "instr_out.inf")==0))
   {
     // first module of 2nd, 3rd ... part copies content from old to new instrument info file
     //                          writeout copies content from instrument info file to 'instr_out.inf' in the option "writeout for part 2"
@@ -1926,6 +1923,7 @@ void DrawEllipsoid(FILE* pGeomFile, const char* pDescr, VectorType vAbsCntr, Vec
 
 void DrawCylSlice(FILE* pGeomFile, const char* pDescr, VectorType vAbsCntr, VectorType vDir, double Radius, double Width, double Height, double Phi, double openAngle)
 {
+  (void) Width;
   fprintf(pGeomFile, "CylSlice       %10.5f %10.5f %10.5f   %10.5f %10.5f %10.5f   %10.5f %10.5f %10.5f %10.5f   %s\n",
                      vAbsCntr[0]/100.0, vAbsCntr[1]/100.0, vAbsCntr[2]/100.0,  vDir[0], vDir[1], vDir[2],
                      Height/100.0,  Radius/100.0, Phi, openAngle, pDescr);
@@ -1997,19 +1995,6 @@ short IsEOB(Neutron const *pNeut)
   else
     return FALSE;
 }
-
-short CheckEOB(Neutron const *pNeut)
-{
-  short rc=IsEOB(pNeut);
-
-  if (rc)
-  {
-     NumEobRead++;
-     WriteNeutron(pNeut);
-  }
-  return rc;
-}
-
 
 void  SetReset(ParChange* pChange)
 {

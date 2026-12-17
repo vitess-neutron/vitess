@@ -40,11 +40,13 @@ static short AddPathAndExt(char* sCmdName);
 /*********************************************************************/
 short  FitFctPc(double F[IMAX+1], const double X[IMAX+1], const double P[NMAX+1], const int nPts, const short nPar)
 {
+  (void)F; (void)X; (void)P; (void)nPts; (void)nPar;
   return FALSE;
 }
 
 short  OptFctPc(const double X[IMAX+1], const int nPts, const short mMin, const short mMax, const short nPar)
 {
+  (void)X; (void)nPts;
   static short bPath=FALSE;
   short rc=FALSE, rcp, rcf;
 
@@ -76,6 +78,7 @@ short  OptFctPc(const double X[IMAX+1], const int nPts, const short mMin, const 
 
 short  OptFctGrid(const double X[IMAX+1], const int nPts, const short mMin, const short mMax, const short nPar, char* sGridOpt)
 {
+  (void)X; (void)nPts;
   static short bPath=FALSE;
   short rc=FALSE, rcf;
 

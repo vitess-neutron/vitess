@@ -296,7 +296,7 @@ void SetGeometry(char* sColor)
 /*******************************************************/
 /** Does module specific cleanup (free memory, etc.)  **/
 /*******************************************************/
-void OwnCleanup(int argc, char *argv[])
+void OwnCleanup()
 {
   fprintf(LogFilePtr, "parameters: %6.2f x %6.2f cm \n", ParA, ParB);
 }

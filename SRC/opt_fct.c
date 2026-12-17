@@ -305,7 +305,7 @@ short ReadParameter(char* pId, char* sParameter, FILE* pFile)
 /***********************************************************/
 void Differentiate(double NM[NMAX+1][NMAX+1], double R[NMAX+1], const double delP[NMAX+1])
 {
-  short  i, j, m, js=0;
+  short  i, j, m;
   double A[IMAX+1][NMAX+1], FF1[IMAX+1], FF2[IMAX+1], dNMs=1e99;
 
   for (j=1; j<=nPar; j++)
@@ -333,7 +333,6 @@ void Differentiate(double NM[NMAX+1][NMAX+1], double R[NMAX+1], const double del
     }
     if (NM[j][j] < dNMs)
     {  dNMs=NM[j][j];
-      js=j;
     }
   }
   if (nPts<=10)
