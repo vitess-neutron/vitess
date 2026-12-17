@@ -185,7 +185,7 @@ void PrintLine(int h, int k, int l)
 
 void   GenerFormat(char* sLine)
 {
-  int n=0, k=0, k_beg=0, k_end=0;
+  int n=0, k=0, k_end=0;
 
   strcpy(sFormat, "");
 
@@ -195,7 +195,6 @@ void   GenerFormat(char* sLine)
     /* step forward until first number or control character */
     while (isdigit(sLine[k])==0 && iscntrl(sLine[k])==0)
       k++;
-    k_beg=k;
     /* step forward until space-like or control character */
     while (isspace(sLine[k])==0 && iscntrl(sLine[k])==0)
       k++;

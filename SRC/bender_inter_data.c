@@ -27,11 +27,11 @@ static void InitArrays (double* pLambda, double* pMu, const long  nArrayLen);
 /******************************/
 /** Local Variables          **/
 /******************************/
-static 
-double aLambdaL[MAX_MU], 
+static
+double aLambdaL[MAX_MU],
        aMuL    [MAX_MU]; // data arrays (wavelength, attenuation)
 
- 
+
 /****************************************************************/
 /* Attenuation as a function of wavelength for some materials   */
 /****************************************************************/
@@ -44,7 +44,7 @@ double AttenuationWnd(const double Lambda, const VtWndMat eMatID, double* aLambd
 
   // gets data if not delivered
   if (aLambdaI==NULL || aMuI==NULL || nArrayLen < 2)
-  { 
+  {
     InitArrays(aLambdaL, aMuL, MAX_MU);
 
     switch (eMatID)
@@ -66,7 +66,7 @@ double AttenuationWnd(const double Lambda, const VtWndMat eMatID, double* aLambd
     pMu   = aMuL;
   }
   else
-  { 
+  {
     nValues = nArrayLen;
     pLmbd   = aLambdaI;
     pMu     = aMuI;
@@ -80,7 +80,7 @@ double AttenuationWnd(const double Lambda, const VtWndMat eMatID, double* aLambd
 
 double AttenuationAbs(const double Lambda, const VtAbsMat eMatID, double* aLambdaI, double* aMuI, const long nArrayLen, const char* sAttenFile)
 {
-  char   sMat[21]="";      
+  char   sMat[21]="";
   long   nValues=0;        // number of data points
   double mu_tot=0.0,       // total attenuation
          *pLmbd, *pMu;     // pointer to data arrays (wavelength, attenuation)
@@ -107,7 +107,7 @@ double AttenuationAbs(const double Lambda, const VtAbsMat eMatID, double* aLambd
     pMu   = aMuL;
   }
   else
-  { 
+  {
     nValues = nArrayLen;
     pLmbd   = aLambdaI;
     pMu     = aMuI;
@@ -147,7 +147,7 @@ double AttenuationMir(const double Lambda, const VtMirrMat eMatID, double* aLamb
     pMu   = aMuL;
   }
   else
-  { 
+  {
     nValues = nArrayLen;
     pLmbd   = aLambdaI;
     pMu     = aMuI;
@@ -214,7 +214,7 @@ long ReadAttenWnd(const VtWndMat eMatID, double* aLambdaI, double* aMuI, const l
   long   nValues=-1;                  // number of data points
 
   if (aLambdaI!=NULL && aMuI!=NULL)
-  { 
+  {
     InitArrays(aLambdaI, aMuI, nArrayLen);
 
     switch (eMatID)
@@ -227,7 +227,7 @@ long ReadAttenWnd(const VtWndMat eMatID, double* aLambdaI, double* aMuI, const l
       case VT_WND_SI    : nValues = Silicon      (aLambdaI, aMuI, nArrayLen); break;
       case VT_WND_VAC   : nValues = Vacuum       (aLambdaI, aMuI);            break;
       case VT_WND_IDEAL : nValues = IdealAbsorp  (aLambdaI, aMuI);            break;
-      case VT_WND_ARRAY :                                            
+      case VT_WND_ARRAY :
       case VT_NO_WND_MAT: Error ("bender_inter_data:ReadAttenWnd(): Material for attenuation not given");                             break;
       default           : WndMat_ID2Txt(sMat, eMatID);
                           Error2("bender_inter_data:ReadAttenWnd(): Attenuation for this material not yet implemented", sMat);
@@ -244,7 +244,7 @@ long ReadAttenAbs(const VtAbsMat eMatID, double* aLambdaI, double* aMuI, const l
   long   nValues=-1;                  // number of data points
 
   if (aLambdaI!=NULL && aMuI!=NULL)
-  { 
+  {
     InitArrays(aLambdaI, aMuI, nArrayLen);
 
     switch (eMatID)
@@ -255,7 +255,7 @@ long ReadAttenAbs(const VtAbsMat eMatID, double* aLambdaI, double* aMuI, const l
       case VT_ABS_B10   : nValues = Bor10        (aLambdaI, aMuI, nArrayLen); break;
       case VT_ABS_EU    : nValues = Eu           (aLambdaI, aMuI, nArrayLen); break;
       case VT_ABS_IDEAL : nValues = IdealAbsorp  (aLambdaI, aMuI);            break;
-      case VT_ABS_ARRAY :                                            
+      case VT_ABS_ARRAY :
       case VT_NO_ABS_MAT: Error ("bender_inter_data:ReadAttenAbs(): Material for attenuation not given");                      break;
       default           : AbsMat_ID2Txt(sMat, eMatID);
                           Error2("bender_inter_data:ReadAttenAbs(): Attenuation for this material not yet implemented", sMat);
@@ -272,7 +272,7 @@ long ReadAttenMir(const VtMirrMat eMatID, double* aLambdaI, double* aMuI, const 
   long   i=0, nValues=-1;                  // number of data points
 
   if (aLambdaI!=NULL && aMuI!=NULL)
-  { 
+  {
     InitArrays(aLambdaI, aMuI, nArrayLen);
 
     switch (eMatID)
@@ -281,7 +281,7 @@ long ReadAttenMir(const VtMirrMat eMatID, double* aLambdaI, double* aMuI, const 
       case VT_MIRR_SI    : nValues = Silicon      (aLambdaI, aMuI, nArrayLen); break;
       case VT_MIRR_B4C   : nValues = Bor10        (aLambdaI, aMuI, nArrayLen); break;
       case VT_MIRR_VACUUM: nValues = Vacuum       (aLambdaI, aMuI);            break;
-      case VT_MIRR_ARRAY  :                                            
+      case VT_MIRR_ARRAY  :
       case VT_MIRR_OTHER : Error ("bender_inter_data:ReadAttenMir(): 'other' cannot be handled here");                               break;
       case VT_NO_MIRR_MAT: Error ("bender_inter_data:ReadAttenMir(): Material for attenuation not given");                           break;
       default            : MirrMat_ID2Txt(sMat, eMatID);
@@ -289,7 +289,7 @@ long ReadAttenMir(const VtMirrMat eMatID, double* aLambdaI, double* aMuI, const 
     }
 
     if (eMatID==VT_MIRR_B4C)
-      for (i=0; i < nValues; i++)  
+      for (i=0; i < nValues; i++)
         aMuI[i] *= 0.8 * 2.52/2.34 * 0.199;  // ratio of atom numbers, densities and isotope ratio; C and B-11 contribution ignored
   }
 
@@ -302,8 +302,7 @@ double Interpol(double lambda, double* aLambda, double* aMu, long nValues)
   double X1=0.0, X2=0.0,           // wavelength
          Y1=0.0, Y2=0.0,           // and attenuation values of the interpolation interval
          Mu=-1.0;                  // interpolated attenuation value [1/cm]
-  long   i=0,                      // index ....
-         iIpn=0;                   // index of left side of interval for interpolation
+  long   i=0;                      // index ....
 
   // Check input and interval
   // ------------------------
@@ -312,7 +311,7 @@ double Interpol(double lambda, double* aLambda, double* aMu, long nValues)
 
   if (nValues < 2)
     Error("bender_inter_data:Interpol(): Insufficient number of data points for interpolation");
-  
+
   if (ISNAN(aLambda[0]) || ISNAN(aLambda[nValues-1]) || ISNAN(aMu[0]) || ISNAN(aMu[nValues-1]))
     Error("bender_inter_data:Interpol(): Data arrays not properly filled");
 
@@ -332,7 +331,6 @@ double Interpol(double lambda, double* aLambda, double* aMu, long nValues)
       X2 = aLambda[i+1];
       Y1 = aMu[i];
       Y2 = aMu[i+1];
-      iIpn = i;
       break;
     }
   }
@@ -370,7 +368,7 @@ void WriteMatInfo (VtWndMat eMaterial, char* pLocation)
 /* For gadolinium */
 long Gadolinium(double *pLmbd, double *pMu, const long nArrayLen)
 {
-  long i=0, nValues=0; 
+  long i=0, nValues=0;
 
   /* Wavelength Ang;   Attenuation, cm^-1 */
   aLambdaL[ 0] = 0.29;    aMuL[ 0] = 1.06;
@@ -431,7 +429,7 @@ long Gadolinium(double *pLmbd, double *pMu, const long nArrayLen)
 /* For cadmium */
 long Cadmium(double *pLmbd, double *pMu, const long nArrayLen)
 {
-  long i=0, nValues=0; 
+  long i=0, nValues=0;
 
   /* Wavelength Ang;   Attenuation, cm^-1 */
   aLambdaL[0] = 0.29;     aMuL[0] = 1.02;
@@ -492,7 +490,7 @@ long Cadmium(double *pLmbd, double *pMu, const long nArrayLen)
 /* For Bor10 */
 long Bor10(double *pLmbd, double *pMu, const long nArrayLen)
 {
-  long i=0, nValues=0; 
+  long i=0, nValues=0;
 
   /* Wavelength Ang;   Attenuation, cm^-1 */
   aLambdaL[0] = 0.29;     aMuL[0] = 79.07;
@@ -553,7 +551,7 @@ long Bor10(double *pLmbd, double *pMu, const long nArrayLen)
 /* For Eu */
 long Eu(double *pLmbd, double *pMu, const long nArrayLen)
 {
-  long i=0, nValues=0; 
+  long i=0, nValues=0;
 
   /* Wavelength Ang;   Attenuation, cm^-1 */
   aLambdaL[0] = 0.29;     aMuL[0] = 14.54;
@@ -615,7 +613,7 @@ long Eu(double *pLmbd, double *pMu, const long nArrayLen)
 Total cross section A.K. Freund, NIM 213 (1983) 495-501 */
 long Silicon(double *pLmbd, double *pMu, const long nArrayLen)
 {
-  long i=0, nValues=0; 
+  long i=0, nValues=0;
 
   /* Wavelength Ang;   Attenuation, cm^-1 */
   aLambdaL[ 0] =  0.4;  aMuL[ 0] = 0.108;

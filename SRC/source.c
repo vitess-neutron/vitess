@@ -106,7 +106,7 @@ Source    stSrc;                // EP    -S             [-]   enum: type of sour
                                 // EPI   -R   50       [Hz]   pulse frequency
                                 // EP    -p    1.0     [ms]   proton pulse length
                                 // EP C  -L    0.1     [MW]   average source power
-                                // EP    -E    0.0     [GeV]  proton energy 
+                                // EP    -E    0.0     [GeV]  proton energy
 EssModVsn iDataVsn=NO_VERSION;  // E     -v BUTTERFLY1_2016   version of the data base (MEZEI_2001  ZANINI_2012  SCHOENFELDT_2013  VARHEIGHT_2013  BUTTERFLY2_2015  BUTTERFLY1_2016)
 char*     sModFileName=NULL;    // EPICS -a                   name of the file containing moderator parameter
 char*     pBeamline=NULL;       // E I   -B             [-]   name of the beamline
@@ -450,6 +450,7 @@ int main(int argc, char *argv[])
         case POISONED : fprintf(LogFilePtr, "decoupled poisoned moderator\n"); break;
         case DECOUPLED: fprintf(LogFilePtr, "decoupled unpoisoned moderator\n"); break;
         case COUPLED  : fprintf(LogFilePtr, "coupled moderator\n"); break;
+        case NO_MOD_TYPE: fprintf(LogFilePtr, "no moderator type specified\n"); break;
       }
     }
 
@@ -514,7 +515,7 @@ int main(int argc, char *argv[])
     else
       fprintf(LogFilePtr, "eff. moderator size (W x H)  : %7.3f cm  x %7.3f cm ",      pMod->Width, pMod->Height);
     if (pMod->bModified)
-      fprintf(LogFilePtr, "set to real size \n"); 
+      fprintf(LogFilePtr, "set to real size \n");
     else
       fprintf(LogFilePtr, " \n");
 
@@ -1237,7 +1238,7 @@ void SrcInit(int argc, char **argv)
     stSrc.DutyCycle = stSrc.PulseLength / stSrc.PulsePeriod;
   if (stSrc.Power > 0.0 && stSrc.Voltage > 0.0)
     stSrc.CurrAvrg  = stSrc.Power / stSrc.Voltage;
-    
+
   // Propagation
   if (WindowDist == 0.0 && eDirDet!=VT_DIVERGENCE)
      Error("Direction can only be defined by window, if distance from moderator to window is greater zero ");
@@ -1249,8 +1250,8 @@ void SrcInit(int argc, char **argv)
   else
     Endpoint.D = -WindowDist;
 
-  Ymin = -0.5*WindowWidth  + WndShiftHor; 
-  Ymax =  0.5*WindowWidth  + WndShiftHor; 
+  Ymin = -0.5*WindowWidth  + WndShiftHor;
+  Ymax =  0.5*WindowWidth  + WndShiftHor;
   Zmin = -0.5*WindowHeight + WndShiftVert;
   Zmax =  0.5*WindowHeight + WndShiftVert;
 
@@ -1345,7 +1346,7 @@ short ReadModData(char* sFileName)
                         &stMod[iM].Width,       &stMod[iM].Height,
                         &stMod[iM].nBackground, &stMod[iM].TotFluxMod, &stMod[iM].Current,
                          stMod[iM].sLFileName,   stMod[iM].sTFileName,  stMod[iM].sLTFileName,
-                        &stMod[iM].eModType,    &stMod[iM].TauAscMod , &stMod[iM].TauDecMod,
+                        (int *)&stMod[iM].eModType,    &stMod[iM].TauAscMod , &stMod[iM].TauDecMod,
                         &eTS,
                         &stMod[iM].TotFluxUM,   &stMod[iM].Chi,        &stMod[iM].Kappa,
                         &stMod[iM].TauAscUM,    &stMod[iM].TauDecUM);
@@ -1357,7 +1358,7 @@ short ReadModData(char* sFileName)
                         &stMod[iM].Width,       &stMod[iM].Height,
                         &stMod[iM].nBackground, &stMod[iM].TotFluxMod, &stMod[iM].Current,
                          stMod[iM].sLFileName,   stMod[iM].sTFileName,  stMod[iM].sLTFileName,
-                        &stMod[iM].eModType,    &stMod[iM].TauAscMod , &stMod[iM].TauDecMod,
+                        (int *)&stMod[iM].eModType,    &stMod[iM].TauAscMod , &stMod[iM].TauDecMod,
                         &stMod[iM].PfmcFact,
                         &stMod[iM].TotFluxUM,   &stMod[iM].Chi,        &stMod[iM].Kappa,
                         &stMod[iM].TauAscUM,    &stMod[iM].TauDecUM);
@@ -1473,7 +1474,7 @@ void CompleteModData()
         stMod[0].CntrY = (dev90 > 0.0) ? -stMod[0].Width/2.0 - ModShift :  stMod[0].Width/2.0 + ModShift ;  // thermal
         stMod[0].bModified = TRUE;
       }
-      if (stMod[1].eModType!=NO_MOD_TYPE && stMod[1].Width==0.0) 
+      if (stMod[1].eModType!=NO_MOD_TYPE && stMod[1].Width==0.0)
       { stMod[1].Width = Width1;
         stMod[1].CntrY = (dev90 > 0.0) ?  stMod[1].Width/2.0 - ModShift : -stMod[1].Width/2.0 + ModShift ;  // cold
         stMod[1].bModified = TRUE;
@@ -1502,7 +1503,7 @@ void CompleteModData()
       stMod[2].CntrX      =  0.0;
       stMod[2].CntrZ      =  0.0;
       if (iDataVsn==BUTTERFLY1_2016)
-        stMod[2].CntrY    = stMod[0].CntrY + (stMod[0].Width + stMod[0].Width)/2.0 ; // origin between first 2 moderatotrs (or very close to it) 
+        stMod[2].CntrY    = stMod[0].CntrY + (stMod[0].Width + stMod[0].Width)/2.0 ; // origin between first 2 moderatotrs (or very close to it)
       else
         stMod[2].CntrY    =-stMod[1].CntrY;                                          // origin in the center of the thermal moderator
       stMod[2].Width      = stMod[1].Width;
@@ -1522,9 +1523,9 @@ void CompleteModData()
     }
 
     // set automatic color option
-    if (nMod==1 && stMod[0].nColour==0
-     || nMod==2 && stMod[0].nColour==0 && stMod[1].nColour==0
-     || nMod==3 && stMod[0].nColour==0 && stMod[1].nColour==0 && stMod[2].nColour==0)
+    if ((nMod==1 && stMod[0].nColour==0)
+     || (nMod==2 && stMod[0].nColour==0 && stMod[1].nColour==0)
+     || (nMod==3 && stMod[0].nColour==0 && stMod[1].nColour==0 && stMod[2].nColour==0))
       ColorByLmbd=TRUE;
   }
 

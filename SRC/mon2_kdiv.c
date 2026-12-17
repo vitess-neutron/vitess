@@ -68,7 +68,6 @@ int main(int argc, char *argv[])
          Divz =0.0,
          DivKy=0.0,
          DivKz=0.0,
-         bintc=0.0,
          prob =0.0;
 
   // reading of input data and initilisation

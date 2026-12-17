@@ -63,7 +63,7 @@ extern int finishSoftabort;
 # include <signal.h>
   void my_handler(int sig);
 # ifdef SOFTABORTMAIN
-  void my_handler(int sig) {finishSoftabort = 1;}
+  void my_handler(int sig) {(void)sig; finishSoftabort = 1;}
 # endif
 # ifdef OSF
 #   define CHECK if (docheck()) {goto my_exit;}

@@ -166,7 +166,7 @@ static void shutdownParallel() {
  static pthread_mutex_t  a##_m  = PTHREAD_MUTEX_INITIALIZER;\
  static pthread_cond_t  a##_var = PTHREAD_COND_INITIALIZER;\
  static int a##_hold = 1;\
- static void unlock_##a##_m (void* arg) {UNLOCK(a##_m);}
+ static void unlock_##a##_m (void* arg) {(void)arg; UNLOCK(a##_m);}
 
 DEFLOCK(start);
 DEFLOCK(back);
@@ -308,11 +308,6 @@ double ran_gaussian_par (const double sigma, int thread_i)
 
   /* Box-Muller transform */
   return sigma * y * sqrt (-2.0 * log (r2) / r2);
-}
-
-double DistrGaussPar(const double Center, const double Sigma, int thread_i)
-{
-  return Center + ran_gaussian_par(Sigma, thread_i);
 }
 
 

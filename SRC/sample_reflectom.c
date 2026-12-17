@@ -111,7 +111,7 @@ int main(int argc, char **argv)
   long       i=0;                  // index of trajectories
   short      bHitSmpl=FALSE,       // flag: sample is hit
              bHitSubstr =FALSE;       // flag: substrate is hit
-  VectorType vPath={0.0,0.0,0.0}, vDirIn={1.0, 0.0, 0.0}, vDirOut={0.0,0.0,0.0},
+  VectorType vDirIn={1.0, 0.0, 0.0}, vDirOut={0.0,0.0,0.0},
              ISP1 ={0.0,0.0,0.0}, ISP2  ={0.0,0.0,0.0};
   Neutron    InNeutron,            // Incoming neutron
              TrnsNeutron,          // transmitted neutron
@@ -882,11 +882,11 @@ short PassThrough(Neutron* OutNeutron, double PathLen, VtMirrMat eMat, short bWr
 {
   double     mu_tot=0.0,
              tof   =0.0;    // ToF for the given path length
-  VectorType vPath={0.0,0.0,0.0};
 
   // propagates neutron
   PropagatePath(OutNeutron, &tof, PathLen);
   /*
+  VectorType vPath={0.0,0.0,0.0};
   OutNeutron->Time += (PathLen / V_FROM_LAMBDA(OutNeutron->Wavelength));
   CopyVector(OutNeutron->Vector, vPath);
   MultiplyByScalar(vPath, PathLen);

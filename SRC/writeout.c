@@ -37,6 +37,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <assert.h>
+#include <errno.h>
+#include <string.h>
 #include "general.h"
 #include "init.h"
 #include "softabort.h"
@@ -166,7 +168,7 @@ char           sVsn[5]="1.16",
 int main(int argc, char **argv)
 {
   int             i=0,               // index of trajectories
-  nBytesW=0;                         // number of bytes written to output file
+  nItemsW=0;                         // number of bytes written to output file
   double          Divy=0.0,
                   Divz=0.0, Div=0.0; // divergence of the current trajectory
   Neutron         OutNeutron;
@@ -256,7 +258,11 @@ int main(int argc, char **argv)
         {
           case VT_MCSTAS_FMT:
             if (eDatFormat==VT_BINARY)
-            { nBytesW = fwrite(&OutMcNeutron, sizeof(McNeutron), 1, pOutFile);
+            {
+              nItemsW = fwrite(&OutMcNeutron, sizeof(McNeutron), 1, pOutFile);
+              if (nItemsW < 1) {
+                vError("Could not write to output file: %s", strerror(errno));
+              }
             }
             else
             { fprintf(pOutFile, sOutform, OutMcNeutron.Weight,
@@ -334,7 +340,11 @@ int main(int argc, char **argv)
 
           case VT_MCNPX_FMT:
             if (eDatFormat==VT_BINARY)
-            { nBytesW = fwrite(&OutMpxNeutron, sizeof(McnpxNeutron), 1, pOutFile);
+            {
+              nItemsW = fwrite(&OutMpxNeutron, sizeof(McnpxNeutron), 1, pOutFile);
+              if (nItemsW < 1) {
+                vError("Could not write to output file: %s", strerror(errno));
+              }
             }
             else
             { fprintf(pOutFile, sOutform, OutMpxNeutron.Position[0], OutMpxNeutron.Position[1], OutMpxNeutron.Position[2],
@@ -346,9 +356,12 @@ int main(int argc, char **argv)
           case VT_MCNP6_FMT:
             if (eDatFormat==VT_BINARY)
             { int num=88;
-              fwrite(&num, 4, 1, pOutFile);
-              nBytesW = fwrite(&OutMp6Neutron, sizeof(Mcnp6Neutron), 1, pOutFile);
-              fwrite(&num, 4, 1, pOutFile);
+              nItemsW = fwrite(&num, 4, 1, pOutFile);
+              nItemsW += fwrite(&OutMp6Neutron, sizeof(Mcnp6Neutron), 1, pOutFile);
+              nItemsW += fwrite(&num, 4, 1, pOutFile);
+              if (nItemsW < 3) {
+                vError("Could not write to output file: %s", strerror(errno));
+              }
             }
             else
             { fprintf(pOutFile, sOutform, OutMp6Neutron.History,     OutMp6Neutron.ID,
@@ -360,7 +373,11 @@ int main(int argc, char **argv)
 
           case VT_VITESS_FMT:    // VITESS format
             if (eDatFormat==VT_BINARY)
-            { nBytesW = fwrite(&OutNeutron, sizeof(Neutron), 1, pOutFile);
+            {
+              nItemsW = fwrite(&OutNeutron, sizeof(Neutron), 1, pOutFile);
+              if (nItemsW < 1) {
+                vError("Could not write to output file: %s", strerror(errno));
+              }
             }
             else
             { if (bF_cID)        {fprintf(pOutFile, form[cID],     OutNeutron.ID.IDGrp[0], OutNeutron.ID.IDGrp[1], OutNeutron.ID.IDNo); }
@@ -712,6 +729,8 @@ void HeaderAndParameters(void)
         memset(Head.sRest, '\0', 300);
 
         fwrite(&Head, sizeof(Mcnp6Header), 1, pOutFile);
+        break;
+      default:
         break;
     }
   }

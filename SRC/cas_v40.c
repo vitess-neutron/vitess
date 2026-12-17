@@ -81,7 +81,6 @@ void  OwnInit(int argc, char *argv[]);                                // Reads i
 void  OwnCleanup();                                                   // Does module specific cleanup
 void  VectorProduct(VectorType v1, VectorType v2, VectorType result); // calculates vector product of two vectors
 void  CopyFileIntoFile(char *filename1, char *filename2);             // writes a string into a file not opened
-void  EchoSomething(char *filename, char stringvar[STRING_BUFFER]);   // writes text into a file not opened
 void  ShowTime(char *filename);                                       // writes time into a file not opened
 void  ShowDate(char *filename);                                       // writes date into a file not opened
 
@@ -802,21 +801,6 @@ void CopyFileIntoFile(char *filename1, char *filename2)
   strcat(s, filename1) ;
   strcat(s, " >> ") ;
   strcat(s, filename2) ;
-  system(s) ;
-}
-
-
-/******************************************/
-/* writes text into a file not opened */
-/******************************************/
-void EchoSomething(char *filename, char stringvar[STRING_BUFFER])
-{
-  char s[STRING_BUFFER] ;
-
-  strcpy(s, "echo ") ;
-  strcat(s, stringvar) ;
-  strcat(s, " >> ") ;
-  strcat(s, filename) ;
   system(s) ;
 }
 

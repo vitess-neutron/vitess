@@ -34,6 +34,7 @@ void WriteHeader1D(FILE* fMonitor, const char *sFctType, short bWeight,
                    int nBinsX, const char* sPar, const char* sUnitX,
                    double Xmin, double Xmax)
 {
+  (void)nBinsX;
   char sUnitZ[20]="";
 
   if (strcmp(sFctType, "intensity")==0  || strcmp(sFctType, "Intensity")==0)
@@ -60,6 +61,7 @@ void WriteHeader1DB(FILE* fMonitor, short bEval, const char *sFctType, short iCo
                     double IntMon, long nTrjMon, const char* sPar, const char* sUnitX,
                     double Xmin, double Xmax)
 {
+  (void)nBinsX;
   char sDate[11], sTime[9],
        sUnitZ[20]="",
        sOutType[12]="Monitor";
@@ -151,6 +153,7 @@ void WriteHeader2DB(FILE* fMonitor, short bEval, VtFormat2D eFormat, const char 
                    int nBinsX, const char* sAxisTitleX, double Xmin, double Xmax,
                    int nBinsY, const char* sAxisTitleY, double Ymin, double Ymax)
 {
+  (void)nBinsX; (void)nBinsY;
   char   sEvents [11]="", sDate[11], sTime[9],
          sUnitZ  [20]="",
          sFormat [16]="",             // text describing the 2D output format

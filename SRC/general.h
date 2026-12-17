@@ -142,18 +142,19 @@ FILE*  fileOpen          (const char* sName, const char* sMode);
    in case of an opening error, a message is written to the LogFile */
 FILE*  fileOpen2         (const char* sName, const char* sMode, const char* sContent);
 
-void   Error  (const char *text);
-void   Error2 (const char *text1, const char *text2);
-void   Error2F(const char *text,  const double value);
-void   Warning(const char *text);
-void   Note   (const char *text);
-void   Abort  ();
-void   Wait   (float WaitTime);
+void   Error   (const char *text);
+void   Error2  (const char *text, const char *input);
+void   Error2F (const char *text, double value);
+void   vError  (char const *format, ...);
+void   Warning (const char *text);
+void   vWarning(char const *format, ...);
+void   Note    (const char *text);
+void   Abort   ();
+void   Wait    (float WaitTime);
 
 long   LinesInFile  (FILE* pFile);
 long   ColumnsInFile(FILE* pFile);
 int    ReadLine     (FILE* pFile, char* pLine, int nStrLen);
-void   ReadParString(FILE *fpt, char *stringvar);
 double ReadParF(FILE *fpt);
 int    ReadParI(FILE *fpt);
 void   ReadParComment(FILE *fpt);

@@ -148,7 +148,7 @@ int main(int argc, char* argv[])
 
     // add commands to copy all files that will be needed for figure of merit
     for (l=0; l < nFileNo; l++)
-    {  sprintf(sNumber, "%d", m);
+    {  snprintf(sNumber, sizeof(sNumber), "%d", m);
       ExtendFilename(sFilename, sFile[l], sNumber);
       fprintf(pExeVFile, "%s %s%s %s%c", sCopy, sPDir, sFile[l], sFilename, cNL);
     }
@@ -183,6 +183,7 @@ int main(int argc, char* argv[])
 /*                                                              */
 void DetSimParamStd(double P[MAX_SIM][NMAX], short iSim, short nSimParNo, short nFitParNo)
 {
+  (void)nFitParNo;
   short  j=0;
   double dParVal[MAX_PAR];
 
@@ -200,6 +201,7 @@ void DetSimParamStd(double P[MAX_SIM][NMAX], short iSim, short nSimParNo, short 
 
 void DetSimParamMtr(double P[MAX_SIM][NMAX], short iSim, short nSimParNo, short nFitParNo, short iFirstMPar)
 {
+  (void)nFitParNo;
   short  j=0;
   double dParVal[MAX_PAR];
 

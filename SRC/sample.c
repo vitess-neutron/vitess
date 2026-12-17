@@ -175,6 +175,8 @@ void SetSampleGeometry(SampleType *Sample, double CubeRotAngle)
       stGeometry.pSphere[0].vCntr[2]  = Sample->Position[2];
       break;
 
+    case VT_NO_GEOM:
+      break;
 /*    default:
       stGeometry.pCuboid = calloc(1, sizeof(VtCuboid));
       stGeometry.nCuboids = 1;
@@ -190,7 +192,6 @@ void SetSampleGeometry(SampleType *Sample, double CubeRotAngle)
       stGeometry.pCuboid[0].vNormal[2]= 0.0;
       break;*/
   }
-  return;
 }
 
 

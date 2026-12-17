@@ -21,7 +21,7 @@ double GetDouble(const char* pText);
 void GetString(const char* pText, char* pString);
 
 
-int main(int argc, char* argv[])
+int main(void)
 {
   double dR1, dD, dDelD, dAlpha, dAlphaD, dL1=0.0, dL2=0.0, dLen;
   char   cGo='y';

@@ -30,10 +30,10 @@ LenseSecond;
 /******************************/
 /* Propagation of the neutron to the end of the lense          */
 double  PathThroughLenseOrder2(Neutron *ThisNeutron, LenseSecond MyLense, double Radius1,
-                               double Radius2, double RadiusMain, double Thickness, double Refract, double Atten, double AttScattering,
-                               VectorType PosMain, VectorType TransOut, double wei_min, double surfacerough,
-                               long keygrav, long NeutronLoss, long Attenkey, long CurrentLense,
-                               long LenseForOut, long LenseForOutVis, long ServiceInfoK, FILE *COLLFILE, long LenseType);
+                               double Radius2, double RadiusMain, double Thickness, double Refract, double Atten, double AttScat,
+                               VectorType PosMain, VectorType TransOut , double WeightMin, double surfacerough,long keyGrav,
+                               long NeutronLoss, long Attenkey,  long CurrentLense, long LenseForOut, long LenseForOutVis,
+                               long ServiceInfoK, FILE *COLLFILE, long LenseType);
 
 /* Function for refraction procedure    */
 double MakeRefract(Neutron *ThisNeutron, LenseSecond MyLense, double Refr, double surfacerough, long sn);

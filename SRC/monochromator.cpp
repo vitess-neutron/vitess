@@ -37,7 +37,6 @@ int main(int argc, char *argv[])
 
   // This is the class for a monochromator
   Monochromator monochrom;
-  char sText[20] = "    ";
 
   // initialisation
   // --------------

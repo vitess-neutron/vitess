@@ -424,11 +424,11 @@ void  crys_geomDoubleCyl()
               Zeta,        /* vertical angle to monochromator slab under consideration */
               Phi,         /* horizontal angle to monochromator slab under consideration */
               RadV,        /* radius of vertically focussing cylinder   */
-          RadH,        /* radius of horizontally focussing cylinder */
-          // ZetaMax,     /* angle to bottom slab of vertically focussing cylinder, usually > 0.0       [rad] */
-          // PhiMax,      /* angle to rightmost slab of horinzontally focussing cylinder, usually > 0.0 [rad] */
-              DelZeta=0.0, /* difference in vert. orientation between neighbouring rows                        */
-              DelPhi=0.0;  /* difference in hor. orientation between neighbouring columns                      */
+              RadH;        /* radius of horizontally focussing cylinder */
+              // ZetaMax,     /* angle to bottom slab of vertically focussing cylinder, usually > 0.0       [rad] */
+              // PhiMax,      /* angle to rightmost slab of horinzontally focussing cylinder, usually > 0.0 [rad] */
+              // DelZeta=0.0, /* difference in vert. orientation between neighbouring rows                        */
+              // DelPhi=0.0;  /* difference in hor. orientation between neighbouring columns                      */
   VectorType  r ;
 
   fprintf(LogFilePtr,"\ngeometry: cylinder focussing vertically and horizontally\n\n") ;
@@ -442,10 +442,10 @@ void  crys_geomDoubleCyl()
   RadH       =  ParGeom[2];
   // ZetaMax    = -ParGeom[1] * M_PI / 180.;
   // PhiMax     = -ParGeom[3] * M_PI / 180.;
-  if (RadV > 0.0)
-    DelZeta =  2.0 * asin(0.5*(SlabHeight+GapV) / RadV);
-  if (RadH > 0.0)
-    DelPhi  =  2.0 * asin(0.5*(SlabWidth +GapH) / RadH);
+  // if (RadV > 0.0)
+  //   DelZeta =  2.0 * asin(0.5*(SlabHeight+GapV) / RadV);
+  // if (RadH > 0.0)
+  //   DelPhi  =  2.0 * asin(0.5*(SlabWidth +GapH) / RadH);
 
   if(RadV == 0.0 && RadH==0.0)
     Warning("both radii are zero");

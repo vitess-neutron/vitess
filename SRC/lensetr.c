@@ -15,7 +15,7 @@ double  PathThroughLenseOrder2(Neutron *ThisNeutron, LenseSecond MyLense, double
                                long ServiceInfoK, FILE *COLLFILE, long LenseType)
 {
   /* Note! The function returns Time Of Flight             */
-
+  (void) Radius2; (void)RadiusMain; (void)Thickness; (void)PosMain; /* information is in the surfaces */
   int i, ThisCollision=0;
   double  TimeOF, TimeOFmin;
   double  TimeOFTotal=0.0;
@@ -396,7 +396,7 @@ double  PathThroughLenseOrder2(Neutron *ThisNeutron, LenseSecond MyLense, double
 double MakeRefract(Neutron *ThisNeutron, LenseSecond MyLense, double Refr, double surfacerough, long sn)
 {
   double AP, BP, CP, FP, DOTP, DOTPnew;
-  double coss, cossn, cossn1, sinn, temp;
+  double coss, cossn, sinn, temp;
 
   /* illegal velocity */
   if (ThisNeutron->Vector[0] < 0.0)  return(-1.0);
@@ -498,10 +498,9 @@ double MakeRefract(Neutron *ThisNeutron, LenseSecond MyLense, double Refr, doubl
       ThisNeutron->Vector[0] = (ThisNeutron->Vector[0]/DOTPnew);
       ThisNeutron->Vector[1] = (ThisNeutron->Vector[1]/DOTPnew);
       ThisNeutron->Vector[2] = (ThisNeutron->Vector[2]/DOTPnew);
-      cossn1 = AP*ThisNeutron->Vector[0] + BP*ThisNeutron->Vector[1] +
-      CP*ThisNeutron->Vector[2];
-
-      /*              fprintf(LogFilePtr,"1 cos of refraction = %f acos = %f   Refr = %f  \n", cossn, acos(cossn), Refr);
+      /*
+      double cossn1 = AP*ThisNeutron->Vector[0] + BP*ThisNeutron->Vector[1] + CP*ThisNeutron->Vector[2];
+      fprintf(LogFilePtr,"1 cos of refraction = %f acos = %f   Refr = %f  \n", cossn, acos(cossn), Refr);
       fprintf(LogFilePtr,"2 cos of refraction = %f acos = %f velmodnew = %f  \n", cossn1, acos(cossn1), DOTPnew);
       fprintf(LogFilePtr,"----------------------------------------\n");
       */
@@ -541,7 +540,7 @@ double NeutronMove(Neutron *ThisNeutron, double Time)
 {
 
   double  VelocityReal;
-  double  NewWavelength, OldWavelength, DOTP, DOTPnew;
+  double  NewWavelength, DOTP, DOTPnew;
 
   /*  Make the koefficients of quadratic equation    */
   /*  G = 9.8 m/c**2, we need to cm/ms**2 (100/1000/1000)  */
@@ -550,7 +549,6 @@ double NeutronMove(Neutron *ThisNeutron, double Time)
   /*  Calculating real velocity, cm/ms  */
 
   VelocityReal = (double)(V_FROM_LAMBDA(ThisNeutron->Wavelength));
-  OldWavelength = ThisNeutron->Wavelength ;
   if (Time <= 0.0) return(-1.0);
 
   ThisNeutron->Position[0] = ThisNeutron->Position[0] + VelocityReal*Time*(ThisNeutron->Vector[0]);
@@ -624,7 +622,7 @@ double NeutronSurfaceSecIntersectionGrav(Neutron *ThisNeutron, SurfaceSecond Thi
 
   double  Time, AA, BB, CC, VelocityReal;
   double  VX, VY, VZ, X, Y, Z;
-  double  NewWavelength, OldWavelength, DOTP, DOTPnew;
+  double  NewWavelength, DOTP, DOTPnew;
 
   /*  Make the koefficients of quadratic equation    */
   /*  G = 9.8 m/c**2, we need to cm/ms**2 (100/1000/1000)  */
@@ -633,7 +631,6 @@ double NeutronSurfaceSecIntersectionGrav(Neutron *ThisNeutron, SurfaceSecond Thi
   /*  Calculating real velocity, cm/ms  */
 
   VelocityReal = (double)(V_FROM_LAMBDA(ThisNeutron->Wavelength));
-  OldWavelength = ThisNeutron->Wavelength ;
 
   /*  Components of velocity, projections, and position coordinats */
   /*  Local copy */
@@ -729,7 +726,7 @@ double NeutronSurfaceSecIntersectionGrav(Neutron *ThisNeutron, SurfaceSecond Thi
 
     NewWavelength = LAMBDA_FROM_V(DOTPnew);
 
-    //    fprintf(LogFilePtr,"DOTPnew = %f  Wave_old = %f  Wave_new = %f \n", DOTPnew, OldWavelength, NewWavelength);
+    //    fprintf(LogFilePtr,"DOTPnew = %f  Wave_old = %f  Wave_new = %f \n", DOTPnew, ThisNeutron->Wavelength, NewWavelength);
     //    fprintf(LogFilePtr,"---------------------------------------------------\n");
 
     ThisNeutron->Wavelength  = NewWavelength;

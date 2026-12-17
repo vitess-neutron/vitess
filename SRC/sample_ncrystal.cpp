@@ -652,7 +652,6 @@ void OwnCleanup()
 void  CalcAndWritePar(SampleType* pSample)
 {
   char   sFrm[30]="";
-  double dir[3]={0.0,0.0,0.0};
   VectorType  DirSample={0.0,0.0,0.0}; // sample orientation
 
   //  ncrystal specific variables
@@ -885,10 +884,6 @@ void  CalcAndWritePar(SampleType* pSample)
 
   // Release the material info
   if (info.internal != NULL) ncrystal_unref(&info);
-
-  dir[0]=h_dir1;
-  dir[1]=k_dir1;
-  dir[2]=l_dir1;
 
     /* calculates coherent scattering cross section as ScatteringC = ScatteringT - ScatteringI */
   mu_sci = number_density * ScatteringI ;

@@ -108,12 +108,12 @@ int main(int argc, char *argv[])
   long  i=0, j=0;
   long  CurrentLense= 0;
   long  NeutronLoss = 0;            /* key for neutron loss */
-  long  keyraytraceALoff=0;         /* additional key for disactivation of ray-tracing */
+  // long  keyraytraceALoff=0;         /* additional key for disactivation of ray-tracing */
   long  raytracecolor=1;            /* color of trajectories for ray-tracing after lenses */
 
   double raytryz=0.0;               /* internal var for ray-tracing after lense */
 
-  double temp1=0.0, tmptmp=0.0;     /* temporary variables */
+  double temp1=0.0;                 /* temporary variables */
   double TimeOF1=0.0, TimeOF1t=0.0; /* tof variables */
   double TimeOFspace=0.0;           /* time of flight after lense */
 
@@ -193,7 +193,7 @@ int main(int argc, char *argv[])
         OutputRTAL = InputNeutrons[i];
 
         /* activate diaphragm, if necessary */
-        keyraytraceALoff = 0;
+        // keyraytraceALoff = 0;
 
         if ((SlitRadius1 > 0.0)||(SlitRadius2 > 0.0))
         {
@@ -202,7 +202,7 @@ int main(int argc, char *argv[])
           temp1 = sqrt(temp1);
           if ((temp1 < SlitRadius1)||(temp1 > SlitRadius2))
           {
-            keyraytraceALoff = 1;
+            // keyraytraceALoff = 1;
             continue;
           }
         }
@@ -225,7 +225,7 @@ int main(int argc, char *argv[])
               raytracecolor = (long)(raytryz/(RadiusMain/7.0));
 
               cpgslct(idwin2);
-              cpgsci(1+abs(raytracecolor));
+              cpgsci(1+labs(raytracecolor));
 
               if (keyraytraceAL == 1) /* XZ */
               {
@@ -240,11 +240,11 @@ int main(int argc, char *argv[])
               /* Additional raytracing after lenses */
               if (keygrav == 1)
               {
-                tmptmp = NeutronPlaneIntersectionGrav(&OutputRTAL, EndpointRTAL);
+                NeutronPlaneIntersectionGrav(&OutputRTAL, EndpointRTAL);
               }
               else
               {
-                tmptmp = NeutronPlaneIntersection1(&OutputRTAL, EndpointRTAL);
+                NeutronPlaneIntersection1(&OutputRTAL, EndpointRTAL);
               }
 
               if (keyraytraceAL == 1) /* XZ */
@@ -505,6 +505,7 @@ void  OwnInit(int argc, char *argv[])
 /********************************************************************/
 void  CalcAndWritePar(int nLenses)
 {
+  (void)nLenses;
   double   FocalLength=0.0;                                   /* Calculated analytical focal length */
   double   FocalLength_thin=0.0;                              /* Calculated analytical focal length for thin lense */
   double   RadiusT=0.0;

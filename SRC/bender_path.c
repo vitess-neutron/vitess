@@ -33,6 +33,9 @@ void gsl_ran_dir_3d (const gsl_rng * r, double * x, double * y, double * z);
 /*   a 'BenderChannel' structure describing the current channel by five infinite planes (top, bottom, left, right, exit)*/
 /* Return:                                                                                                              */
 /*   TOF through channel/bender  (negative value: didn't work for this neutron                                          */
+/* Note:                                                                                                                */
+/*   Channel material (eChnlMat, eAbsMatL) is currently unused (only checked against vacuum to skip the calculation)    */
+/*   the mu value itself is calculated from aMuChnl.                                                                    */
 /************************************************************************************************************************/
 double PathThroughChannelGravOrder2(Neutron *ThisNeutron,   Bender  MyBender,      BenderChannel ThisBenderChnl,
                                     long     ChnlNumber,    double  disabut,
@@ -43,15 +46,14 @@ double PathThroughChannelGravOrder2(Neutron *ThisNeutron,   Bender  MyBender,   
                                     VtWndMat eChnlMat,      double *aLambdaChnl,   double *aMuChnl,   long nMuValuesChnl)
 {
 
-  int i, PreviousCollision, ThisCollision=4, datanumber;
-  long R1;
+  int i, ThisCollision=4, datanumber;
   double angular,degangular;
   double TimeOF, TimeOF1, TimeOFmin;
   double TimeOFTotal=0.0;
   double AP, BP, CP, DOTP, FP, VelocityReal;
   double VX, VY, VZ;
   double signl, signr, signt, signb;
-  double mu=0.0;    // absorption coefficient in the channel for the given neutron wavelength 
+  double mu=0.0;    // absorption coefficient in the channel for the given neutron wavelength
 
   /* KL: new variable */
   double stepp;
@@ -150,8 +152,7 @@ double PathThroughChannelGravOrder2(Neutron *ThisNeutron,   Bender  MyBender,   
   /* until it is absorbed or intercepts with the exit plane.                         */
   /***********************************************************************************/
 
-  R1 = 1;
-  PreviousCollision = 6;
+  // PreviousCollision = 6;
 
   while(GUIDEFLIGHT)
   {
@@ -259,7 +260,7 @@ double PathThroughChannelGravOrder2(Neutron *ThisNeutron,   Bender  MyBender,   
         else
         { prob = exp(-mu * TimeOFTotal * VelocityReal);
         }
-        
+
         ThisNeutron->Probability *= prob;
       }
 
@@ -421,7 +422,7 @@ double PathThroughChannelGravOrder2(Neutron *ThisNeutron,   Bender  MyBender,   
     ThisNeutron->Probability = NearestNeutron.Probability;
 
     TimeOFTotal =  TimeOFTotal + TimeOFmin ;
-    PreviousCollision = ThisCollision;
+    // PreviousCollision = ThisCollision;
 
     WriteIAP(ThisNeutron, VT_REFLECTED);
 
@@ -547,8 +548,7 @@ double  PathThroughBenderGravOrder2(Neutron *ThisNeutron,   Bender  MyBender,   
                                     VtWndMat eAbsMatR,      double *aLambdaR,      double *aMuR,       long nMuValuesR)
 {
 
-  int    i, PreviousCollision, ThisCollision=4, datanumber, ThisColl;
-  long   R1; /* for random generate chance */
+  int    i, ThisCollision=4, datanumber, ThisColl;
   long   ext_left, ext_right; /* extreme numbers of left and right channels */
   double angular,degangular, chance;
   double TimeOF, TimeOF1, TimeOFmin, TimeOFpass=0.0, TimeOFtop, TimeOFbot, TimeOFm[4], TimeOFmi;
@@ -655,8 +655,7 @@ double  PathThroughBenderGravOrder2(Neutron *ThisNeutron,   Bender  MyBender,   
   /* until it is absorbed or intercepts with the exit plane.                         */
   /***********************************************************************************/
 
-  R1 = 1;
-  PreviousCollision = 6;
+  // PreviousCollision = 6;
   keytemp = 0;
 
   while(GUIDEFLIGHT)
@@ -1608,7 +1607,7 @@ double  PathThroughBenderGravOrder2(Neutron *ThisNeutron,   Bender  MyBender,   
       }
       ThisNeutron->Probability = ThisNeutron->Probability*prob;
 
-      PreviousCollision = ThisCollision;
+      // PreviousCollision = ThisCollision;
 
 
   #ifdef VT_GRAPH
@@ -1625,7 +1624,7 @@ double  PathThroughBenderGravOrder2(Neutron *ThisNeutron,   Bender  MyBender,   
       }
   #endif
 
-      /*  angular1=fabs(NeutronPlaneAngle2(ThisNeutron, AP, BP, CP));
+      /*  angular1=fabs(NeutronPlaneAngle2(ThisNeutron, AP, BP, CP)); */
 
       CopyNeutron(ThisNeutron, &TempNeutron1);
       TimeOF1=NeutronSurfaceSecIntersectionGr(&TempNeutron1, ThisBenderCh.Surf[4], keygrav);

@@ -1712,7 +1712,7 @@ void ListSgInfo(const T_SgInfo *SgInfo, int F_XYZ, int F_Verbose, FILE *fpout)
       }
 
       if (F_Verbose) {
-        sprintf(buf, "(%d)", iList + 1);
+        snprintf(buf, sizeof(buf), "(%d)", iList + 1);
         fprintf(fpout, "%-4s", buf);
 
         fprintf(fpout, "  %2d", rmxi->Order);

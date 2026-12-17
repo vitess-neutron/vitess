@@ -52,8 +52,6 @@ FILE *outf, *rf[MAXRBUF];
 int isbuf[MAXRBUF]; // to indicate we have a point in the preread array to process
 t_traj_point preread[MAXRBUF];
 
-char *outfilename;
-
 int outfilesel=1;
 int svg_width = 800;
 int svg_height = 600;
@@ -123,7 +121,7 @@ int startSVGFile(int width, int height) {
           "<script type=\"text/javascript\">\n"
           "function meldung(n){alert(\"trajectory \" + n)}\n"
           "</script>\n",
-          svg_width, svg_height);
+          width, height);
   return rc == 2;
 }
 
@@ -191,7 +189,7 @@ int main(int argc, char**argv) {
 
   int i, stage, tid;
   t_traj_point *rp;
-  char *arg, *outfilename;
+  char *arg, *outfilename = NULL;
 
   if (argc <4)
     usage();

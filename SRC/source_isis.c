@@ -246,7 +246,6 @@ double LoadIsisDistrib(FILE* TFile, double Einit, double Eend)
 
   //  ISource TS;
 
-  int DebugCnt;
   /*!
     Status Flag::
     Ftime=1 :: [time ] Reading Time : Data : Err [Exit on Total]
@@ -275,7 +274,6 @@ double LoadIsisDistrib(FILE* TFile, double Einit, double Eend)
   Eb=0.0;
 
   eIndex= -1;
-  DebugCnt=0;
   Ftime=0;
   tIndex=0;
   TS.nTime=0;
@@ -285,7 +283,6 @@ double LoadIsisDistrib(FILE* TFile, double Einit, double Eend)
     {
       if (notComment(ss))
   {
-    DebugCnt++;
           if (!Ftime)
       {
         if (energyBin(ss,Einit,Eend,&Ea,&Eb))
@@ -335,7 +332,6 @@ double LoadIsisDistrib(FILE* TFile, double Einit, double Eend)
   Ea=0.0;
   Eb=0.0;
   eIndex=-1;
-  DebugCnt=0;
   Ftime=0;
   tIndex=0;
   TS.EInt[0]=0.0;
@@ -344,7 +340,6 @@ double LoadIsisDistrib(FILE* TFile, double Einit, double Eend)
     {
       if (notComment(ss))
   {
-    DebugCnt++;
           if (!Ftime)
       {
         if (energyBin(ss,Einit,Eend,&Ea,&Eb))
@@ -427,12 +422,12 @@ ISISgetpoint(double* TV,double* EV)
 */
 {
   //  ISource TS;
-  double R0,R1,R,Rend;
+  double R0,R1,R;
   int Epnt;       ///< Points to the next higher index of the neutron integral
   int Tpnt;
   int iStart,iEnd;
   double TRange,Tspread;
-  double Espread,Estart;
+  double Espread;
 
   // So that lowPoly+highPoly==maxPoly
   const int maxPoly=6;
@@ -449,7 +444,7 @@ ISISgetpoint(double* TV,double* EV)
      testVar=1;
      }
   */
-  Rend=R=TS.Total*R0;
+  R=TS.Total*R0;
   // This gives Eint[Epnt-1] > R > Eint[Epnt]
   Epnt=binSearch(TS.nEnergy-1,TS.EInt,R);
 
@@ -477,13 +472,11 @@ ISISgetpoint(double* TV,double* EV)
 
   if(Epnt == 0)
     {
-      Estart=0.0;
       Espread=TS.EInt[0];
       *EV=TS.EnergyBin[1];
     }
   else
     {
-      Estart=TS.EInt[Epnt-1];
       Espread=TS.EInt[Epnt]-TS.EInt[Epnt-1];
       *EV=TS.EnergyBin[Epnt+1];
     }

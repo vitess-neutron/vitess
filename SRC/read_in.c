@@ -474,13 +474,13 @@ short ReadVitessTraj(Neutron* pNeutron, int* nTrj, FILE* pFile)
       pNeutron->Debug = _eTraceMode==WRITE_TRC_FILES ? GetTraceState(pNeutron->ID) : 'N';
 
       // ignores trajectory if ID is not found in trace file if applicable  or  color is wrong
-      if (_eTraceMode==ONLY_TRC_TRAJ && GetTraceState(pNeutron->ID)=='N' || iDetectColor > -1 && pNeutron->Color!=iDetectColor)
+      if ((_eTraceMode==ONLY_TRC_TRAJ && GetTraceState(pNeutron->ID)=='N') || (iDetectColor > -1 && pNeutron->Color!=iDetectColor))
         *nTrj=0;
     }
     rc=TRUE;
   }
 
-  return(rc);
+  return rc;
 }
 
 
@@ -627,8 +627,7 @@ short ReadMcnp6Traj(Neutron* pNeutron, int* nTrj, FILE* pFile)
           iNum13=0, iNum14=0;
   char         sTitle[81]="", sName [ 9]="", sCode [ 9]="", sVsn[5]="",
           sDate [ 9]="", sTimeJ[ 9]="", sTimeM[ 9]="", sMuell[8]="", sNix[8]="", sHist[9]="",
-          sDateP[11]="", sDateJ[11]="", sDateM[11]="",
-          cBlank='\0',   c='\0';
+          sDateP[11]="", sDateJ[11]="", sDateM[11]="", c='\0';
   static short bHeader=FALSE;  // flag: Header treated already
 
   // initialization
@@ -643,12 +642,12 @@ short ReadMcnp6Traj(Neutron* pNeutron, int* nTrj, FILE* pFile)
       fread(&iNum2,     4, 1, pFile);
       fread(&iNum3,     4, 1, pFile);
       fread(sCode,      8, 1, pFile);
-      fread(sVsn,       4, 1, pFile); cBlank=fgetc(pFile);
-      fread(sDate,      8, 1, pFile); cBlank=fgetc(pFile); ConvertDate(sDate, sDateP);
-      fread(sDate,      8, 1, pFile); cBlank=fgetc(pFile); ConvertDate(sDate, sDateJ);
-      fread(sTimeJ,     8, 1, pFile); cBlank=fgetc(pFile); cBlank=fgetc(pFile);
-      fread(sDate,      8, 1, pFile); cBlank=fgetc(pFile); ConvertDate(sDate, sDateM);
-      fread(sTimeM,     8, 1, pFile); cBlank=fgetc(pFile);
+      fread(sVsn,       4, 1, pFile); fgetc(pFile);
+      fread(sDate,      8, 1, pFile); fgetc(pFile); ConvertDate(sDate, sDateP);
+      fread(sDate,      8, 1, pFile); fgetc(pFile); ConvertDate(sDate, sDateJ);
+      fread(sTimeJ,     8, 1, pFile); fgetc(pFile); fgetc(pFile);
+      fread(sDate,      8, 1, pFile); fgetc(pFile); ConvertDate(sDate, sDateM);
+      fread(sTimeM,     8, 1, pFile); fgetc(pFile);
       fread(sTitle,    80, 1, pFile);
       fread(&iNum4,     4, 1, pFile);
       fread(&iNum5,     4, 1, pFile);

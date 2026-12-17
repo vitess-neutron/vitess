@@ -547,7 +547,8 @@ int nxs_initUnitCell( NXS_UnitCell *uc )
     tsgn = FindTabSgNameEntry(uc->spaceGroup, 'A');
     if (tsgn == NULL)
       return NXS_ERROR_NOMATCHINGSPACEGROUP; /* no matching table entry */
-    strncpy(uc->spaceGroup,tsgn->HallSymbol,MAX_CHARS_SPACEGROUP);
+    strncpy(uc->spaceGroup,tsgn->HallSymbol,MAX_CHARS_SPACEGROUP-1);
+    uc->spaceGroup[MAX_CHARS_SPACEGROUP-1] = '\0';
   }
 
   /* initialize SgInfo struct */
@@ -1612,7 +1613,9 @@ int nxs_readParameterFile( const char* fileName, NXS_UnitCell *uc, NXS_AtomInfo 
         switch( i )
         {
           case 0:                                    /* space_group */
-            strncpy(uc->spaceGroup,par,MAX_CHARS_SPACEGROUP); break;
+            strncpy(uc->spaceGroup,par,MAX_CHARS_SPACEGROUP-1);
+            uc->spaceGroup[MAX_CHARS_SPACEGROUP-1] = '\0';
+            break;
           case 1:                                    /* lattice_a */
             uc->a = strtod(par, &endptr); break;
           case 2:                                    /* lattice_b */

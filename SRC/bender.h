@@ -48,18 +48,18 @@ double PathThroughChannelGravOrder2(Neutron *ThisNeutron,    Bender  MyBender,  
                                     double  *ReflDownL,      double *ReflDownR,        double *ReflDownTB,
                                     double   surfacerough,   long    keypol,           long   qspin,
                                     double  *entrdiscenter,  double *exitdiscenter,    double spacer,
-                                    VtWndMat ChnlMaterial,   double  *aLambdaChnl,     double  *aMuChnl,       long nMuValuesChnl);
+                                    VtWndMat eChnlMat,       double  *aLambdaChnl,     double  *aMuChnl,       long nMuValuesChnl);
 
-double PathThroughBenderGravOrder2(Neutron *ThisNeutron,     Bender   MyBender,        BenderChannel ThisBenderChnl,
-                                   long     ChnlNumber,      long     NumberSurfaces,  double   disabut,
-                                   double  *reflectivitylup, double  *reflectivityrup, double  *reflectivitytbup,
-                                   double  *reflectivityldo, double  *reflectivityrdo, double  *reflectivitytbdo,
-                                   double   surfacerough,    long     keypol,          long     qspin,
-                                   double  *entrdiscenter,   double  *exitdiscenter,   double   spacer,
-                                   VtWndMat ChnlMaterial,    double  *aLambdaChnl,     double  *aMuChnl,       long nMuValuesChnl,
-                                   VtWndMat AbsorbMaterialL, double  *aLambdaL,        double  *aMuL,          long nMuValuesL,
-                                   VtWndMat AbsorbMaterialR, double  *aLambdaR,        double  *aMuR,          long nMuValuesR);
- 
+double PathThroughBenderGravOrder2(Neutron *ThisNeutron,   Bender   MyBender,      BenderChannel ThisBenderChnl,
+                                   long     ChnlNumber,    long     nSurfaces,     double   disabut,
+                                   double  *ReflUpL,       double *ReflUpR,        double *ReflUpTB,
+                                   double  *ReflDownL,     double *ReflDownR,      double *ReflDownTB,
+                                   double   surfacerough,  long     keypol,        long     qspin,
+                                   double  *entrdiscenter, double  *exitdiscenter, double   spacer,
+                                   VtWndMat eChnlMat,      double  *aLambdaChnl,   double  *aMuChnl,  long nMuValuesChnl,
+                                   VtWndMat eAbsMatL,      double  *aLambdaL,      double  *aMuL,     long nMuValuesL,
+                                   VtWndMat eAbsMatR,      double  *aLambdaR,      double  *aMuR,     long nMuValuesR);
+
 void GeometryTestBender(Bender, double *, double *, double *, double *,
                         double *, double *, double *, double *,
                         double, double , double , long);

@@ -649,16 +649,18 @@ void SetGeometry(char* sColor)
 /***********************************************************/
 void CalcEdges(VectorType A, VectorType B, VectorType C, VectorType D, VectorType Y, VectorType Z)
 {
-  double Ry_fwd=0.0, Ry_bak=0.0,  // radii of the ellipse cut at x = Xmin and x = Xmax
-         Rz_fwd=0.0, Rz_bak=0.0,
-         a = halfaxis[0],
+  double a = halfaxis[0],
          b = halfaxis[1],
          c = halfaxis[2];
 
+  /*
+  double Ry_fwd=0.0, Ry_bak=0.0,  // radii of the ellipse cut at x = Xmin and x = Xmax
+         Rz_fwd=0.0, Rz_bak=0.0;
   Ry_fwd = b * sqrt(1.0 - sq(Xmax/a));
   Ry_bak = b * sqrt(1.0 - sq(Xmin/a));
   Rz_fwd = c * sqrt(1.0 - sq(Xmax/a));
   Rz_bak = c * sqrt(1.0 - sq(Xmin/a));
+  */
 
   // front end
   A[0] = Xmax;                                                                              // cut ellipsoid at max. x-value

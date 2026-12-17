@@ -52,7 +52,6 @@ void InitArrays   ();
 void OpenFiles    ();                                                        // Opens all monitor files
 void UpdateMon    (int iMon, long iBnch);                                    // Updates monitor output file
 void NumerateName (char* sFileLong, char* sFileShort, const short nNumber);  // Building a combined file name of 'sFileShort' and 'sNumber' without changing the extension
-void ChangeName   (char* sFileNew,  char* sFileOld);                         // Putting "new_" in front of the original name
 
 
 /******************************/
@@ -517,6 +516,7 @@ void InitArrays()
   {
     case NORM_BIN_SIZE: fprintf(LogFilePtr, "Norm     : %f\n",  Norm[0]); break;
     case NORM_REF_FILE : fprintf(LogFilePtr, "normalized by %s", RefFileName); break;
+    case NO_NORM : fprintf(LogFilePtr, "No normalization"); break;
   }
   fprintf(LogFilePtr, "Binning  : %ld bins from %10.5f to %10.5f %s\n", nBins, MinY, MaxY, sUnit[ePar]);
   fprintf(LogFilePtr, "File     : %s\n", MonFileName);
@@ -637,23 +637,5 @@ void NumerateName(char* sFileLong, char* sFileShort, const short nNumber)
 
   strcpy  (sParExt,  sFileShort +strlen(sFileShort)-3);
   StrgCopy(sParName, sFileShort, strlen(sFileShort)-4);
-  sprintf (sFileLong, "%s%hd.%s", sParName, nNumber, sParExt);
-}
-
-
-/************************************************************************************************************/
-/* ChangeName  : Putting "new_" in front of the original name                                               */
-/************************************************************************************************************/
-void ChangeName(char* sFileNew, char* sFileOld)
-{
-  char* p1=NULL, *p2=NULL;
-
-  p1= strrchr(sFileOld, '/');
-  p2= strrchr(sFileOld, '\\');
-  if (p1 > p2)
-    sprintf(sFileNew, "new_%s", p1+1);
-  if (p2 > p1)
-    sprintf(sFileNew, "new_%s", p2+1);
-  if (p1 != p2)
-    fprintf(LogFilePtr,"file name changed to %s\n", sFileNew);
+  snprintf (sFileLong, CHAR_BUF_SMALL, "%s%hd.%s", sParName, nNumber, sParExt);
 }

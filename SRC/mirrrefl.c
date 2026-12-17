@@ -12,8 +12,8 @@ double  PathThroughMirrorGravOrder2(Neutron *ThisNeutron, MirrorSecond MyMirror,
                                     double WeightMin, double reflectivitylup[1000], double reflectivityldo[1000], double surfacerough, long keyGrav, long keypol, long qspin, int vistype, long visall,
                                     long keyreflect, int *reflperf, double RotMatrixMirror[3][3], long keyfluxair, double mu1, double mu2)
 {
-
   /* Note! The function is return Time Of Flight             */
+  (void) halfaxis; /* information is in the surfaces */
 
   int i, ThisCollision=1, datanumber;
   double angular,degangular;
@@ -416,9 +416,8 @@ double Checklimits(Neutron *ThisNeutron, int ikey, double Time, double X_MIN, do
 /***********************************************************************/
 double NeutronMove(Neutron *ThisNeutron, double Time)
 {
-
   double  VelocityReal;
-  double  NewWavelength, OldWavelength, DOTP, DOTPnew;
+  double  NewWavelength, DOTP, DOTPnew;
 
   /*  Make the koefficients of quadratic equation    */
   /*  G = 9.8 m/c**2, we need to cm/ms**2 (100/1000/1000)  */
@@ -427,9 +426,7 @@ double NeutronMove(Neutron *ThisNeutron, double Time)
   /*  Calculating real velocity, cm/ms  */
 
   VelocityReal = (double)(V_FROM_LAMBDA(ThisNeutron->Wavelength));
-  OldWavelength = ThisNeutron->Wavelength ;
   if (Time <= 0.0) return(-1.0);
-
 
   ThisNeutron->Position[0] = ThisNeutron->Position[0] + VelocityReal*Time*(ThisNeutron->Vector[0]);
   ThisNeutron->Position[1] = ThisNeutron->Position[1] + VelocityReal*Time*(ThisNeutron->Vector[1]);
@@ -504,7 +501,7 @@ double NeutronSurfaceSecIntersectionGrav(Neutron *ThisNeutron, SurfaceSecond Thi
 
   double  Time, AA, BB, CC, VelocityReal;
   double  VX, VY, VZ, X, Y, Z;
-  double  NewWavelength, OldWavelength, DOTP, DOTPnew;
+  double  NewWavelength, DOTP, DOTPnew;
 
   /*  Make the koefficients of quadratic equation    */
   /*  G = 9.8 m/c**2, we need to cm/ms**2 (100/1000/1000)  */
@@ -513,7 +510,6 @@ double NeutronSurfaceSecIntersectionGrav(Neutron *ThisNeutron, SurfaceSecond Thi
   /*  Calculating real velocity, cm/ms  */
 
   VelocityReal = (double)(V_FROM_LAMBDA(ThisNeutron->Wavelength));
-  OldWavelength = ThisNeutron->Wavelength ;
 
   /*  Components of velocity, projections, and position coordinats */
   /*  Local copy */
@@ -607,7 +603,7 @@ double NeutronSurfaceSecIntersectionGrav(Neutron *ThisNeutron, SurfaceSecond Thi
 
     NewWavelength = LAMBDA_FROM_V(DOTPnew);
 
-    //    fprintf(LogFilePtr,"DOTPnew = %f  Wave_old = %f  Wave_new = %f \n", DOTPnew, OldWavelength, NewWavelength);
+    //    fprintf(LogFilePtr,"DOTPnew = %f  Wave_old = %f  Wave_new = %f \n", DOTPnew, ThisNeutron->Wavelength, NewWavelength);
     //    fprintf(LogFilePtr,"---------------------------------------------------\n");
 
     ThisNeutron->Wavelength  = NewWavelength;

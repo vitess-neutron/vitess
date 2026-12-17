@@ -315,7 +315,7 @@ LocalMin(const VtCheckMode eMode, const double  QT, const double Q0, const doubl
          SP2[NMAX+1];     /* sum of x*x values within local minimum  */
 
   /* initialize (if entering to local minimum) */
-  if (eMode==VT_ADD && Q0 > Qlimit && QT < Qlimit  ||  eMode==VT_INIT)
+  if ((eMode==VT_ADD && Q0 > Qlimit && QT < Qlimit) || eMode==VT_INIT)
   {
     PSum = 0.0;
     NZloc= 0;
@@ -338,7 +338,7 @@ LocalMin(const VtCheckMode eMode, const double  QT, const double Q0, const doubl
   }
 
   /* calculate average (if leaving local minimum) */
-  if (NZloc > 4 && (eMode==VT_ADD && Q0 < Qlimit && QT > Qlimit  ||  eMode==VT_EXIT))
+  if (NZloc > 4 && ((eMode==VT_ADD && Q0 < Qlimit && QT > Qlimit) || eMode==VT_EXIT))
   {
     fprintf(LogFilePtr, "\n%ld steps within local minimum:\n", NZloc);
     for (j=1; j<=nPar; j++)

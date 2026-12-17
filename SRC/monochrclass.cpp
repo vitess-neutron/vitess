@@ -684,10 +684,9 @@ void Monochromator::readFocFile()
 // fills the structure stGeometry for visualization
 void Monochromator::setGeometry(const char* sColor)
 {
-  int    n=0,               // index for geometrical elements in figure
-         h=0, i=0, j=0;     // columns (i, hor), rows (j, vert) and arrays (along beam)
+  int    n=0;               // index for geometrical elements in figure
   double RotMatrixCurrCE[3][3];
-  VectorType DimCurrCE, PosCurrCE,
+  VectorType DimCurrCE = {0}, PosCurrCE,
              normal = {1.0, 0.0, 0.0};
 
   InitRotMatrix(RotMatrixCurrCE);
@@ -1196,9 +1195,7 @@ double Monochromator::reflectNeutron(Neutron* pNeutRefl, const Neutron* pNeutIn)
   int     iRep=0,                // index of repetition
           iOrd=0,                // index of order
           minOrd=0, maxOrd=0;    // min. and max. order treated
-  double  DelX=0.0, V0=0.0,
-          Vx=0.0, Path=0.0,
-          TotReflProb =0.0;
+  double  TotReflProb =0.0;
  /*      pNeutIn            // data of the neutron on the CE plane   (in the frame of the module)       */
   Neutron NeutPlCE,         // data of the neutron on the CE plane   (in the frame of the refl. plane)
           NeutPlCEM,        // data of the neutron on the CE plane   (in the frame of the moving monochromator)
@@ -1211,14 +1208,14 @@ double Monochromator::reflectNeutron(Neutron* pNeutRefl, const Neutron* pNeutIn)
     return (x < lo) ? lo : (x > hi) ? hi : x;
   };
 
-  auto angleBetween = [&](const VectorType a, const VectorType b) {
-    const double na = sqrt(a[0]*a[0] + a[1]*a[1] + a[2]*a[2]);
-    const double nb = sqrt(b[0]*b[0] + b[1]*b[1] + b[2]*b[2]);
-    if (na <= 0.0 || nb <= 0.0) return 0.0;
-    double c = (a[0]*b[0] + a[1]*b[1] + a[2]*b[2]) / (na * nb);
-    c = clamp(c, -1.0, 1.0);
-    return acos(c);
-  };
+  // auto angleBetween = [&](const VectorType a, const VectorType b) {
+  //   const double na = sqrt(a[0]*a[0] + a[1]*a[1] + a[2]*a[2]);
+  //   const double nb = sqrt(b[0]*b[0] + b[1]*b[1] + b[2]*b[2]);
+  //   if (na <= 0.0 || nb <= 0.0) return 0.0;
+  //   double c = (a[0]*b[0] + a[1]*b[1] + a[2]*b[2]) / (na * nb);
+  //   c = clamp(c, -1.0, 1.0);
+  //   return acos(c);
+  // };
 
   // init
   InitNeutron(&NeutPlCE);    InitNeutron(&NeutPlCEM);
@@ -1687,7 +1684,7 @@ bool Monochromator::rotMonoAndSelectCE(int& iHit, int& jHit, double& ToFCE,
     VectorType bestExit  = {0.0, 0.0, 0.0};
     VectorType bestPos   = {0.0, 0.0, 0.0};
     VectorType bestDim   = {0.0, 0.0, 0.0};
-    double bestRot[3][3];
+    double bestRot[3][3] = {0};
 
     // Freeze the rigid assembly at the candidate reflection phase, intersect
     // every complete CE volume, and retain the first volume encountered.
@@ -1787,14 +1784,11 @@ bool Monochromator::rotMonoAndSelectCE(int& iHit, int& jHit, double& ToFCE,
 bool Monochromator::oscMonoAndSelectCE(int& iHit, int& jHit, double& ToFCE, const Neutron* pNeutIn, const int hIn)
 {
   bool       bHit=false;
-  VectorType vMF= {0.0,0.0,0.0};        // [cm/ms] speed of the neutron in the frame of the reflecting CE
-  int        q=0,                       //         index for axes ((x,y,z),
-             h=0,i=0,j=0,               //         columns (i, hor), rows (j, vert) and layer (along beam)
+  int        h=0,i=0,j=0,               //         columns (i, hor), rows (j, vert) and layer (along beam)
              hStart,hEnd,               //         first and last layer to be checked (usually only hIn)
              hLast=-1,iLast=-1,jLast=-1;// column, row and and layer, where it hit in the las (along beam)
   double     v0=0.0,                    // [cm/ms] speed of the neutron in the frame of the module
              vDopMax,                   // [cm/ms] max. speed of the Doppler drive
-             vModMF=0.0,                // [cm/ms] speed of the neutron in the frame of the moving monochromator
              zeta0=0.0, zeta=0.0,       //  [rad]  initial and current value of the oscillation phase      zeta = 0 means central position of the Doppler Drive
              xDopN=0.0, xDopO=0.0,      //  [cm]   current and previous value of the oscillation position
              DelX=0.0,                  //  [cm]     and their difference
@@ -2246,7 +2240,7 @@ void Monochromator::crys_geomLambda()
   int    h=0,                    // index of the CE element layers
          i=0,                    // index of the CE element columns
          j=0;                    // index of the CE element rows
-  double b, c, R1, R11, R2, R20,
+  double b, c, R1, R11, R2,
          RotView[3][3],
          ShiftX = 0.0;           // shift of the layer relative to the center of the CE ensemble
   double Psi, PsiC, Theta, DeltaTheta;
@@ -2258,8 +2252,6 @@ void Monochromator::crys_geomLambda()
 
   if (RadV <= 0.0)
     Error("radius must be > 0");
-
-  R20 = 0.0;
 
   /* computes CE parameters */
   b   = -DimCE0[2] * cos(M_PI_2 + SrfcVert);
@@ -2294,9 +2286,9 @@ void Monochromator::crys_geomLambda()
       Psi = Psi - acos( (sq(R1) + sq(R11) - sq(DimCE0[2] / 2.)) / 2. / R1 / R11 )
                   - acos( (sq(R11) + sq(R2) - sq(DimCE0[2] / 2.)) / 2. / R11 / R2 ) ;
 
-      /* computes x translation at the end */
-      if (fabs(Psi - M_PI_2) <= atan(DimCE0[2] / 2. / R2))
-        R20 = R2 ;
+      // /* computes x translation at the end */
+      // if (fabs(Psi - M_PI_2) <= atan(DimCE0[2] / 2. / R2))
+      //   R20 = R2 ;
 
       /* output focussing geometry parameters */
       PosCEx_F[h][i].push_back( R2 * sin(Psi) * cos(Theta) + ShiftX);
@@ -2835,9 +2827,6 @@ void Monochromator::CopyMatricesToMatrix(int h, int i, int j, std::vector < std:
 
 void Monochromator::CopyMatrixToMatrices(int h, int i, int j, double Result[3][3], std::vector < std::vector<double> > Matrix[3][3][NUM_LAYERS])
 {
-  int l=0,  // column index of the rotation matrix
-      m=0;  // row index of the rotation matrix
-
   std::vector<double> tempVector;
 
   for (int l=0; l < 3; l++)

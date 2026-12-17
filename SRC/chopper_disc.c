@@ -201,7 +201,7 @@ int main(int argc, char *argv[])
                 if (prob > 0.961) prob = 0.961;
               }
               else if ( OutNeutron.Wavelength < 6.0)
-              { 
+              {
                 mu   = AttenuationAbs(OutNeutron.Wavelength, VT_ABS_GD, NULL, NULL, 0, "");
                 prob = exp(-mu*0.02);  /* typical thickness 2 x 100 um */
               }
@@ -221,7 +221,7 @@ int main(int argc, char *argv[])
                 prob = exp(-mu*0.05);  /* typical thickness 2 x 250 um */
               }
               else if ( OutNeutron.Wavelength < 6.0)
-              { 
+              {
                 mu   = AttenuationAbs(OutNeutron.Wavelength, VT_ABS_B10, NULL, NULL, 0, "");
                 prob = exp(-mu*0.05);  /* typical thickness 2 x 250 um */
               }
@@ -499,8 +499,7 @@ void ReadChopperData()
 /*******************************************************/
 void SetGeometry(char* sColor)
 {
-  long   nModuleNo,   /* number of the previous module (not needed) */
-         nBnch;       /* number of bunches started     (not needed) */
+  long   nBnch;       /* number of bunches started     (not needed) */
   short  dir=0,
          k;           /* index of the chopper window  */
   double time,        /* time of flight*/
@@ -523,7 +522,7 @@ void SetGeometry(char* sColor)
 
     ReadSimData  (&TimeMeas, &LmbdWanted, &Freq, &nTraj, &nBnch);
     if (LmbdWanted > 0.0)
-    {  nModuleNo=ReadInstrData(0, EndPos, &Length, &RotZ, &RotY, sInstrInfIn);
+    {  ReadInstrData(0, EndPos, &Length, &RotZ, &RotY, sInstrInfIn);
       time = (Length-0.01*Endpoint.D) / (10.0*V_FROM_LAMBDA(LmbdWanted)); /* velocity in m/s instead of cm/ms */
     }
     else
@@ -801,7 +800,7 @@ void AllocAndInitWnds(int kWnd)
   int k;
 
   // no allocation needed, if no windows or current window already in allocated range
-  if (kWnd==0 && nWindows==0  ||  stWnd!=NULL && kWnd <= nWindows)
+  if ((kWnd==0 && nWindows==0) || (stWnd!=NULL && kWnd <= nWindows))
     return;
 
   // define range needed, if current window exceeds assumed number of windows
